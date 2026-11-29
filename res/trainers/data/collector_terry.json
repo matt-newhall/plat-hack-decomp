@@ -13,22 +13,33 @@
             "species": "SPECIES_DRAGONAIR",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_DRAGON_RAGE",
+                "MOVE_SCALE_SHOT",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_AQUA_TAIL"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_IMPISH",
             "ability": "TRAINER_ABILITY_1"
         },
         {
             "species": "SPECIES_SHELGON",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_MUSCLE_BAND",
+            "moves": [
+                "MOVE_CRUNCH",
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_THUNDER_FANG",
+                "MOVE_DRAGON_CLAW"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_RELAXED",
+            "ability": "TRAINER_ABILITY_2"
         }
     ],
     "messages": [

@@ -13,44 +13,65 @@
             "species": "SPECIES_KADABRA",
             "form": 0,
             "level": 29,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_EVIOLITE",
+            "moves": [
+                "MOVE_PSYBEAM",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_RECOVER",
+                "MOVE_TELEPORT"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_TIMID",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
             "species": "SPECIES_HAUNTER",
             "form": 0,
             "level": 29,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_CURSE",
+                "MOVE_NIGHT_SHADE",
+                "MOVE_DESTINY_BOND",
+                "MOVE_HYPNOSIS"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_BOLD",
             "ability": "TRAINER_ABILITY_1"
         },
         {
             "species": "SPECIES_GLACEON",
             "form": 0,
             "level": 29,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_COVERT_CLOAK",
+            "moves": [
+                "MOVE_FREEZE_DRY",
+                "MOVE_DOUBLE_TEAM",
+                "MOVE_MIRROR_COAT",
+                "MOVE_SIGNAL_BEAM"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_BOLD",
             "ability": "TRAINER_ABILITY_1"
         },
         {
             "species": "SPECIES_GARDEVOIR",
             "form": 0,
             "level": 30,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_PSYSHOCK",
+                "MOVE_DISARMING_VOICE",
+                "MOVE_MYSTICAL_FIRE",
+                "MOVE_CALM_MIND"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
-            "ability": "TRAINER_ABILITY_1"
+            "nature": "NATURE_CALM",
+            "ability": "TRAINER_ABILITY_2"
         }
     ],
     "messages": [

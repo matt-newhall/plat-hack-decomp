@@ -13,33 +13,49 @@
             "species": "SPECIES_PINSIR",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_X_SCISSOR",
+                "MOVE_SUBMISSION",
+                "MOVE_SWORDS_DANCE",
+                "MOVE_HIGH_HORSEPOWER"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_JOLLY",
+            "ability": "TRAINER_ABILITY_1"
         },
         {
             "species": "SPECIES_PRINPLUP",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_FLIP_TURN",
+                "MOVE_DRILL_PECK",
+                "MOVE_SMART_STRIKE",
+                "MOVE_AGILITY"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
-            "ability": "TRAINER_ABILITY_1"
+            "nature": "NATURE_NAUGHTY",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
             "species": "SPECIES_URSARING",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_FLAME_ORB",
+            "moves": [
+                "MOVE_SLASH",
+                "MOVE_CRUNCH",
+                "MOVE_BRICK_BREAK",
+                "MOVE_PROTECT"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
             "nature": "NATURE_SERIOUS",
-            "ability": "TRAINER_ABILITY_1"
+            "ability": "TRAINER_ABILITY_2"
         }
     ],
     "messages": [

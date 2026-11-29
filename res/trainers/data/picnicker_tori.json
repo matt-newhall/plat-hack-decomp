@@ -13,11 +13,32 @@
             "species": "SPECIES_NIDOQUEEN",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_TOXIC_SPIKES",
+                "MOVE_HELPING_HAND",
+                "MOVE_TOXIC",
+                "MOVE_EARTH_POWER"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_BOLD"
+        },
+        {
+            "species": "SPECIES_HUNTAIL",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_ZOOM_LENS",
+            "moves": [
+                "MOVE_ICE_FANG",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_DOUBLE_TEAM"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_CAREFUL",
+            "ability": "TRAINER_ABILITY_2"
         }
     ],
     "messages": [
