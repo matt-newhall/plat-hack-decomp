@@ -10,17 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_PACHIRISU",
+            "species": "SPECIES_LUVDISC",
             "form": 0,
-            "level": 22,
-            "item": null,
+            "level": 28,
+            "item": "ITEM_TERRAIN_EXTENDER",
             "moves": [
-                "MOVE_SPARK",
-                "MOVE_QUICK_ATTACK",
-                "MOVE_CHARM"
+                "MOVE_WATER_PULSE",
+                "MOVE_DRAINING_KISS",
+                "MOVE_WISH",
+                "MOVE_NUZZLE"
             ],
-            "iv_scale": 0,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_CALM",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
+            "species": "SPECIES_FINNEON",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_MISTY_SEED",
+            "moves": [
+                "MOVE_HYDRO_PUMP",
+                "MOVE_ICE_BEAM",
+                "MOVE_AIR_CUTTER",
+                "MOVE_DAZZLING_GLEAM"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_MODEST",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
+            "species": "SPECIES_WIGGLYTUFF",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_MISTY_EXPLOSION",
+                "MOVE_DRAINING_KISS",
+                "MOVE_FAKE_TEARS",
+                "MOVE_BODY_SLAM"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_QUIRKY",
+            "ability": "TRAINER_ABILITY_1"
         }
     ],
     "messages": [
