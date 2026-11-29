@@ -15,8 +15,8 @@
             "level": 28,
             "item": "ITEM_TERRAIN_EXTENDER",
             "moves": [
-                "MOVE_WATER_PULSE",
-                "MOVE_DRAINING_KISS",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_MOONBLAST",
                 "MOVE_WISH",
                 "MOVE_NUZZLE"
             ],
@@ -26,15 +26,15 @@
             "ability": "TRAINER_ABILITY_2"
         },
         {
-            "species": "SPECIES_FINNEON",
+            "species": "SPECIES_LUMINEON",
             "form": 0,
             "level": 28,
             "item": "ITEM_MISTY_SEED",
             "moves": [
-                "MOVE_HYDRO_PUMP",
-                "MOVE_ICE_BEAM",
-                "MOVE_AIR_CUTTER",
-                "MOVE_DAZZLING_GLEAM"
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_AIR_SLASH",
+                "MOVE_BRINE",
+                "MOVE_CAPTIVATE"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
@@ -45,7 +45,7 @@
             "species": "SPECIES_WIGGLYTUFF",
             "form": 0,
             "level": 28,
-            "item": "ITEM_FOCUS_SASH",
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_MISTY_EXPLOSION",
                 "MOVE_DRAINING_KISS",

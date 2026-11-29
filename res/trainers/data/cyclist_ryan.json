@@ -13,12 +13,12 @@
             "species": "SPECIES_LUXRAY",
             "form": 0,
             "level": 27,
-            "item": "ITEM_EXPERT_BELT",
+            "item": "ITEM_LIFE_ORB",
             "moves": [
-                "MOVE_THUNDER_FANG",
+                "MOVE_ZING_ZAP",
                 "MOVE_ICE_FANG",
                 "MOVE_FIRE_FANG",
-                "MOVE_PSYCHIC_FANGS"
+                "MOVE_CRUNCH"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
@@ -34,7 +34,7 @@
                 "MOVE_DUAL_WINGBEAT",
                 "MOVE_DRAGON_CLAW",
                 "MOVE_DRAGON_DANCE",
-                "MOVE_STEEL_WING"
+                "MOVE_BULLDOZE"
             ],
             "iv_scale": 255,
             "ball_seal": 0,

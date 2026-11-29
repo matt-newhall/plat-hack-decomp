@@ -13,10 +13,10 @@
             "species": "SPECIES_MANTINE",
             "form": 0,
             "level": 28,
-            "item": "ITEM_LOADED_DICE",
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_WING_ATTACK",
-                "MOVE_BULLET_SEED",
+                "MOVE_SEED_BOMB",
                 "MOVE_FLIP_TURN",
                 "MOVE_TAILWIND"
             ],
@@ -61,7 +61,7 @@
             "species": "SPECIES_NINJASK",
             "form": 0,
             "level": 28,
-            "item": "ITEM_FOCUS_SASH",
+            "item": "ITEM_SCOPE_LENS",
             "moves": [
                 "MOVE_NIGHT_SLASH",
                 "MOVE_AERIAL_ACE",

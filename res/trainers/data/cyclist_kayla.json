@@ -31,10 +31,10 @@
             "level": 28,
             "item": "ITEM_IAPAPA_BERRY",
             "moves": [
-                "MOVE_PSYBEAM",
+                "MOVE_EXTRASENSORY",
                 "MOVE_ENERGY_BALL",
                 "MOVE_REFLECT",
-                "MOVE_LEECH_SEED"
+                "MOVE_ANCIENT_POWER"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
@@ -45,7 +45,7 @@
             "species": "SPECIES_AMPHAROS",
             "form": 0,
             "level": 28,
-            "item": "ITEM_MAGNET",
+            "item": "ITEM_WISE_GLASSES",
             "moves": [
                 "MOVE_CHARGE_BEAM",
                 "MOVE_POWER_GEM",
@@ -70,7 +70,7 @@
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_QUIRKY",
+            "nature": "NATURE_NAIVE",
             "ability": "TRAINER_ABILITY_HIDDEN"
         }
     ],

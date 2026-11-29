@@ -10,22 +10,6 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_STARAVIA",
-            "form": 0,
-            "level": 26,
-            "item": "ITEM_BRIGHTPOWDER",
-            "moves": [
-                "MOVE_TAKE_DOWN",
-                "MOVE_BRAVE_BIRD",
-                "MOVE_ENDEAVOR",
-                "MOVE_QUICK_ATTACK"
-            ],
-            "iv_scale": 255,
-            "ball_seal": 0,
-            "nature": "NATURE_DOCILE",
-            "ability": "TRAINER_ABILITY_2"
-        },
-        {
             "species": "SPECIES_ELECTRODE",
             "form": 0,
             "level": 26,
@@ -42,15 +26,31 @@
             "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
+            "species": "SPECIES_STARAVIA",
+            "form": 0,
+            "level": 26,
+            "item": "ITEM_CHOICE_BAND",
+            "moves": [
+                "MOVE_TAKE_DOWN",
+                "MOVE_BRAVE_BIRD",
+                "MOVE_DRILL_RUN",
+                "MOVE_QUICK_ATTACK"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_JOLLY",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
             "species": "SPECIES_AZUMARILL",
             "form": 0,
             "level": 26,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_MUSCLE_BAND",
             "moves": [
                 "MOVE_AQUA_JET",
                 "MOVE_PLAY_ROUGH",
-                "MOVE_ROLLOUT",
-                "MOVE_DEFENSE_CURL"
+                "MOVE_AQUA_TAIL",
+                "MOVE_ICE_PUNCH"
             ],
             "iv_scale": 255,
             "ball_seal": 0,

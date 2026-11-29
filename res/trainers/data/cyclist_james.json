@@ -33,7 +33,7 @@
             "moves": [
                 "MOVE_MACH_PUNCH",
                 "MOVE_BULLET_PUNCH",
-                "MOVE_FAKE_OUT",
+                "MOVE_SKY_UPPERCUT",
                 "MOVE_COUNTER"
             ],
             "iv_scale": 255,
@@ -45,7 +45,7 @@
             "species": "SPECIES_SHARPEDO",
             "form": 0,
             "level": 27,
-            "item": "ITEM_SCOPE_LENS",
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_CRUNCH",
                 "MOVE_PSYCHIC_FANGS",
@@ -66,7 +66,7 @@
                 "MOVE_BUG_BUZZ",
                 "MOVE_SLEEP_POWDER",
                 "MOVE_QUIVER_DANCE",
-                "MOVE_PSYBEAM"
+                "MOVE_PSYCHIC"
             ],
             "iv_scale": 255,
             "ball_seal": 0,

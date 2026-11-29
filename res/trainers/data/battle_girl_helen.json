@@ -10,22 +10,67 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_MACHOP",
+            "species": "SPECIES_FORRETRESS",
             "form": 0,
-            "level": 21,
-            "item": null,
-            "moves": null,
-            "iv_scale": 20,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_COVERT_CLOAK",
+            "moves": [
+                "MOVE_SPIKES",
+                "MOVE_VOLT_SWITCH",
+                "MOVE_GYRO_BALL",
+                "MOVE_ZAP_CANNON"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_SASSY",
+            "ability": "TRAINER_ABILITY_1"
         },
         {
-            "species": "SPECIES_MEDITITE",
+            "species": "SPECIES_POLIWRATH",
             "form": 0,
-            "level": 21,
-            "item": null,
-            "moves": null,
-            "iv_scale": 20,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_BODY_SLAM",
+                "MOVE_SCALD",
+                "MOVE_DRAIN_PUNCH",
+                "MOVE_VACUUM_WAVE"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_HARDY",
+            "ability": "TRAINER_ABILITY_HIDDEN"
+        },
+        {
+            "species": "SPECIES_SLAKING",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_QUICK_CLAW",
+            "moves": [
+                "MOVE_MEGA_KICK",
+                "MOVE_BRICK_BREAK",
+                "MOVE_BULLDOZE",
+                "MOVE_COUNTER"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_ADAMANT",
+            "ability": "TRAINER_ABILITY_1"
+        },
+        {
+            "species": "SPECIES_MEDICHAM",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_FORCE_PALM",
+                "MOVE_ROCK_TOMB",
+                "MOVE_MEDITATE",
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_LAX"
         }
     ],
     "messages": [
