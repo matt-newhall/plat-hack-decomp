@@ -665,6 +665,7 @@ Basic_CheckMagnitude:
     IfLoadedEqualTo ABILITY_MOLD_BREAKER, Basic_CheckNonStandardDamageOrChargeTurn
     LoadBattlerAbility AI_BATTLER_DEFENDER
     IfLoadedEqualTo ABILITY_LEVITATE, ScoreMinus10
+    GoTo Basic_CheckNonStandardDamageOrChargeTurn
 
 Basic_CheckStatusPowder:
     PushAndGoTo Basic_CheckPowder
