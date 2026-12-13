@@ -13,21 +13,32 @@
             "species": "SPECIES_BASTIODON",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_IAPAPA_BERRY",
+            "moves": [
+                "MOVE_GYRO_BALL",
+                "MOVE_METAL_BURST",
+                "MOVE_ROCK_BLAST",
+                "MOVE_CURSE"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_SASSY"
         },
         {
             "species": "SPECIES_ABSOL",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_POWER_HERB",
+            "moves": [
+                "MOVE_ME_FIRST",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_RAZOR_WIND",
+                "MOVE_PLAY_ROUGH"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_JOLLY",
+            "ability": "TRAINER_ABILITY_1"
         }
     ],
     "messages": [

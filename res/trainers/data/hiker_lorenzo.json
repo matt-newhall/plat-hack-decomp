@@ -13,8 +13,13 @@
             "species": "SPECIES_SABLEYE",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_KNOCK_OFF",
+                "MOVE_WILL_O_WISP",
+                "MOVE_POLTERGEIST"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
             "nature": "NATURE_SERIOUS"
@@ -23,12 +28,17 @@
             "species": "SPECIES_HITMONTOP",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_TRIPLE_AXEL",
+                "MOVE_TRIPLE_KICK",
+                "MOVE_COUNTER",
+                "MOVE_DRILL_RUN"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
             "nature": "NATURE_SERIOUS",
-            "ability": "TRAINER_ABILITY_1"
+            "ability": "TRAINER_ABILITY_2"
         }
     ],
     "messages": [

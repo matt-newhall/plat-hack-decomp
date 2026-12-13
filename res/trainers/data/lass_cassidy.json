@@ -13,32 +13,47 @@
             "species": "SPECIES_QWILFISH",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_POISON_JAB",
+                "MOVE_SCALD",
+                "MOVE_DESTINY_BOND",
+                "MOVE_SPIKES"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_DOCILE"
         },
         {
             "species": "SPECIES_GROTLE",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LOADED_DICE",
+            "moves": [
+                "MOVE_TAKE_DOWN",
+                "MOVE_LEECH_SEED",
+                "MOVE_BULLET_SEED",
+                "MOVE_CRUNCH"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
-            "ability": "TRAINER_ABILITY_1"
+            "nature": "NATURE_BRAVE",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
             "species": "SPECIES_LINOONE",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_TOXIC_ORB",
+            "moves": [
+                "MOVE_HEADBUTT",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_FLING"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_ADAMANT",
             "ability": "TRAINER_ABILITY_1"
         }
     ],

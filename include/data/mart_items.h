@@ -68,6 +68,9 @@ const u16 HearthomeMartSpecialties[] = {
     ITEM_HEAL_BALL,
     ITEM_NET_BALL,
     ITEM_NEST_BALL,
+    ITEM_FIRE_STONE,
+    ITEM_WATER_STONE,
+    ITEM_THUNDERSTONE,
     SHOP_ITEM_END
 };
 
@@ -82,9 +85,6 @@ const u16 PastoriaMartSpecialties[] = {
     ITEM_NEST_BALL,
     ITEM_DUSK_BALL,
     ITEM_QUICK_BALL,
-    ITEM_FIRE_STONE,
-    ITEM_WATER_STONE,
-    ITEM_THUNDERSTONE,
     SHOP_ITEM_END
 };
 

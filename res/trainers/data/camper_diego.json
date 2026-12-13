@@ -13,11 +13,32 @@
             "species": "SPECIES_NIDOKING",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_POISON_JAB",
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_BODY_PRESS",
+                "MOVE_POISON_TAIL"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_NAIVE"
+        },
+        {
+            "species": "SPECIES_GOREBYSS",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_PSYBEAM",
+                "MOVE_WATER_PULSE",
+                "MOVE_SHELL_SMASH",
+                "MOVE_ICY_WIND"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_HARDY",
+            "ability": "TRAINER_ABILITY_1"
         }
     ],
     "messages": [

@@ -13,21 +13,31 @@
             "species": "SPECIES_OCTILLERY",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_OCTAZOOKA",
+                "MOVE_PSYBEAM",
+                "MOVE_AURORA_BEAM",
+                "MOVE_ENERGY_BALL"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_CALM"
         },
         {
             "species": "SPECIES_SHEDINJA",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_LEECH_LIFE",
+                "MOVE_SHADOW_SNEAK",
+                "MOVE_SWAGGER",
+                "MOVE_SHADOW_CLAW"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_LONELY",
             "ability": "TRAINER_ABILITY_1"
         }
     ],

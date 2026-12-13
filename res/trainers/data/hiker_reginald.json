@@ -13,21 +13,31 @@
             "species": "SPECIES_PUPITAR",
             "form": 0,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_SANDSTORM",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_CRUNCH"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS"
+            "nature": "NATURE_JOLLY"
         },
         {
             "species": "SPECIES_WORMADAM",
             "form": 1,
             "level": 28,
-            "item": null,
-            "moves": null,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_EARTHQUAKE",
+                "MOVE_BUG_BITE",
+                "MOVE_ROCK_TOMB"
+            ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_JOLLY",
             "ability": "TRAINER_ABILITY_1"
         }
     ],
