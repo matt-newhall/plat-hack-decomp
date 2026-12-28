@@ -100,7 +100,7 @@
                 "MOVE_TOXIC"
             ],
             "iv_scale": 255,
-            "ball_seal": 0,
+            "ball_seal": 19,
             "nature": "NATURE_TIMID",
             "ability": "TRAINER_ABILITY_1"
         }

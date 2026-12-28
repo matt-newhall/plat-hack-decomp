@@ -10,22 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_GEODUDE",
+            "species": "SPECIES_RHYDON",
             "form": 0,
-            "level": 6,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_RED_CARD",
+            "moves": [
+                "MOVE_ROCK_TOMB",
+                "MOVE_TAKE_DOWN",
+                "MOVE_DRILL_RUN",
+                "MOVE_THUNDER_FANG"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_CAREFUL",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
-            "species": "SPECIES_MACHOP",
+            "species": "SPECIES_DUGTRIO",
             "form": 0,
-            "level": 8,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_RINDO_BERRY",
+            "moves": [
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_AERIAL_ACE",
+                "MOVE_NATURAL_GIFT"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_JOLLY",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
+            "species": "SPECIES_HERACROSS",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_SILVERPOWDER",
+            "moves": [
+                "MOVE_PIN_MISSILE",
+                "MOVE_BRICK_BREAK",
+                "MOVE_FOCUS_PUNCH",
+                "MOVE_ROCK_TOMB"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_SERIOUS",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         }
     ],
     "messages": [

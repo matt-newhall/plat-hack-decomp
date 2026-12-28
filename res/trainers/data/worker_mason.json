@@ -10,13 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_GEODUDE",
+            "species": "SPECIES_CLAYDOL",
             "form": 0,
-            "level": 9,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 29,
+            "item": "ITEM_LIGHT_CLAY",
+            "moves": [
+                "MOVE_REFLECT",
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_EXTRASENSORY",
+                "MOVE_EARTH_POWER"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_CALM",
+            "ability": "TRAINER_ABILITY_1"
+        },
+        {
+            "species": "SPECIES_OMASTAR",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_SHELL_SMASH",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_BRINE",
+                "MOVE_ICY_WIND"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_MODEST",
+            "ability": "TRAINER_ABILITY_HIDDEN"
+        },
+        {
+            "species": "SPECIES_WOBBUFFET",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_MIRROR_COAT",
+                "MOVE_COUNTER",
+                "MOVE_DESTINY_BOND",
+                "MOVE_ENCORE"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_IMPISH",
+            "ability": "TRAINER_ABILITY_1"
         }
     ],
     "messages": [

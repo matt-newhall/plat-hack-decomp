@@ -10,42 +10,99 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_GEODUDE",
+            "species": "SPECIES_REGIROCK",
             "form": 0,
-            "level": 12,
-            "item": null,
+            "level": 30,
+            "item": "ITEM_SMOOTH_ROCK",
             "moves": [
+                "MOVE_SANDSTORM",
                 "MOVE_STEALTH_ROCK",
-                "MOVE_ROCK_THROW"
+                "MOVE_BODY_PRESS",
+                "MOVE_EXPLOSION"
             ],
-            "iv_scale": 50,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_IMPISH"
         },
         {
-            "species": "SPECIES_ONIX",
+            "species": "SPECIES_KINGLER",
             "form": 0,
-            "level": 12,
-            "item": null,
+            "level": 30,
+            "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_STEALTH_ROCK",
-                "MOVE_ROCK_THROW",
-                "MOVE_SCREECH"
+                "MOVE_CRABHAMMER",
+                "MOVE_SMART_STRIKE",
+                "MOVE_HAMMER_ARM",
+                "MOVE_IRON_DEFENSE"
             ],
-            "iv_scale": 50,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_ADAMANT",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
-            "species": "SPECIES_CRANIDOS",
+            "species": "SPECIES_ARMALDO",
             "form": 0,
-            "level": 14,
-            "item": null,
+            "level": 30,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_HEADBUTT",
-                "MOVE_PURSUIT",
-                "MOVE_LEER"
+                "MOVE_ROCK_TOMB",
+                "MOVE_BUG_BITE",
+                "MOVE_KNOCK_OFF",
+                "MOVE_SANDSTORM"
             ],
-            "iv_scale": 50,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_CAREFUL",
+            "ability": "TRAINER_ABILITY_1"
+        },
+        {
+            "species": "SPECIES_AERODACTYL",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_DRAGON_TAIL",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_DUAL_WINGBEAT",
+                "MOVE_AQUA_TAIL"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_HARDY",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
+            "species": "SPECIES_ESPEON",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_BRIGHTPOWDER",
+            "moves": [
+                "MOVE_PSYSHOCK",
+                "MOVE_FUTURE_SIGHT",
+                "MOVE_POWER_GEM",
+                "MOVE_CALM_MIND"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_NAIVE",
+            "ability": "TRAINER_ABILITY_1"
+        },
+        {
+            "species": "SPECIES_RAMPARDOS",
+            "form": 0,
+            "level": 31,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_ACCELEROCK",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_IRON_HEAD"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_BRAVE",
+            "ability": "TRAINER_ABILITY_2"
         }
     ],
     "messages": [

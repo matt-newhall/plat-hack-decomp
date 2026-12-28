@@ -10,29 +10,84 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_GEODUDE",
+            "species": "SPECIES_LUNATONE",
             "form": 0,
-            "level": 9,
-            "item": null,
+            "level": 29,
+            "item": "ITEM_HARD_STONE",
             "moves": [
-                "MOVE_TACKLE",
-                "MOVE_DEFENSE_CURL"
+                "MOVE_PSYSHOCK",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_TRICK_ROOM",
+                "MOVE_HYPNOSIS"
             ],
-            "iv_scale": 10,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_MILD",
+            "ability": "TRAINER_ABILITY_1"
         },
         {
-            "species": "SPECIES_ONIX",
+            "species": "SPECIES_SUDOWOODO",
             "form": 0,
-            "level": 9,
-            "item": null,
+            "level": 29,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_ROCK_THROW",
-                "MOVE_TACKLE",
-                "MOVE_HARDEN"
+                "MOVE_ROCK_SLIDE",
+                "MOVE_FLAIL",
+                "MOVE_HAMMER_ARM",
+                "MOVE_SUCKER_PUNCH"
             ],
-            "iv_scale": 10,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_BRAVE",
+            "ability": "TRAINER_ABILITY_1"
+        },
+        {
+            "species": "SPECIES_STEELIX",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_ASSAULT_VEST",
+            "moves": [
+                "MOVE_IRON_TAIL",
+                "MOVE_DRAGON_TAIL",
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_AQUA_TAIL"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_SASSY",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
+            "species": "SPECIES_KABUTOPS",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_AQUA_JET",
+                "MOVE_ACCELEROCK",
+                "MOVE_AERIAL_ACE",
+                "MOVE_SWORDS_DANCE"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_DOCILE",
+            "ability": "TRAINER_ABILITY_2"
+        },
+        {
+            "species": "SPECIES_GLALIE",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_CHOPLE_BERRY",
+            "moves": [
+                "MOVE_ROCK_SLIDE",
+                "MOVE_ICE_FANG",
+                "MOVE_CRUNCH",
+                "MOVE_PROTECT"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0,
+            "nature": "NATURE_CAREFUL",
+            "ability": "TRAINER_ABILITY_HIDDEN"
         }
     ],
     "messages": [
