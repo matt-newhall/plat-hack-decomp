@@ -100,7 +100,7 @@
                 "MOVE_IRON_HEAD"
             ],
             "iv_scale": 255,
-            "ball_seal": 0,
+            "ball_seal": 23,
             "nature": "NATURE_BRAVE",
             "ability": "TRAINER_ABILITY_2"
         }
