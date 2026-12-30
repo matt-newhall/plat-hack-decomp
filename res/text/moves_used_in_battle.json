@@ -12444,6 +12444,27 @@
         "The foe’s {STRVAR_1 1, 0, 0} used\n",
         "Work Up!"
       ]
+    },
+    {
+      "id": "pl_msg_00000000_01779",
+      "en_US": [
+        "{STRVAR_1 1, 0, 0} used\n",
+        "Shadow Bone!"
+      ]
+    },
+    {
+      "id": "pl_msg_00000000_01780",
+      "en_US": [
+        "The wild {STRVAR_1 1, 0, 0} used\n",
+        "Shadow Bone!"
+      ]
+    },
+    {
+      "id": "pl_msg_00000000_01781",
+      "en_US": [
+        "The foe’s {STRVAR_1 1, 0, 0} used\n",
+        "Shadow Bone!"
+      ]
     }
   ]
 }

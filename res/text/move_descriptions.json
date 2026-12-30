@@ -5780,6 +5780,16 @@
         "raising its Attack and\n",
         "Sp. Atk stats."
       ]
+    },
+    {
+      "id": "pl_msg_00000646_00593",
+      "en_US": [
+        "The user beats the\n",
+        "target with a bone that\n",
+        "contains a spirit. It\n",
+        "may also lower the\n",
+        "target’s Defense."
+      ]
     }
   ]
 }
