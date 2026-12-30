@@ -17,6 +17,7 @@
 
 Route206_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_CYCLING_ROAD_UNUSED
+    ClearFlag FLAG_PORTA_PC_DISABLED
     End
 
 Route206_StartBPCount:
