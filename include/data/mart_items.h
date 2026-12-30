@@ -71,6 +71,8 @@ const u16 HearthomeMartSpecialties[] = {
     ITEM_FIRE_STONE,
     ITEM_WATER_STONE,
     ITEM_THUNDERSTONE,
+    ITEM_LEAF_STONE,
+    ITEM_MOON_STONE,
     SHOP_ITEM_END
 };
 
