@@ -760,6 +760,10 @@ static enum FieldMoveError FieldMoves_CheckDig(const FieldMoveContext *fieldMove
         return FIELD_MOVE_ERROR_LOCATION;
     }
 
+    if (FieldSystem_CheckFlag(fieldMoveContext->fieldSystem, FLAG_PORTA_PC_DISABLED) == TRUE) {
+        return FIELD_MOVE_ERROR_LOCATION;
+    }
+
     if (!((MapHeader_IsCave(fieldMoveContext->mapId) == TRUE) && (MapHeader_IsEscapeRopeAllowed(fieldMoveContext->mapId) == TRUE))) {
         return FIELD_MOVE_ERROR_LOCATION;
     }

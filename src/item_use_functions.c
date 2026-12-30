@@ -1037,6 +1037,10 @@ static enum ItemUseCheckResult CanUseEscapeRope(const ItemUseContext *usageConte
         return ITEM_USE_CANNOT_USE_WITH_PARTNER;
     }
 
+    if (FieldSystem_CheckFlag(usageContext->fieldSystem, FLAG_PORTA_PC_DISABLED) == TRUE) {
+        return ITEM_USE_CANNOT_USE_GENERIC;
+    }
+
     if ((MapHeader_IsCave(usageContext->mapHeaderID) == TRUE) && (MapHeader_IsEscapeRopeAllowed(usageContext->mapHeaderID) == TRUE)) {
         return ITEM_USE_CAN_USE;
     }
