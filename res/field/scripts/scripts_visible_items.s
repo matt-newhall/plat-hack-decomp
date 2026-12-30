@@ -147,7 +147,7 @@
     ScriptEntry VisibleItems_IronIslandB2FLeftRoom_UltraBall
     ScriptEntry VisibleItems_IronIslandB2FLeftRoom_WhiteHerb
     ScriptEntry VisibleItems_IronIslandB3F_ShinyStone
-    ScriptEntry VisibleItems_Route207_SuperPotion
+    ScriptEntry VisibleItems_Route207_MoonStone
     ScriptEntry VisibleItems_FloaromaMeadow_MeadowPlate
     ScriptEntry VisibleItems_Route211East_TM29
     ScriptEntry VisibleItems_MtCoronet1FNorthRoom1_TM59
@@ -1214,8 +1214,8 @@ VisibleItems_IronIslandB3F_ShinyStone:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_Route207_SuperPotion:
-    SetVar VAR_0x8008, ITEM_SUPER_POTION
+VisibleItems_Route207_MoonStone:
+    SetVar VAR_0x8008, ITEM_MOON_STONE
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
     End

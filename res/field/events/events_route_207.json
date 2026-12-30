@@ -380,11 +380,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_SUPER_POTION",
+            "id": "LOCALID_ITEM_MOON_STONE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_207_SUPER_POTION",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_207_MOON_STONE",
             "script": 7145,
             "initial_dir": 0,
             "data": [],
