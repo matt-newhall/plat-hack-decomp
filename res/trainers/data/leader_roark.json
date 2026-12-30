@@ -13,7 +13,7 @@
             "species": "SPECIES_REGIROCK",
             "form": 0,
             "level": 30,
-            "item": "ITEM_SMOOTH_ROCK",
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_SANDSTORM",
                 "MOVE_STEALTH_ROCK",
@@ -22,13 +22,14 @@
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_IMPISH"
+            "nature": "NATURE_IMPISH",
+            "ability": "TRAINER_ABILITY_2"
         },
         {
             "species": "SPECIES_KINGLER",
             "form": 0,
             "level": 30,
-            "item": "ITEM_MYSTIC_WATER",
+            "item": "ITEM_CUSTAP_BERRY",
             "moves": [
                 "MOVE_CRABHAMMER",
                 "MOVE_SMART_STRIKE",
@@ -37,34 +38,34 @@
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_CAREFUL",
             "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
-            "species": "SPECIES_ARMALDO",
+            "species": "SPECIES_CRADILY",
             "form": 0,
             "level": 30,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_BIG_ROOT",
             "moves": [
-                "MOVE_ROCK_TOMB",
-                "MOVE_BUG_BITE",
-                "MOVE_KNOCK_OFF",
-                "MOVE_SANDSTORM"
+                "MOVE_GIGA_DRAIN",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_LEECH_SEED",
+                "MOVE_SLUDGE_BOMB"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_CAREFUL",
-            "ability": "TRAINER_ABILITY_1"
+            "nature": "NATURE_BOLD",
+            "ability": "TRAINER_ABILITY_2"
         },
         {
             "species": "SPECIES_AERODACTYL",
             "form": 0,
             "level": 30,
-            "item": "ITEM_SITRUS_BERRY",
+            "item": "ITEM_ASSAULT_VEST",
             "moves": [
                 "MOVE_DRAGON_TAIL",
                 "MOVE_ROCK_SLIDE",
-                "MOVE_DUAL_WINGBEAT",
+                "MOVE_BULLDOZE",
                 "MOVE_AQUA_TAIL"
             ],
             "iv_scale": 255,
@@ -76,9 +77,9 @@
             "species": "SPECIES_ESPEON",
             "form": 0,
             "level": 30,
-            "item": "ITEM_BRIGHTPOWDER",
+            "item": "ITEM_WISE_GLASSES",
             "moves": [
-                "MOVE_PSYSHOCK",
+                "MOVE_PSYBEAM",
                 "MOVE_FUTURE_SIGHT",
                 "MOVE_POWER_GEM",
                 "MOVE_CALM_MIND"

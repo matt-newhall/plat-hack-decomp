@@ -29,7 +29,7 @@
             "species": "SPECIES_PILOSWINE",
             "form": 0,
             "level": 29,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_EVIOLITE",
             "moves": [
                 "MOVE_ICE_SHARD",
                 "MOVE_STOMPING_TANTRUM",
@@ -42,26 +42,26 @@
             "ability": "TRAINER_ABILITY_HIDDEN"
         },
         {
-            "species": "SPECIES_CRADILY",
+            "species": "SPECIES_ARMALDO",
             "form": 0,
             "level": 29,
-            "item": "ITEM_BIG_ROOT",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_GIGA_DRAIN",
-                "MOVE_INGRAIN",
-                "MOVE_LEECH_SEED",
-                "MOVE_PROTECT"
+                "MOVE_ROCK_SLIDE",
+                "MOVE_X_SCISSOR",
+                "MOVE_KNOCK_OFF",
+                "MOVE_CRUSH_CLAW"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_BOLD",
-            "ability": "TRAINER_ABILITY_2"
+            "nature": "NATURE_JOLLY",
+            "ability": "TRAINER_ABILITY_1"
         },
         {
             "species": "SPECIES_RELICANTH",
             "form": 0,
             "level": 29,
-            "item": "ITEM_CHOICE_BAND",
+            "item": "ITEM_CHOICE_SCARF",
             "moves": [
                 "MOVE_HEAD_SMASH"
             ],

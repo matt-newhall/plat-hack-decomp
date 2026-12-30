@@ -64,8 +64,8 @@
             "item": "ITEM_EXPERT_BELT",
             "moves": [
                 "MOVE_FORCE_PALM",
-                "MOVE_ROCK_TOMB",
-                "MOVE_MEDITATE",
+                "MOVE_FIRE_PUNCH",
+                "MOVE_ICE_PUNCH",
                 "MOVE_ZEN_HEADBUTT"
             ],
             "iv_scale": 255,

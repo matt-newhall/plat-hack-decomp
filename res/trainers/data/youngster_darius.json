@@ -13,7 +13,7 @@
             "species": "SPECIES_LUNATONE",
             "form": 0,
             "level": 29,
-            "item": "ITEM_HARD_STONE",
+            "item": "ITEM_WIDE_LENS",
             "moves": [
                 "MOVE_PSYSHOCK",
                 "MOVE_ANCIENT_POWER",
@@ -22,7 +22,7 @@
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_MILD",
+            "nature": "NATURE_QUIET",
             "ability": "TRAINER_ABILITY_1"
         },
         {
@@ -45,7 +45,7 @@
             "species": "SPECIES_STEELIX",
             "form": 0,
             "level": 29,
-            "item": "ITEM_ASSAULT_VEST",
+            "item": "ITEM_METAL_COAT",
             "moves": [
                 "MOVE_IRON_TAIL",
                 "MOVE_DRAGON_TAIL",
