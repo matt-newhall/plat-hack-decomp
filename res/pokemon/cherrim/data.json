@@ -4,10 +4,10 @@
         "attack": 60,
         "defense": 70,
         "speed": 85,
-        "special_attack": 87,
+        "special_attack": 107,
         "special_defense": 88
     },
-    "types": [ "TYPE_GRASS", "TYPE_FAIRY" ],
+    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
     "catch_rate": 75,
     "base_exp_reward": 158,
     "ev_yields": {
