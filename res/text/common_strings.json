@@ -1175,6 +1175,14 @@
         "‘We hope you have a safe and\n",
         "wonderful flight!’"
       ]
+    },
+    {
+      "id": "CommonStrings_Text_PortaPCDisabledMessage",
+      "en_US": [
+        "The Porta-PC does not receive\n",
+        "signal here.\r",
+        "Its functionality will be limited."
+      ]
     }
   ]
 }

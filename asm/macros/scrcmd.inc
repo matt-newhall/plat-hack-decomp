@@ -5494,6 +5494,10 @@
     CallCommonScript 0x816
     .endm
 
+    .macro Common_DisablePortaPC
+    CallCommonScript 0x818
+    .endm
+
     .text
     .globl _start
 _start:

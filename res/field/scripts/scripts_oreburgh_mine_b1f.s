@@ -11,6 +11,7 @@
 
 OreburghMineB1F_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_OREBURGH_MINE
+    ClearFlag FLAG_PORTA_PC_DISABLED
     SetFlag FLAG_HIDE_OREBURGH_MINE_B1F_HIKER
     CallIfEq VAR_ARCEUS_EVENT_STATE, 1, OreburghMineB1F_ShowHiker
     End

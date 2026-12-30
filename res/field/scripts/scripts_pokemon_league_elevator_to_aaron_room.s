@@ -4,10 +4,10 @@
     ScriptEntry PokemonLeagueElevatorToAaronRoom_OnTransition
     ScriptEntry _0029
     ScriptEntry PokemonLeagueElevatorToAaronRoom_TriggerPlatformLift
+    ScriptEntry PokemonLeagueElevatorToAaronRoom_OnFrame
     ScriptEntryEnd
 
 PokemonLeagueElevatorToAaronRoom_OnTransition:
-    SetFlag FLAG_PORTA_PC_DISABLED
     SetVar VAR_MAP_LOCAL_0, 0
     InitPersistedMapFeaturesForPlatformLift
     CheckPlatformLiftNotUsedWhenEnteredMap VAR_MAP_LOCAL_1
@@ -21,6 +21,13 @@ _0029:
 PokemonLeagueElevatorToAaronRoom_TriggerPlatformLift:
     TriggerPlatformLift
     SetVar VAR_MAP_LOCAL_0, 1
+    End
+
+PokemonLeagueElevatorToAaronRoom_OnFrame:
+    SetVar VAR_MAP_LOCAL_2, 1
+    LockAll
+    Common_DisablePortaPC
+    ReleaseAll
     End
 
     .balign 4, 0

@@ -8,6 +8,7 @@
     ScriptEntry OreburghMineB2F_Machop3
     ScriptEntry OreburghMineB2F_Machop2
     ScriptEntry OreburghMineB2F_Worker
+    ScriptEntry OreburghMineB2F_OnFrame
     ScriptEntryEnd
 
 OreburghMineB2F_Roark:
@@ -103,4 +104,14 @@ OreburghMineB2F_Machop2:
 
 OreburghMineB2F_Worker:
     NPCMessage OreburghMineB2F_Text_IMetTheseMachopOnRoute207
+    End
+
+OreburghMineB2F_OnFrame:
+    SetVar VAR_MAP_LOCAL_1, 1
+    GoToIfSet FLAG_ROARK_RETURNED_TO_OREBURGH_GYM, OreburghMineB2F_OnFrame_End
+    LockAll
+    Common_DisablePortaPC
+    ReleaseAll
+
+OreburghMineB2F_OnFrame_End:
     End

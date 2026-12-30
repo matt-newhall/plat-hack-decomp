@@ -363,7 +363,6 @@ Route206_SkirmishZoneMenu:
     Message Route206_Text_KnockEmDead
     WaitButton
     CloseMessage
-    SetFlag FLAG_PORTA_PC_DISABLED
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8004, 309, Route206_ChallengeZoneX309
     GoToIfEq VAR_0x8004, 311, Route206_ChallengeZoneX311
@@ -510,6 +509,7 @@ Route206_ChallengeZoneX309:
     WaitMovement
     SetFlag FLAG_WAYWARD_CAVE_SKIMISH_ZONE_ENTERED
     Warp MAP_HEADER_WAYWARD_CAVE_1F, 0, 41, 52, DIR_NORTH
+    Common_DisablePortaPC
     ReleaseAll
     End
 
@@ -522,6 +522,7 @@ Route206_ChallengeZoneX311:
     WaitMovement
     SetFlag FLAG_WAYWARD_CAVE_SKIMISH_ZONE_ENTERED
     Warp MAP_HEADER_WAYWARD_CAVE_1F, 0, 41, 52, DIR_NORTH
+    Common_DisablePortaPC
     ReleaseAll
     End
 
@@ -534,6 +535,7 @@ Route206_ChallengeZoneY609:
     WaitMovement
     SetFlag FLAG_WAYWARD_CAVE_SKIMISH_ZONE_ENTERED
     Warp MAP_HEADER_WAYWARD_CAVE_1F, 0, 41, 52, DIR_NORTH
+    Common_DisablePortaPC
     ReleaseAll
     End
 

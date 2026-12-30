@@ -83,6 +83,7 @@
     ScriptEntry CommonScript_RocketMansionButler @ 0x815
     ScriptEntry CommonScript_IncreaseLevelCap @ 0x816
     ScriptEntry CommonScript_UseEscapeRope @ 0x817
+    ScriptEntry CommonScript_DisablePortaPC @ 0x818
     ScriptEntryEnd
 
 CommonScript_EmptyScript1:
@@ -2655,4 +2656,12 @@ CommonScript_UseEscapeRope:
     CloseMessage
     UseEscapeRope
     ReleaseAll
+    End
+
+CommonScript_DisablePortaPC:
+    SetFlag FLAG_PORTA_PC_DISABLED
+    Message CommonStrings_Text_PortaPCDisabledMessage
+    WaitButton
+    CloseMessage
+    ReturnCommonScript
     End
