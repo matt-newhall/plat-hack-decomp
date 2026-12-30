@@ -31,7 +31,7 @@
             "level": 30,
             "item": "ITEM_CUSTAP_BERRY",
             "moves": [
-                "MOVE_CRABHAMMER",
+                "MOVE_LIQUIDATION",
                 "MOVE_SMART_STRIKE",
                 "MOVE_HAMMER_ARM",
                 "MOVE_IRON_DEFENSE"
@@ -45,12 +45,12 @@
             "species": "SPECIES_CRADILY",
             "form": 0,
             "level": 30,
-            "item": "ITEM_BIG_ROOT",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_GIGA_DRAIN",
-                "MOVE_ANCIENT_POWER",
+                "MOVE_SOLAR_BEAM",
+                "MOVE_METEOR_BEAM",
                 "MOVE_LEECH_SEED",
-                "MOVE_SLUDGE_BOMB"
+                "MOVE_SANDSTORM"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
@@ -65,28 +65,28 @@
             "moves": [
                 "MOVE_DRAGON_TAIL",
                 "MOVE_ROCK_SLIDE",
-                "MOVE_BULLDOZE",
+                "MOVE_WING_ATTACK",
                 "MOVE_AQUA_TAIL"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_HARDY",
+            "nature": "NATURE_SERIOUS",
             "ability": "TRAINER_ABILITY_2"
         },
         {
             "species": "SPECIES_ESPEON",
             "form": 0,
             "level": 30,
-            "item": "ITEM_WISE_GLASSES",
+            "item": "ITEM_TWISTEDSPOON",
             "moves": [
-                "MOVE_PSYBEAM",
                 "MOVE_FUTURE_SIGHT",
                 "MOVE_POWER_GEM",
-                "MOVE_CALM_MIND"
+                "MOVE_HP_FIRE",
+                "MOVE_THUNDER_WAVE"
             ],
             "iv_scale": 255,
             "ball_seal": 0,
-            "nature": "NATURE_NAIVE",
+            "nature": "NATURE_RASH",
             "ability": "TRAINER_ABILITY_1"
         },
         {
