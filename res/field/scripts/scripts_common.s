@@ -1929,10 +1929,7 @@ _SimplePCMenu:
     BufferPlayerName 0
     Message pl_msg_00000213_00033
     InitGlobalTextMenu 1, 1, 0, VAR_0x8006
-    CallIfUnset FLAG_MET_BEBE, _SimplePC_SomeonesPC
-    CallIfSet FLAG_MET_BEBE, _SimplePC_BebePC
-    AddMenuEntryImm 24, 1
-    AddMenuEntryImm 25, 2
+    CallIfUnset FLAG_PORTA_PC_DISABLED, _SimplePCUnrestricted
     AddMenuEntryImm MenuEntries_Text_PC_Pokevial, 3
     AddMenuEntryImm 64, 4
     ShowMenu
@@ -1942,6 +1939,13 @@ _SimplePCMenu:
     GoToIfEq VAR_0x8008, 2, _SimplePC_VolatileStatus_Submenu
     GoToIfEq VAR_0x8008, 3, _SimplePCPokevialHandler
     GoTo _0F70
+
+_SimplePCUnrestricted:
+    CallIfUnset FLAG_MET_BEBE, _SimplePC_SomeonesPC
+    CallIfSet FLAG_MET_BEBE, _SimplePC_BebePC
+    AddMenuEntryImm 24, 1
+    AddMenuEntryImm 25, 2
+    Return
 
 _SimplePC_SomeonesPC:
     AddMenuEntryImm 58, 0
