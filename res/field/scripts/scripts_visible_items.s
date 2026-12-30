@@ -25,7 +25,7 @@
     ScriptEntry VisibleItems_EternaForest_NetBall
     ScriptEntry VisibleItems_EternaForest_GreenShard
     ScriptEntry VisibleItems_OldChateauSideRooms_OldGateau
-    ScriptEntry VisibleItems_Route205North_GuardSpec
+    ScriptEntry VisibleItems_Route205North_NestBall
     ScriptEntry VisibleItems_EternaCity_TM41
     ScriptEntry VisibleItems_ValorLakefront_Clefablite
     ScriptEntry VisibleItems_EternaCity_SuperPotion
@@ -261,11 +261,11 @@
     ScriptEntry VisibleItems_Route218_NetBall
     ScriptEntry VisibleItems_JubilifeCity_Potion
     ScriptEntry VisibleItems_TrainersSchool_OranBerry
-    ScriptEntry VisibleItems_OreburghCity_DireHit
+    ScriptEntry VisibleItems_OreburghCity_Stardust
     ScriptEntry VisibleItems_OreburghCity_YellowShard
     ScriptEntry VisibleItems_MtCoronet1FNorthRoom1_IceHeal
     ScriptEntry VisibleItems_TeamGalacticEternaBuilding2F_UltraBall
-    ScriptEntry VisibleItems_TeamGalacticEternaBuilding3F_XSpecial
+    ScriptEntry VisibleItems_TeamGalacticEternaBuilding3F_MaxEther
     ScriptEntry VisibleItems_TeamGalacticEternaBuilding4F_BlueShard
     ScriptEntry VisibleItems_TeamGalacticEternaBuilding4F_SecretKey
     ScriptEntry VisibleItems_OldChateauDiningArea_CleanseTag
@@ -482,8 +482,8 @@ VisibleItems_OldChateauSideRooms_OldGateau:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_Route205North_GuardSpec:
-    SetVar VAR_0x8008, ITEM_GUARD_SPEC
+VisibleItems_Route205North_NestBall:
+    SetVar VAR_0x8008, ITEM_NEST_BALL
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
     End
@@ -1898,8 +1898,8 @@ VisibleItems_TrainersSchool_OranBerry:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_OreburghCity_DireHit:
-    SetVar VAR_0x8008, ITEM_DIRE_HIT
+VisibleItems_OreburghCity_Stardust:
+    SetVar VAR_0x8008, ITEM_STARDUST
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
     End
@@ -1922,8 +1922,8 @@ VisibleItems_TeamGalacticEternaBuilding2F_UltraBall:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_TeamGalacticEternaBuilding3F_XSpecial:
-    SetVar VAR_0x8008, ITEM_X_SPECIAL
+VisibleItems_TeamGalacticEternaBuilding3F_MaxEther:
+    SetVar VAR_0x8008, ITEM_MAX_ETHER
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
     End
