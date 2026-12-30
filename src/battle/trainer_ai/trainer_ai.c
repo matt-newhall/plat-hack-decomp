@@ -241,6 +241,7 @@ static void AICmd_IfBattlerKnowsSoundMove(BattleSystem *battleSys, BattleContext
 static void AICmd_IfShouldRecover(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfMovesFirst(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfDoesNotMoveFirst(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfFutureSightPending(BattleSystem *battleSys, BattleContext *battleCtx);
 
 static u8 TrainerAI_MainSingles(BattleSystem *battleSys, BattleContext *battleCtx);
 static u8 TrainerAI_MainDoubles(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -3650,6 +3651,22 @@ static void AICmd_IfPranksterBlockedByDark(BattleSystem *battleSys, BattleContex
         && MOVE_DATA(AI_CONTEXT.move).class == CLASS_STATUS
         && hitsTarget
         && MON_HAS_TYPE(AI_CONTEXT.defender, TYPE_DARK)) {
+        AIScript_Iter(battleCtx, jump);
+    }
+}
+
+/**
+ * @brief Jump if a Future Sight or Doom Desire is already due to land on the target's slot.
+ *
+ * @param battleSys
+ * @param battleCtx
+ */
+static void AICmd_IfFutureSightPending(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    AIScript_Iter(battleCtx, 1);
+    int jump = AIScript_Read(battleCtx);
+
+    if (battleCtx->fieldConditions.futureSightTurns[AI_CONTEXT.defender] != 0) {
         AIScript_Iter(battleCtx, jump);
     }
 }

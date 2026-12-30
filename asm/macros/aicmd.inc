@@ -807,6 +807,11 @@
     .long (\jump-.) / 4 - 1
     .endm
 
+    .macro IfFutureSightPending jump:req
+    .long AICMD_IFFUTURESIGHTPENDING
+    .long (\jump-.) / 4 - 1
+    .endm
+
     .equ TABLE_END, 0xFFFFFFFF
 
     .macro TableEntry entry:req

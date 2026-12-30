@@ -304,6 +304,11 @@ Basic_ScoreMoveEffectByEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SURVIVE_WITH_1_HP, Basic_CheckEndure
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SET_TERRAIN, Basic_CheckTerrainMove
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SPEED_DOWN_HIT, Basic_CheckContrarySpeedDrop
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HIT_IN_3_TURNS, Basic_CheckFutureSight
+    PopOrEnd
+
+Basic_CheckFutureSight:
+    IfFutureSightPending ScoreMinus30
     PopOrEnd
 
 Basic_CheckCannotSleep:

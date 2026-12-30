@@ -147,6 +147,7 @@ ScriptCommand(AICMD_IFMOVEBLOCKEDBYTERRAIN,           AICmd_IfMoveBlockedByTerra
 ScriptCommand(AICMD_IFTERRAINMOVEFAILS,               AICmd_IfTerrainMoveFails)
 ScriptCommand(AICMD_IFATTACKERHASMOREHP,              AICmd_IfAttackerHasMoreHP)
 ScriptCommand(AICMD_IFPRANKSTERBLOCKEDBYDARK,         AICmd_IfPranksterBlockedByDark)
+ScriptCommand(AICMD_IFFUTURESIGHTPENDING,             AICmd_IfFutureSightPending)
 
 // clang-format on
 
