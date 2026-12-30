@@ -99,11 +99,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_HP_UP",
+            "id": "LOCALID_ITEM_PP_UP",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_225_HP_UP",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_225_PP_UP",
             "script": 7200,
             "initial_dir": 0,
             "data": [],
@@ -193,11 +193,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_REVIVE",
+            "id": "LOCALID_ITEM_SHED_SHELL",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_225_REVIVE",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_225_SHED_SHELL",
             "script": 7204,
             "initial_dir": 0,
             "data": [],

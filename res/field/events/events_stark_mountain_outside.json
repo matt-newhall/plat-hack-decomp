@@ -17,11 +17,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_MAX_ELIXIR",
+            "id": "LOCALID_ITEM_BURN_HEAL",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_OUTSIDE_MAX_ELIXIR",
+            "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_OUTSIDE_BURN_HEAL",
             "script": 7210,
             "initial_dir": 0,
             "data": [],

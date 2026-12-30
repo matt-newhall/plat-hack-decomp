@@ -192,11 +192,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_X_SP_DEF",
+            "id": "LOCALID_ITEM_LUXURY_BALL",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_UNK_003",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_205_SOUTH_X_SP_DEF",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_205_SOUTH_LUXURY_BALL",
             "script": 7017,
             "initial_dir": 0,
             "data": [],
@@ -458,11 +458,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_REPEL",
+            "id": "LOCALID_ITEM_MUSCLE_BAND",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_UNK_003",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_205_SOUTH_REPEL",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_205_SOUTH_MUSCLE_BAND",
             "script": 7126,
             "initial_dir": 0,
             "data": [],

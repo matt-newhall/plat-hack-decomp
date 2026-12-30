@@ -2,11 +2,11 @@
     "bg_events": [],
     "object_events": [
         {
-            "id": "LOCALID_ITEM_FULL_HEAL",
+            "id": "LOCALID_ITEM_HEART_SCALE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_SNOWPOINT_TEMPLE_B4F_FULL_HEAL",
+            "hidden_flag": "FLAG_OBTAINED_SNOWPOINT_TEMPLE_B4F_HEART_SCALE",
             "script": 7243,
             "initial_dir": 0,
             "data": [],

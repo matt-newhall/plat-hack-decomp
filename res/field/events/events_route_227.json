@@ -44,11 +44,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_BURN_HEAL",
+            "id": "LOCALID_ITEM_ARMOR_FOSSIL",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_227_BURN_HEAL",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_227_ARMOR_FOSSIL",
             "script": 7208,
             "initial_dir": 0,
             "data": [],
@@ -59,11 +59,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_ZINC",
+            "id": "LOCALID_ITEM_SKULL_FOSSIL",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_227_ZINC",
+            "hidden_flag": "FLAG_OBTAINED_ROUTE_227_SKULL_FOSSIL",
             "script": 7209,
             "initial_dir": 0,
             "data": [],

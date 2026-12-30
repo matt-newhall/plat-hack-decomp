@@ -196,11 +196,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_RARE_CANDY",
+            "id": "LOCALID_ITEM_HEART_SCALE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_FLOAROMA_MEADOW_RARE_CANDY",
+            "hidden_flag": "FLAG_OBTAINED_FLOAROMA_MEADOW_HEART_SCALE",
             "script": 7285,
             "initial_dir": 0,
             "data": [],

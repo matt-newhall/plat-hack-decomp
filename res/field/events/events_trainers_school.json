@@ -143,7 +143,7 @@
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_TRAINERS_SCHOOL_X_ATTACK",
+            "hidden_flag": "FLAG_OBTAINED_TRAINERS_SCHOOL_ORAN_BERRY",
             "script": 7258,
             "initial_dir": 0,
             "data": [],

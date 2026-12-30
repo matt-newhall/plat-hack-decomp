@@ -19,7 +19,7 @@
     ScriptEntry VisibleItems_Route204North_TM09
     ScriptEntry VisibleItems_ValleyWindworksOutside_TM24
     ScriptEntry VisibleItems_Route205South_Brightpowder
-    ScriptEntry VisibleItems_Route205South_XSpDef
+    ScriptEntry VisibleItems_Route205South_LuxuryBall
     ScriptEntry VisibleItems_EternaForest_LuminousMoss
     ScriptEntry VisibleItems_EternaForest_ParlyzHeal
     ScriptEntry VisibleItems_EternaForest_NetBall
@@ -169,7 +169,7 @@
     ScriptEntry VisibleItems_GalacticHQB2F_TM76
     ScriptEntry VisibleItems_GalacticHQ1F_TM61
     ScriptEntry VisibleItems_GalacticHQ3F_TM21
-    ScriptEntry VisibleItems_GalacticHQ2F_Revive
+    ScriptEntry VisibleItems_GalacticHQ2F_MaxRevive
     ScriptEntry VisibleItems_GalacticHQ3F_MaxElixir
     ScriptEntry VisibleItems_OreburghGateB1F_BigPearl
     ScriptEntry VisibleItems_MtCoronet2F_MaxRevive
@@ -251,24 +251,24 @@
     ScriptEntry VisibleItems_Route216_FullRestore
     ScriptEntry VisibleItems_OldChateauBackWestRoom_DreadPlate
     ScriptEntry VisibleItems_OldChateauBackEastRoom_TM65
-    ScriptEntry VisibleItems_EternaForest_Potion
+    ScriptEntry VisibleItems_EternaForest_AbilityCapsule
     ScriptEntry VisibleItems_AmitySquare_AmuletCoin
     ScriptEntry VisibleItems_RavagedPath_Potion
     ScriptEntry VisibleItems_ValleyWindworksOutside_CellBattery
     ScriptEntry VisibleItems_Route205South_SuperPotion
     ScriptEntry VisibleItems_Route204North_Awakening
-    ScriptEntry VisibleItems_Route203_XDefense
-    ScriptEntry VisibleItems_Route218_XAccuracy
+    ScriptEntry VisibleItems_Route203_Nugget
+    ScriptEntry VisibleItems_Route218_NetBall
     ScriptEntry VisibleItems_JubilifeCity_Potion
-    ScriptEntry VisibleItems_TrainersSchool_XAttack
+    ScriptEntry VisibleItems_TrainersSchool_OranBerry
     ScriptEntry VisibleItems_OreburghCity_DireHit
     ScriptEntry VisibleItems_OreburghCity_YellowShard
     ScriptEntry VisibleItems_MtCoronet1FNorthRoom1_IceHeal
-    ScriptEntry VisibleItems_TeamGalacticEternaBuilding2F_XSpeed
+    ScriptEntry VisibleItems_TeamGalacticEternaBuilding2F_UltraBall
     ScriptEntry VisibleItems_TeamGalacticEternaBuilding3F_XSpecial
     ScriptEntry VisibleItems_TeamGalacticEternaBuilding4F_BlueShard
     ScriptEntry VisibleItems_TeamGalacticEternaBuilding4F_SecretKey
-    ScriptEntry VisibleItems_OldChateauDiningArea_Eviolite
+    ScriptEntry VisibleItems_OldChateauDiningArea_CleanseTag
     ScriptEntry VisibleItems_OldChateauDiningArea_BigPearl
     ScriptEntry VisibleItems_Route209_Ether
     ScriptEntry VisibleItems_SolaceonTown_PPUp
@@ -324,7 +324,7 @@
     ScriptEntry VisibleItems_CelesticTown_Cameruptite
     ScriptEntry VisibleItems_Route207_TimerBall
     ScriptEntry VisibleItems_Unused7321_GriseousOrb
-    ScriptEntry VisibleItems_IronIslandIronRuins_BigNugget
+    ScriptEntry VisibleItems_IronIslandIronRuins_BigPearl
     ScriptEntry VisibleItems_MtCoronetIcebergRuins_Glalitite
     ScriptEntry VisibleItems_Route228RockPeakRuins_BigPearl
     ScriptEntry VisibleItems_LostTower_Skarmorite
@@ -446,7 +446,7 @@ VisibleItems_Route205South_Brightpowder:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_Route205South_XSpDef:
+VisibleItems_Route205South_LuxuryBall:
     SetVar VAR_0x8008, ITEM_LUXURY_BALL
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
@@ -1346,7 +1346,7 @@ VisibleItems_GalacticHQ3F_TM21:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_GalacticHQ2F_Revive:
+VisibleItems_GalacticHQ2F_MaxRevive:
     SetVar VAR_0x8008, ITEM_MAX_REVIVE
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
@@ -1838,7 +1838,7 @@ VisibleItems_OldChateauBackEastRoom_TM65:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_EternaForest_Potion:
+VisibleItems_EternaForest_AbilityCapsule:
     SetVar VAR_0x8008, ITEM_ABILITY_CAPSULE
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
@@ -1874,13 +1874,13 @@ VisibleItems_Route204North_Awakening:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_Route203_XDefense:
+VisibleItems_Route203_Nugget:
     SetVar VAR_0x8008, ITEM_NUGGET
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_Route218_XAccuracy:
+VisibleItems_Route218_NetBall:
     SetVar VAR_0x8008, ITEM_NET_BALL
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
@@ -1892,7 +1892,7 @@ VisibleItems_JubilifeCity_Potion:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_TrainersSchool_XAttack:
+VisibleItems_TrainersSchool_OranBerry:
     SetVar VAR_0x8008, ITEM_ORAN_BERRY
     SetVar VAR_0x8009, 3
     GoTo VisibleItems_TryGiveItem
@@ -1916,7 +1916,7 @@ VisibleItems_MtCoronet1FNorthRoom1_IceHeal:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_TeamGalacticEternaBuilding2F_XSpeed:
+VisibleItems_TeamGalacticEternaBuilding2F_UltraBall:
     SetVar VAR_0x8008, ITEM_ULTRA_BALL
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
@@ -1940,7 +1940,7 @@ VisibleItems_TeamGalacticEternaBuilding4F_SecretKey:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_OldChateauDiningArea_Eviolite:
+VisibleItems_OldChateauDiningArea_CleanseTag:
     SetVar VAR_0x8008, ITEM_CLEANSE_TAG
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem
@@ -2276,7 +2276,7 @@ VisibleItems_Unused7321_GriseousOrb:
     GoTo VisibleItems_TryGiveItem
     End
 
-VisibleItems_IronIslandIronRuins_BigNugget:
+VisibleItems_IronIslandIronRuins_BigPearl:
     SetVar VAR_0x8008, ITEM_BIG_PEARL
     SetVar VAR_0x8009, 1
     GoTo VisibleItems_TryGiveItem

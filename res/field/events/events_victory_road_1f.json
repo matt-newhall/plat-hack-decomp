@@ -27,11 +27,11 @@
     ],
     "object_events": [
         {
-            "id": "LOCALID_ITEM_RARE_CANDY",
+            "id": "LOCALID_ITEM_MAX_ETHER",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_RARE_CANDY",
+            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_MAX_ETHER",
             "script": 7183,
             "initial_dir": 0,
             "data": [],
@@ -42,11 +42,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_MAX_REPEL",
+            "id": "LOCALID_ITEM_MAX_REVIVE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_MAX_REPEL",
+            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_MAX_REVIVE",
             "script": 7182,
             "initial_dir": 0,
             "data": [],
@@ -87,11 +87,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_ZINC",
+            "id": "LOCALID_ITEM_PP_UP",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_ZINC",
+            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_PP_UP",
             "script": 7184,
             "initial_dir": 0,
             "data": [],

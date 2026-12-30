@@ -36,7 +36,7 @@
             "graphics_id": "OBJ_EVENT_GFX_ITEM_TM",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_GALACTIC_HQ_B2F_TM26",
+            "hidden_flag": "FLAG_OBTAINED_GALACTIC_HQ_B2F_TM76",
             "script": 7164,
             "initial_dir": 0,
             "data": [],
@@ -126,11 +126,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_ZINC",
+            "id": "LOCALID_ITEM_BERSERK_GENE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_GALACTIC_HQ_B2F_ZINC",
+            "hidden_flag": "FLAG_OBTAINED_GALACTIC_HQ_B2F_BERSERK_GENE",
             "script": 7244,
             "initial_dir": 0,
             "data": [],

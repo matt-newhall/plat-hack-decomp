@@ -193,11 +193,11 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_RARE_CANDY",
+            "id": "LOCALID_ITEM_STAR_PIECE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY",
+            "hidden_flag": "FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE",
             "script": 7150,
             "initial_dir": 0,
             "data": [],
