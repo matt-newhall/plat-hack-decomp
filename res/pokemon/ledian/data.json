@@ -35,6 +35,7 @@
     "learnset": {
         "by_level": [
             [ 1, "MOVE_TACKLE" ],
+            [ 1, "MOVE_BULLET_PUNCH" ],
             [ 5, "MOVE_SUPERSONIC" ],
             [ 8, "MOVE_COMET_PUNCH" ],
             [ 11, "MOVE_SWIFT" ],
@@ -43,14 +44,22 @@
             [ 17, "MOVE_SAFEGUARD" ],
             [ 19, "MOVE_MACH_PUNCH" ],
             [ 21, "MOVE_ROOST" ],
+            [ 23, "MOVE_BRICK_BREAK" ],
             [ 24, "MOVE_STRUGGLE_BUG" ],
             [ 29, "MOVE_BATON_PASS" ],
             [ 33, "MOVE_DIZZY_PUNCH" ],
+            [ 36, "MOVE_FORCE_PALM" ],
             [ 36, "MOVE_ENCORE" ],
+            [ 39, "MOVE_DRAIN_PUNCH" ],
+            [ 40, "MOVE_METEOR_MASH" ],
             [ 42, "MOVE_AIR_SLASH" ],
             [ 45, "MOVE_BUG_BUZZ" ],
             [ 47, "MOVE_DOUBLE_EDGE" ],
-            [ 52, "MOVE_U_TURN" ]
+            [ 50, "MOVE_SKY_UPPERCUT" ],
+            [ 52, "MOVE_U_TURN" ],
+            [ 54, "MOVE_FOCUS_BLAST" ],
+            [ 57, "MOVE_CLOSE_COMBAT" ],
+            [ 66, "MOVE_FOCUS_PUNCH" ]
         ],
         "by_tm": [
             "TM01",

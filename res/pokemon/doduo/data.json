@@ -40,16 +40,22 @@
             [ 7, "MOVE_RAGE" ],
             [ 9, "MOVE_FURY_ATTACK" ],
             [ 14, "MOVE_PURSUIT" ],
+            [ 16, "MOVE_MUD_BOMB" ],
             [ 17, "MOVE_PLUCK" ],
             [ 19, "MOVE_DOUBLE_HIT" ],
+            [ 23, "MOVE_BULLDOZE" ],
             [ 26, "MOVE_FEATHER_DANCE" ],
             [ 28, "MOVE_UPROAR" ],
             [ 30, "MOVE_MIRROR_MOVE" ],
+            [ 32, "MOVE_STOMPING_TANTRUM" ],
             [ 33, "MOVE_JUMP_KICK" ],
             [ 36, "MOVE_DRILL_PECK" ],
             [ 39, "MOVE_ENDEAVOR" ],
+            [ 40, "MOVE_DRILL_RUN" ],
             [ 43, "MOVE_THRASH" ],
-            [ 45, "MOVE_BRAVE_BIRD" ]
+            [ 45, "MOVE_BRAVE_BIRD" ],
+            [ 47, "MOVE_HIGH_HORSEPOWER" ],
+            [ 56, "MOVE_HEADLONG_RUSH" ]
         ],
         "by_tm": [
             "TM08",

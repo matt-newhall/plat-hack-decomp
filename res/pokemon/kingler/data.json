@@ -49,6 +49,7 @@
             [ 36, "MOVE_X_SCISSOR" ],
             [ 42, "MOVE_SLAM" ],
             [ 44, "MOVE_HIGH_HORSEPOWER" ],
+            [ 46, "MOVE_IRON_HEAD" ],
             [ 49, "MOVE_SUPERPOWER" ],
             [ 54, "MOVE_CRABHAMMER" ]
         ],

@@ -40,6 +40,7 @@
             [ 8, "MOVE_ROLLOUT" ],
             [ 12, "MOVE_GLARE" ],
             [ 16, "MOVE_SCREECH" ],
+            [ 17, "MOVE_MUD_SHOT" ],
             [ 19, "MOVE_POISON_TAIL" ],
             [ 22, "MOVE_SECRET_POWER" ],
             [ 25, "MOVE_SMART_STRIKE" ],
@@ -55,7 +56,10 @@
             [ 45, "MOVE_DRAGON_RUSH" ],
             [ 47, "MOVE_BODY_SLAM" ],
             [ 49, "MOVE_DOUBLE_EDGE" ],
-            [ 52, "MOVE_ENDEAVOR" ]
+            [ 52, "MOVE_EARTH_POWER" ],
+            [ 56, "MOVE_ENDEAVOR" ],
+            [ 62, "MOVE_EARTHQUAKE" ],
+            [ 74, "MOVE_HEADLONG_RUSH" ]
         ],
         "by_tm": [
             "TM10",

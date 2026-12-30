@@ -48,10 +48,12 @@
             [ 34, "MOVE_UPROAR" ],
             [ 36, "MOVE_HYPER_VOICE" ],
             [ 38, "MOVE_ROOST" ],
+            [ 40, "MOVE_PSYCHIC" ],
             [ 46, "MOVE_MOONBLAST" ],
             [ 48, "MOVE_HYPNOSIS" ],
             [ 50, "MOVE_BRAVE_BIRD" ],
-            [ 53, "MOVE_DREAM_EATER" ]
+            [ 53, "MOVE_DREAM_EATER" ],
+            [ 54, "MOVE_EXPANDING_FORCE" ]
         ],
         "by_tm": [
             "TM08",

@@ -53,7 +53,8 @@
             [ 47, "MOVE_AQUA_TAIL" ],
             [ 50, "MOVE_THRASH" ],
             [ 53, "MOVE_SUPERPOWER" ],
-            [ 60, "MOVE_HYDRO_PUMP" ]
+            [ 60, "MOVE_HYDRO_PUMP" ],
+            [ 64, "MOVE_KNOCK_OFF" ]
         ],
         "by_tm": [
             "TM01",

@@ -46,7 +46,9 @@
             [ 25, "MOVE_MIST" ],
             [ 27, "MOVE_LEECH_LIFE" ],
             [ 29, "MOVE_HAZE" ],
+            [ 32, "MOVE_SILVER_WIND" ],
             [ 35, "MOVE_BATON_PASS" ],
+            [ 35, "MOVE_LUNGE" ],
             [ 37, "MOVE_BUG_BUZZ" ],
             [ 47, "MOVE_STICKY_WEB" ]
         ],

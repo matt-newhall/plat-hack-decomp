@@ -40,16 +40,21 @@
             [ 1, "MOVE_LEAF_STORM" ],
             [ 6, "MOVE_SWEET_SCENT" ],
             [ 10, "MOVE_STOMP" ],
+            [ 14, "MOVE_TWISTER" ],
             [ 16, "MOVE_MAGICAL_LEAF" ],
             [ 18, "MOVE_LEAF_TORNADO" ],
+            [ 20 ,"MOVE_DRAGON_BREATH" ],
             [ 21, "MOVE_WHIRLWIND" ],
             [ 30, "MOVE_TAILWIND" ],
+            [ 34, "MOVE_DRAGON_TAIL" ],
             [ 36, "MOVE_AIR_SLASH" ],
             [ 41, "MOVE_BODY_SLAM" ],
             [ 44, "MOVE_PETAL_BLIZZARD" ],
+            [ 46, "MOVE_DRAGON_RUSH" ],
             [ 50, "MOVE_SYNTHESIS" ],
             [ 53, "MOVE_OUTRAGE" ],
-            [ 56, "MOVE_SOLAR_BEAM" ]
+            [ 56, "MOVE_SOLAR_BEAM" ],
+            [ 59, "MOVE_SCALE_SHOT" ]
         ],
         "by_tm": [
             "TM05",

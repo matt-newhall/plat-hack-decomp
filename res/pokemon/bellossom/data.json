@@ -35,6 +35,7 @@
     "learnset": {
         "by_level": [
             [ 1, "MOVE_PETAL_BLIZZARD" ],
+            [ 1, "MOVE_DRAINING_KISS" ],
             [ 1, "MOVE_ACID" ],
             [ 1, "MOVE_ABSORB" ],
             [ 1, "MOVE_SWEET_SCENT" ],

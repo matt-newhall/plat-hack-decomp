@@ -40,17 +40,22 @@
             [ 7, "MOVE_ABSORB" ],
             [ 10, "MOVE_MEGA_DRAIN" ],
             [ 13, "MOVE_LEECH_SEED" ],
+            [ 16, "MOVE_FIRE_SPIN" ],
             [ 16, "MOVE_MAGICAL_LEAF" ],
             [ 19, "MOVE_RAZOR_LEAF" ],
             [ 22, "MOVE_WORRY_SEED" ],
             [ 25, "MOVE_GRASSY_GLIDE" ],
             [ 28, "MOVE_GIGA_DRAIN" ],
+            [ 30, "MOVE_INCINERATE" ],
             [ 31, "MOVE_BULLET_SEED" ],
             [ 34, "MOVE_PETAL_BLIZZARD" ],
             [ 36, "MOVE_PETAL_DANCE" ],
+            [ 40, "MOVE_MYSTICAL_FIRE" ],
             [ 43, "MOVE_DOUBLE_EDGE" ],
             [ 45, "MOVE_SOLAR_BEAM" ],
-            [ 48, "MOVE_LEAF_STORM" ]
+            [ 50, "MOVE_FLAMETHROWER" ],
+            [ 56, "MOVE_LEAF_STORM" ],
+            [ 65, "MOVE_OVERHEAT" ]
         ],
         "by_tm": [
             "TM05",

@@ -34,7 +34,6 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_CLOSE_COMBAT" ],
             [ 1, "MOVE_WING_ATTACK" ],
             [ 1, "MOVE_TACKLE" ],
             [ 1, "MOVE_GROWL" ],
@@ -45,11 +44,17 @@
             [ 28, "MOVE_AERIAL_ACE" ],
             [ 29, "MOVE_DUAL_WINGBEAT" ],
             [ 33, "MOVE_TAKE_DOWN" ],
+            [ 34, "MOVE_SUBMISSION" ],
             [ 35, "MOVE_FEATHER_DANCE" ],
             [ 37, "MOVE_AIR_SLASH" ],
+            [ 43, "MOVE_ACROBATICS" ],
+            [ 47, "MOVE_CLOSE_COMBAT" ],
             [ 49, "MOVE_BRAVE_BIRD" ],
+            [ 50, "MOVE_AURA_SPHERE" ],
+            [ 54, "MOVE_VACUUM_WAVE" ],
             [ 57, "MOVE_FINAL_GAMBIT" ],
-            [ 62, "MOVE_TAILWIND" ]
+            [ 62, "MOVE_TAILWIND" ],
+            [ 66, "MOVE_FOCUS_BLAST" ]
         ],
         "by_tm": [
             "TM01",

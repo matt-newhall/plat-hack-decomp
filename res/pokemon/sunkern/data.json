@@ -38,6 +38,7 @@
             [ 7, "MOVE_ABSORB" ],
             [ 10, "MOVE_MEGA_DRAIN" ],
             [ 12, "MOVE_MAGICAL_LEAF" ],
+            [ 12, "MOVE_FIRE_SPIN" ],
             [ 16, "MOVE_RAZOR_LEAF" ],
             [ 19, "MOVE_WORRY_SEED" ],
             [ 22, "MOVE_GRASSY_GLIDE" ],

@@ -49,12 +49,14 @@
             [ 27, "MOVE_PUNISHMENT" ],
             [ 29, "MOVE_CHARM" ],
             [ 31, "MOVE_ASSURANCE" ],
+            [ 35, "MOVE_NIGHT_SLASH" ],
             [ 36, "MOVE_SCREECH" ],
             [ 42, "MOVE_SLASH" ],
             [ 44, "MOVE_HYPER_VOICE" ],
             [ 47, "MOVE_FOUL_PLAY" ],
             [ 54, "MOVE_PLAY_ROUGH" ],
-            [ 57, "MOVE_GUNK_SHOT" ]
+            [ 57, "MOVE_GUNK_SHOT" ],
+            [ 62, "MOVE_KNOCK_OFF" ]
         ],
         "by_tm": [
             "TM05",

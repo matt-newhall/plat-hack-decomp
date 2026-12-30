@@ -45,9 +45,11 @@
             [ 24, "MOVE_STOMP" ],
             [ 29, "MOVE_FLAIL" ],
             [ 32, "MOVE_X_SCISSOR" ],
+            [ 34, "MOVE_IRON_HEAD" ],
             [ 36, "MOVE_SLAM" ],
             [ 44, "MOVE_SUPERPOWER" ],
-            [ 47, "MOVE_CRABHAMMER" ]
+            [ 47, "MOVE_CRABHAMMER" ],
+            [ 50, "MOVE_METEOR_MASH" ]
         ],
         "by_tm": [
             "TM10",

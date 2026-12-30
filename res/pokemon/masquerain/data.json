@@ -34,6 +34,7 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
+            [ 1, "MOVE_TAILWIND" ],
             [ 1, "MOVE_WHIRLWIND" ],
             [ 1, "MOVE_WATER_GUN" ],
             [ 1, "MOVE_QUICK_ATTACK" ],
@@ -48,11 +49,17 @@
             [ 28, "MOVE_AIR_CUTTER" ],
             [ 30, "MOVE_STUN_SPORE" ],
             [ 32, "MOVE_AIR_SLASH" ],
+            [ 33, "MOVE_DUAL_WINGBEAT" ],
+            [ 35, "MOVE_LUNGE" ],
+            [ 37, "MOVE_U_TURN" ],
             [ 38, "MOVE_GIGA_DRAIN" ],
+            [ 40, "MOVE_SILVER_WIND" ],
+            [ 42, "MOVE_SCALD" ],
             [ 44, "MOVE_BUG_BUZZ" ],
             [ 48, "MOVE_LEECH_LIFE" ],
+            [ 50, "MOVE_ACROBATICS" ],
             [ 51, "MOVE_HYDRO_PUMP" ],
-            [ 53, "MOVE_SCALD" ]
+            [ 55, "MOVE_HURRICANE" ]
         ],
         "by_tm": [
             "TM08",

@@ -38,6 +38,7 @@
             [ 1, "MOVE_WATER_GUN" ],
             [ 1, "MOVE_WHIRLPOOL" ],
             [ 1, "MOVE_FAINT_ATTACK" ],
+            [ 1, "MOVE_SUPER_FANG" ],
             [ 5, "MOVE_SCREECH" ],
             [ 9, "MOVE_SCARY_FACE" ],
             [ 11, "MOVE_REFRESH" ],

@@ -52,6 +52,7 @@
             [ 43, "MOVE_PSYCHIC_FANGS" ],
             [ 45, "MOVE_SCALE_SHOT" ],
             [ 47, "MOVE_SCREECH" ],
+            [ 55, "MOVE_FOUL_PLAY" ],
             [ 59, "MOVE_AQUA_TAIL" ],
             [ 62, "MOVE_THRASH" ],
             [ 65, "MOVE_SUPERPOWER" ],

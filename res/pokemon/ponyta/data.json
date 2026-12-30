@@ -42,13 +42,17 @@
             [ 25, "MOVE_FIRE_SPIN" ],
             [ 28, "MOVE_FLAME_WHEEL" ],
             [ 30, "MOVE_STOMP" ],
+            [ 33, "MOVE_MEGA_KICK" ],
             [ 36, "MOVE_HIGH_HORSEPOWER" ],
             [ 41, "MOVE_TAKE_DOWN" ],
             [ 43, "MOVE_JUMP_KICK" ],
             [ 45, "MOVE_PLAY_ROUGH" ],
+            [ 47, "MOVE_DOUBLE_EDGE" ],
             [ 50, "MOVE_FIRE_BLAST" ],
+            [ 50, "MOVE_EXTREME_SPEED" ],
             [ 52, "MOVE_INFERNO" ],
-            [ 55, "MOVE_FLARE_BLITZ" ]
+            [ 55, "MOVE_FLARE_BLITZ" ],
+            [ 62, "MOVE_GIGA_IMPACT" ]
         ],
         "by_tm": [
             "TM06",

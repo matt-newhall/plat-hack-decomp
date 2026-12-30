@@ -54,6 +54,7 @@
             [ 40, "MOVE_SCALE_SHOT" ],
             [ 42, "MOVE_AIR_SLASH" ],
             [ 44, "MOVE_BUG_BUZZ" ],
+            [ 45, "MOVE_LUNGE" ],
             [ 47, "MOVE_EARTH_POWER" ],
             [ 52, "MOVE_UPROAR" ],
             [ 56, "MOVE_EARTHQUAKE" ],

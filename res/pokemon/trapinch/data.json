@@ -46,6 +46,7 @@
             [ 24, "MOVE_BULLDOZE" ],
             [ 26, "MOVE_DIG" ],
             [ 28, "MOVE_CRUNCH" ],
+            [ 33, "MOVE_BUG_BITE" ],
             [ 36, "MOVE_EARTH_POWER" ],
             [ 44, "MOVE_FIRST_IMPRESSION" ],
             [ 50, "MOVE_EARTHQUAKE" ],

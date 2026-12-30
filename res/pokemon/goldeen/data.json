@@ -42,11 +42,15 @@
             [ 20, "MOVE_SMART_STRIKE" ],
             [ 25, "MOVE_AQUA_RING" ],
             [ 30, "MOVE_FLAIL" ],
+            [ 33, "MOVE_DOUBLE_HIT" ],
             [ 35, "MOVE_WATERFALL" ],
             [ 38, "MOVE_FLIP_TURN" ],
             [ 40, "MOVE_BRINE" ],
+            [ 41, "MOVE_AQUA_JET" ],
             [ 43, "MOVE_SCALE_SHOT" ],
-            [ 48, "MOVE_MEGAHORN" ]
+            [ 48, "MOVE_MEGAHORN" ],
+            [ 52, "MOVE_HYPER_DRILL" ],
+            [ 60, "MOVE_LAST_RESORT" ]
         ],
         "by_tm": [
             "TM10",

@@ -44,9 +44,11 @@
             [ 16, "MOVE_QUICK_ATTACK" ],
             [ 20, "MOVE_DOUBLE_KICK" ],
             [ 24, "MOVE_CHARM" ],
+            [ 26, "MOVE_ROLLING_KICK" ],
             [ 27, "MOVE_DIZZY_PUNCH" ],
             [ 29, "MOVE_BATON_PASS" ],
             [ 32, "MOVE_HEADBUTT" ],
+            [ 34, "MOVE_TRIPLE_KICK" ],
             [ 36, "MOVE_JUMP_KICK" ],
             [ 41, "MOVE_AURA_SPHERE" ],
             [ 43, "MOVE_BOUNCE" ],
@@ -55,7 +57,8 @@
             [ 51, "MOVE_FLATTER" ],
             [ 53, "MOVE_HEALING_WISH" ],
             [ 56, "MOVE_CLOSE_COMBAT" ],
-            [ 59, "MOVE_HI_JUMP_KICK" ]
+            [ 59, "MOVE_HI_JUMP_KICK" ],
+            [ 59, "MOVE_AXE_KICK" ]
         ],
         "by_tm": [
             "TM01",

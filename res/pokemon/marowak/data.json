@@ -34,6 +34,7 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
+            [ 1, "MOVE_DESTINY_BOND" ],
             [ 1, "MOVE_FALSE_SWIPE" ],
             [ 1, "MOVE_GROWL" ],
             [ 1, "MOVE_MUD_SLAP" ],
@@ -45,11 +46,17 @@
             [ 21, "MOVE_REVENGE" ],
             [ 23, "MOVE_FLING" ],
             [ 25, "MOVE_STOMPING_TANTRUM" ],
+            [ 28, "MOVE_SHADOW_BONE" ],
+            [ 34, "MOVE_SHADOW_BALL" ],
             [ 36, "MOVE_FOCUS_ENERGY" ],
+            [ 40, "MOVE_GRUDGE" ],
             [ 42, "MOVE_ENDEAVOR" ],
+            [ 46, "MOVE_HEX" ],
             [ 48, "MOVE_BONEMERANG" ],
+            [ 50, "MOVE_POLTERGEIST" ],
             [ 54, "MOVE_THRASH" ],
-            [ 60, "MOVE_DOUBLE_EDGE" ]
+            [ 60, "MOVE_DOUBLE_EDGE" ],
+            [ 72, "MOVE_SHADOW_FORCE" ]
         ],
         "by_tm": [
             "TM01",

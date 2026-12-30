@@ -34,6 +34,7 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
+            [ 1, "MOVE_COMEUPPANCE" ],
             [ 1, "MOVE_GROWL" ],
             [ 1, "MOVE_LEER" ],
             [ 1, "MOVE_PECK" ],
@@ -48,9 +49,13 @@
             [ 27, "MOVE_MIRROR_MOVE" ],
             [ 30, "MOVE_U_TURN" ],
             [ 32, "MOVE_FOCUS_ENERGY" ],
+            [ 32, "MOVE_NIGHT_SLASH" ],
             [ 36, "MOVE_ROOST" ],
             [ 41, "MOVE_DRILL_PECK" ],
-            [ 45, "MOVE_DRILL_RUN" ]
+            [ 45, "MOVE_DRILL_RUN" ],
+            [ 50, "MOVE_FOUL_PLAY" ],
+            [ 56, "MOVE_BRAVE_BIRD" ],
+            [ 62, "MOVE_SUCKER_PUNCH" ]
         ],
         "by_tm": [
             "TM07",

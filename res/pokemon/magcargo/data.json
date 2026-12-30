@@ -39,9 +39,11 @@
             [ 1, "MOVE_SMOG" ],
             [ 1, "MOVE_YAWN" ],
             [ 1, "MOVE_EARTH_POWER" ],
+            [ 13, "MOVE_CLAMP" ],
             [ 20, "MOVE_FIRE_SPIN" ],
             [ 22, "MOVE_ROCK_BLAST" ],
             [ 25, "MOVE_ANCIENT_POWER" ],
+            [ 26, "MOVE_LIQUIDATION" ],
             [ 27, "MOVE_SAND_TOMB" ],
             [ 30, "MOVE_INCINERATE" ],
             [ 32, "MOVE_ROCK_SLIDE" ],
@@ -50,9 +52,12 @@
             [ 39, "MOVE_HEAT_CRASH" ],
             [ 41, "MOVE_POWER_GEM" ],
             [ 43, "MOVE_BODY_SLAM" ],
+            [ 45, "MOVE_MUDDY_WATER" ],
             [ 47, "MOVE_RECOVER" ],
             [ 51, "MOVE_FLARE_BLITZ" ],
-            [ 54, "MOVE_FLAMETHROWER" ]
+            [ 54, "MOVE_FLAMETHROWER" ],
+            [ 58, "MOVE_SCALD" ],
+            [ 65, "MOVE_HYDRO_PUMP"]
         ],
         "by_tm": [
             "TM10",

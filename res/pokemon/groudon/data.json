@@ -53,7 +53,8 @@
             [ 57, "MOVE_HEAT_CRASH" ],
             [ 75, "MOVE_FIRE_BLAST" ],
             [ 84, "MOVE_SOLAR_BEAM" ],
-            [ 90, "MOVE_ERUPTION" ]
+            [ 90, "MOVE_ERUPTION" ],
+            [ 95, "MOVE_FISSURE" ]
         ],
         "by_tm": [
             "TM01",

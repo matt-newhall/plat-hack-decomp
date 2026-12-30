@@ -50,6 +50,7 @@
             [ 35, "MOVE_AIR_SLASH" ],
             [ 38, "MOVE_BUG_BUZZ" ],
             [ 41, "MOVE_EARTH_POWER" ],
+            [ 45, "MOVE_LUNGE" ],
             [ 50, "MOVE_UPROAR" ],
             [ 54, "MOVE_EARTHQUAKE" ],
             [ 56, "MOVE_DRAGON_RUSH" ],

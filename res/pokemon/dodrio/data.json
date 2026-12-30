@@ -41,16 +41,22 @@
             [ 9, "MOVE_RAGE" ],
             [ 12, "MOVE_FURY_ATTACK" ],
             [ 15, "MOVE_PURSUIT" ],
+            [ 17, "MOVE_MUD_BOMB" ],
             [ 18, "MOVE_PLUCK" ],
             [ 20, "MOVE_DOUBLE_HIT" ],
+            [ 24, "MOVE_BULLDOZE" ],
             [ 26, "MOVE_UPROAR" ],
             [ 29, "MOVE_FEATHER_DANCE" ],
             [ 31, "MOVE_MIRROR_MOVE" ],
+            [ 32, "MOVE_STOMPING_TANTRUM" ],
             [ 34, "MOVE_JUMP_KICK" ],
             [ 38, "MOVE_DRILL_PECK" ],
             [ 43, "MOVE_ENDEAVOR" ],
+            [ 45, "MOVE_DRILL_RUN" ],
             [ 49, "MOVE_BRAVE_BIRD" ],
-            [ 51, "MOVE_THRASH" ]
+            [ 51, "MOVE_THRASH" ],
+            [ 57, "MOVE_HIGH_HORSEPOWER" ],
+            [ 68, "MOVE_HEADLONG_RUSH" ]
         ],
         "by_tm": [
             "TM05",

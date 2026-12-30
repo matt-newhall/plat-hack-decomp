@@ -38,6 +38,7 @@
             [ 1, "MOVE_CHARM" ],
             [ 4, "MOVE_WATER_GUN" ],
             [ 13, "MOVE_WISH" ],
+            [ 15, "MOVE_PLAY_ROUGH" ],
             [ 17, "MOVE_WATER_PULSE" ],
             [ 20, "MOVE_CAPTIVATE" ],
             [ 22, "MOVE_DRAINING_KISS" ],
@@ -47,9 +48,11 @@
             [ 34, "MOVE_SWEET_KISS" ],
             [ 37, "MOVE_TAKE_DOWN" ],
             [ 40, "MOVE_BABY_DOLL_EYES" ],
+            [ 42, "MOVE_DAZZLING_GLEAM" ],
             [ 43, "MOVE_AQUA_RING" ],
             [ 49, "MOVE_SAFEGUARD" ],
-            [ 51, "MOVE_HYDRO_PUMP" ]
+            [ 51, "MOVE_HYDRO_PUMP" ],
+            [ 55, "MOVE_MOONBLAST" ]
         ],
         "by_tm": [
             "TM03",

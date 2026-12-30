@@ -36,6 +36,8 @@
         "by_level": [
             [ 1, "MOVE_BOUNCE" ],
             [ 1, "MOVE_POUND" ],
+            [ 1, "MOVE_SNORE" ],
+            [ 1, "MOVE_WEATHER_BALL" ],
             [ 1, "MOVE_DOUBLE_SLAP" ],
             [ 18, "MOVE_BUBBLE_BEAM" ],
             [ 24, "MOVE_MUD_BOMB" ],
@@ -44,7 +46,8 @@
             [ 42, "MOVE_SCALD" ],
             [ 52, "MOVE_HYDRO_PUMP" ],
             [ 56, "MOVE_DOUBLE_EDGE" ],
-            [ 59, "MOVE_BOOMBURST" ]
+            [ 59, "MOVE_BOOMBURST" ],
+            [ 64, "MOVE_TRUMP_CARD" ]
         ],
         "by_tm": [
             "TM01",

@@ -46,6 +46,7 @@
             [ 42, "MOVE_BODY_PRESS" ],
             [ 45, "MOVE_HEAT_CRASH" ],
             [ 48, "MOVE_DETECT" ],
+            [ 50, "MOVE_EARTHQUAKE" ],
             [ 51, "MOVE_GRAVITY" ],
             [ 54, "MOVE_ZEN_HEADBUTT" ],
             [ 60, "MOVE_HEAVY_SLAM" ],
@@ -53,7 +54,9 @@
             [ 66, "MOVE_HAMMER_ARM" ],
             [ 68, "MOVE_SUPERPOWER" ],
             [ 72, "MOVE_GIGA_IMPACT" ],
-            [ 78, "MOVE_CRUSH_GRIP" ]
+            [ 78, "MOVE_CRUSH_GRIP" ],
+            [ 89, "MOVE_HEADLONG_RUSH" ],
+            [ 100, "MOVE_FISSURE" ]
         ],
         "by_tm": [
             "TM01",

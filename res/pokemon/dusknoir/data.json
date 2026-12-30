@@ -52,13 +52,21 @@
             [ 28, "MOVE_MEAN_LOOK" ],
             [ 31, "MOVE_NIGHTMARE" ],
             [ 33, "MOVE_HEX" ],
+            [ 34, "MOVE_FORCE_PALM" ],
             [ 36, "MOVE_CURSE" ],
+            [ 38, "MOVE_DRAIN_PUNCH" ],
+            [ 40, "MOVE_CROSS_CHOP" ],
             [ 42, "MOVE_SHADOW_BALL" ],
+            [ 45, "MOVE_SUPERPOWER" ],
             [ 46, "MOVE_LEECH_LIFE" ],
+            [ 49, "MOVE_AURA_SPHERE" ],
             [ 50, "MOVE_PHANTOM_FORCE" ],
+            [ 51, "MOVE_MACH_PUNCH" ],
             [ 52, "MOVE_FUTURE_SIGHT" ],
             [ 54, "MOVE_POLTERGEIST" ],
-            [ 56, "MOVE_DESTINY_BOND" ]
+            [ 56, "MOVE_DESTINY_BOND" ],
+            [ 64, "MOVE_CLOSE_COMBAT" ],
+            [ 69, "MOVE_DYNAMIC_PUNCH" ]
         ],
         "by_tm": [
             "TM01",

@@ -46,12 +46,16 @@
             [ 33, "MOVE_CRUNCH" ],
             [ 36, "MOVE_AQUA_TAIL" ],
             [ 38, "MOVE_SCALD" ],
+            [ 40, "MOVE_SMART_STRIKE" ],
             [ 41, "MOVE_AURA_SPHERE" ],
-            [ 46, "MOVE_FLIP_TURN" ],
-            [ 56, "MOVE_WAVE_CRASH" ],
-            [ 59, "MOVE_OUTRAGE" ],
-            [ 61, "MOVE_HYDRO_PUMP" ],
-            [ 63, "MOVE_SKULL_BASH" ]
+            [ 50, "MOVE_FLIP_TURN" ],
+            [ 52, "MOVE_GYRO_BALL" ],
+            [ 59, "MOVE_WAVE_CRASH" ],
+            [ 62, "MOVE_FLASH_CANNON" ],
+            [ 64, "MOVE_OUTRAGE" ],
+            [ 68, "MOVE_HYDRO_PUMP" ],
+            [ 73, "MOVE_SKULL_BASH" ],
+            [ 81, "MOVE_STEEL_BEAM" ]
         ],
         "by_tm": [
             "TM01",

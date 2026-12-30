@@ -51,8 +51,11 @@
             [ 34, "MOVE_AQUA_TAIL" ],
             [ 36, "MOVE_BRINE" ],
             [ 38, "MOVE_PSYCH_UP" ],
+            [ 40, "MOVE_PSYCHO_SHIFT" ],
             [ 43, "MOVE_HYDRO_PUMP" ],
-            [ 47, "MOVE_FLIP_TURN" ]
+            [ 47, "MOVE_FLIP_TURN" ],
+            [ 59, "MOVE_EXPANDING_FORCE" ],
+            [ 80, "MOVE_PSYCHO_BOOST" ]
         ],
         "by_tm": [
             "TM01",

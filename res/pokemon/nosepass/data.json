@@ -35,18 +35,23 @@
     "learnset": {
         "by_level": [
             [ 1, "MOVE_TACKLE" ],
+            [ 1, "MOVE_MAGNET_RISE" ],
             [ 4, "MOVE_MAGNITUDE" ],
             [ 7, "MOVE_BLOCK" ],
             [ 10, "MOVE_ROCK_THROW" ],
+            [ 10, "MOVE_THUNDER_SHOCK"],
             [ 13, "MOVE_THUNDER_WAVE" ],
             [ 16, "MOVE_REST" ],
+            [ 17, "MOVE_SHOCK_WAVE" ],
             [ 19, "MOVE_SPARK" ],
             [ 21, "MOVE_LOCK_ON" ],
             [ 23, "MOVE_SAND_TOMB" ],
             [ 25, "MOVE_ROCK_BLAST" ],
+            [ 28, "MOVE_WILD_CHARGE" ],
             [ 31, "MOVE_ROCK_SLIDE" ],
             [ 34, "MOVE_DISCHARGE" ],
             [ 36, "MOVE_GRAVITY" ],
+            [ 38, "MOVE_THUNDERBOLT" ],
             [ 39, "MOVE_HIGH_HORSEPOWER" ],
             [ 41, "MOVE_POWER_GEM" ],
             [ 44, "MOVE_EARTH_POWER" ],
@@ -54,7 +59,8 @@
             [ 48, "MOVE_STONE_EDGE" ],
             [ 50, "MOVE_ZAP_CANNON" ],
             [ 52, "MOVE_METEOR_BEAM" ],
-            [ 54, "MOVE_STEEL_BEAM" ]
+            [ 54, "MOVE_STEEL_BEAM" ],
+            [ 59, "MOVE_THUNDER" ]
         ],
         "by_tm": [
             "TM10",

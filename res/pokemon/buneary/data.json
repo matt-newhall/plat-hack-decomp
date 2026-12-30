@@ -49,7 +49,8 @@
             [ 47, "MOVE_PLAY_ROUGH" ],
             [ 49, "MOVE_BOUNCE" ],
             [ 52, "MOVE_HEALING_WISH" ],
-            [ 55, "MOVE_SKY_UPPERCUT" ]
+            [ 55, "MOVE_SKY_UPPERCUT" ],
+            [ 56, "MOVE_MACH_PUNCH" ]
         ],
         "by_tm": [
             "TM01",

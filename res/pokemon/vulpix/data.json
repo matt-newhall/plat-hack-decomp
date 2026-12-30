@@ -36,9 +36,11 @@
         "by_level": [
             [ 1, "MOVE_TAIL_WHIP" ],
             [ 1, "MOVE_EMBER" ],
+            [ 1, "MOVE_BABY_DOLL_EYES" ],
             [ 4, "MOVE_DISABLE" ],
             [ 8, "MOVE_QUICK_ATTACK" ],
             [ 12, "MOVE_SPITE" ],
+            [ 15, "MOVE_FAIRY_WIND" ],
             [ 16, "MOVE_FIRE_SPIN" ],
             [ 19, "MOVE_INCINERATE" ],
             [ 21, "MOVE_TAIL_SLAP" ],
@@ -50,9 +52,11 @@
             [ 37, "MOVE_IMPRISON" ],
             [ 39, "MOVE_FLAMETHROWER" ],
             [ 44, "MOVE_SAFEGUARD" ],
+            [ 47, "MOVE_DAZZLING_GLEAM" ],
             [ 50, "MOVE_FLARE_BLITZ" ],
             [ 52, "MOVE_INFERNO" ],
-            [ 55, "MOVE_FIRE_BLAST" ]
+            [ 55, "MOVE_FIRE_BLAST" ],
+            [ 57, "MOVE_MOONBLAST" ]
         ],
         "by_tm": [
             "TM04",
