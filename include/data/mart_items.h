@@ -116,18 +116,6 @@ const u16 VeilstoneDeptStoreStock_1F_LEFT[] = {
     SHOP_ITEM_END
 };
 
-const u16 VeilstoneDeptStoreStock_2F_UP[] = {
-    ITEM_X_SPEED,
-    ITEM_X_ATTACK,
-    ITEM_X_DEFENSE,
-    ITEM_GUARD_SPEC,
-    ITEM_DIRE_HIT,
-    ITEM_X_ACCURACY,
-    ITEM_X_SPECIAL,
-    ITEM_X_SP_DEF,
-    SHOP_ITEM_END
-};
-
 const u16 VeilstoneDeptStoreStock_2F_MID[] = {
     ITEM_FIRE_STONE,
     ITEM_WATER_STONE,
@@ -224,7 +212,6 @@ const u16 *PokeMartSpecialties[] = {
     [MART_SPECIALTIES_ID_PASTORIA] = PastoriaMartSpecialties,
     [MART_SPECIALTIES_ID_VEILSTONE_1F_RIGHT] = VeilstoneDeptStoreStock_1F_RIGHT,
     [MART_SPECIALTIES_ID_VEILSTONE_1F_LEFT] = VeilstoneDeptStoreStock_1F_LEFT,
-    [MART_SPECIALTIES_ID_VEILSTONE_2F_UP] = VeilstoneDeptStoreStock_2F_UP,
     [MART_SPECIALTIES_ID_VEILSTONE_2F_MID] = VeilstoneDeptStoreStock_2F_MID,
     [MART_SPECIALTIES_ID_VEILSTONE_3F_UP] = VeilstoneDeptStoreStock_3F_UP,
     [MART_SPECIALTIES_ID_VEILSTONE_3F_DOWN] = VeilstoneDeptStoreStock_3F_DOWN,

@@ -35,17 +35,17 @@
       ]
     },
     {
-      "id": "VeilstoneStore2F_Text_DireHitIsForYou",
+      "id": "VeilstoneStore2F_Text_SuggestASunStone",
       "en_US": [
-        "When you need to make sure attacks hit\n",
-        "the target hard... Dire Hit is for you."
+        "May I suggest a Sun Stone? It makes\n",
+        "certain species of Pokémon evolve."
       ]
     },
     {
-      "id": "VeilstoneStore2F_Text_TreatItToXAccuracy",
+      "id": "VeilstoneStore2F_Text_SuggestADuskStone",
       "en_US": [
-        "If your Pokémon has trouble with aim,\n",
-        "try treating it to an X Accuracy."
+        "Our Dusk Stones are quite popular.\n",
+        "Murkrow and Misdreavus love them!"
       ]
     },
     {

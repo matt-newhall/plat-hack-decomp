@@ -8,7 +8,6 @@
     ScriptEntry VeilstoneStore2F_BugCatcher1
     ScriptEntry VeilstoneStore2F_BugCatcher2
     ScriptEntry VeilstoneStore2F_PoketchVendor
-    ScriptEntry VeilstoneStore2F_TopVendor
     ScriptEntry VeilstoneStore2F_MiddleVendor
     ScriptEntry VeilstoneStore2F_Directory
     ScriptEntryEnd
@@ -38,8 +37,8 @@ VeilstoneStore2F_AttendantPersonalized:
     GetRandom VAR_RESULT, 4
     GoToIfEq VAR_RESULT, 0, VeilstoneStore2F_AttendantProtein
     GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantCarbos
-    GoToIfEq VAR_RESULT, 2, VeilstoneStore2F_AttendantDireHit
-    GoTo VeilstoneStore2F_AttendantXAccuracy
+    GoToIfEq VAR_RESULT, 2, VeilstoneStore2F_AttendantSunStone
+    GoTo VeilstoneStore2F_AttendantDuskStone
 
 VeilstoneStore2F_AttendantPleaseEnjoyYourself:
     Message VeilstoneStore2F_Text_PleaseEnjoyYourself
@@ -62,15 +61,15 @@ VeilstoneStore2F_AttendantCarbos:
     ReleaseAll
     End
 
-VeilstoneStore2F_AttendantDireHit:
-    Message VeilstoneStore2F_Text_DireHitIsForYou
+VeilstoneStore2F_AttendantSunStone:
+    Message VeilstoneStore2F_Text_SuggestASunStone
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-VeilstoneStore2F_AttendantXAccuracy:
-    Message VeilstoneStore2F_Text_TreatItToXAccuracy
+VeilstoneStore2F_AttendantDuskStone:
+    Message VeilstoneStore2F_Text_SuggestADuskStone
     WaitButton
     CloseMessage
     ReleaseAll
@@ -121,10 +120,6 @@ VeilstoneStore2F_PoketchVendorDeclined:
 
 VeilstoneStore2F_Unused:
     NPCMessage VeilstoneStore2F_Text_GivingCounterAppAsPromotion
-    End
-
-VeilstoneStore2F_TopVendor:
-    PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_UP
     End
 
 VeilstoneStore2F_MiddleVendor:
