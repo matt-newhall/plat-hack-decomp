@@ -181,9 +181,74 @@ PokemonMansionOffice_OldMan:
     PlaySE SEQ_SE_CONFIRM
     LockAll
     FacePlayer
+    GoToIfUnset FLAG_RECEIVED_POKEMON_MANSION_OFFICE_STONE, PokemonMansionOffice_OfferStone
     GetNationalDexEnabled VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, PokemonMansionOffice_OldManNationalDexEnabled
     GoTo PokemonMansionOffice_OldManMessage
+
+PokemonMansionOffice_OfferStone:
+    Message PokemonMansionOffice_Text_ButlerThanks
+    GoTo PokemonMansionOffice_ChooseStone
+
+PokemonMansionOffice_ChooseStone:
+    Message PokemonMansionOffice_Text_WhichStone
+    InitLocalTextMenu 1, 1, 0, VAR_RESULT
+    AddMenuEntryImm PokemonMansionOffice_Text_SunStone, 0
+    AddMenuEntryImm PokemonMansionOffice_Text_DuskStone, 1
+    AddMenuEntryImm PokemonMansionOffice_Text_ShinyStone, 2
+    AddMenuEntryImm PokemonMansionOffice_Text_DawnStone, 3
+    AddMenuEntryImm PokemonMansionOffice_Text_LetMeThink, 4
+    ShowMenu
+    GoToIfEq VAR_RESULT, 0, PokemonMansionOffice_ChooseSunStone
+    GoToIfEq VAR_RESULT, 1, PokemonMansionOffice_ChooseDuskStone
+    GoToIfEq VAR_RESULT, 2, PokemonMansionOffice_ChooseShinyStone
+    GoToIfEq VAR_RESULT, 3, PokemonMansionOffice_ChooseDawnStone
+    GoTo PokemonMansionOffice_DeclineStone
+
+PokemonMansionOffice_ChooseSunStone:
+    SetVar VAR_0x8004, ITEM_SUN_STONE
+    GoTo PokemonMansionOffice_ConfirmStone
+
+PokemonMansionOffice_ChooseDuskStone:
+    SetVar VAR_0x8004, ITEM_DUSK_STONE
+    GoTo PokemonMansionOffice_ConfirmStone
+
+PokemonMansionOffice_ChooseShinyStone:
+    SetVar VAR_0x8004, ITEM_SHINY_STONE
+    GoTo PokemonMansionOffice_ConfirmStone
+
+PokemonMansionOffice_ChooseDawnStone:
+    SetVar VAR_0x8004, ITEM_DAWN_STONE
+    GoTo PokemonMansionOffice_ConfirmStone
+
+PokemonMansionOffice_ConfirmStone:
+    BufferItemName 0, VAR_0x8004
+    Message PokemonMansionOffice_Text_ConfirmStone
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, PokemonMansionOffice_ChooseStone
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, PokemonMansionOffice_StoneBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_RECEIVED_POKEMON_MANSION_OFFICE_STONE
+    Message PokemonMansionOffice_Text_StoneServeYouWell
+    WaitButton
+    GoTo PokemonMansionOffice_EndStoneOffer
+
+PokemonMansionOffice_StoneBagIsFull:
+    Common_MessageBagIsFull
+    GoTo PokemonMansionOffice_EndStoneOffer
+
+PokemonMansionOffice_DeclineStone:
+    Message PokemonMansionOffice_Text_TakeYourTime
+    WaitButton
+    GoTo PokemonMansionOffice_EndStoneOffer
+
+PokemonMansionOffice_EndStoneOffer:
+    CloseMessage
+    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManFaceSouth
+    WaitMovement
+    ReleaseAll
+    End
 
 PokemonMansionOffice_OldManNationalDexEnabled:
     GoToIfSet FLAG_TALKED_TO_POKEMON_MANSION_OFFICE_OLD_MAN_NATIONAL_DEX, PokemonMansionOffice_OldManMessage

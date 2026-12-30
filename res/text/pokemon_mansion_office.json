@@ -219,6 +219,61 @@
         "hooligans have their eyes on it!\r",
         "Steal it? Not on my watch!"
       ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_ButlerThanks",
+      "en_US": [
+        "Butler: Ah, our young hero! The master\n",
+        "has not stopped singing your praises.\r",
+        "He has asked that you choose a stone\n",
+        "from his private collection, as thanks\f",
+        "for ridding us of Team Rocket.\r"
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_WhichStone",
+      "en_US": "Which one would you like?"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_SunStone",
+      "en_US": "Sun Stone"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_DuskStone",
+      "en_US": "Dusk Stone"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_ShinyStone",
+      "en_US": "Shiny Stone"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_DawnStone",
+      "en_US": "Dawn Stone"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_LetMeThink",
+      "en_US": "Let me think"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_ConfirmStone",
+      "en_US": [
+        "The {STRVAR_1 8, 0, 0}, then?\n",
+        "A fine choice. Are you certain?"
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_TakeYourTime",
+      "en_US": [
+        "Butler: Of course. Do take your time.\n",
+        "The collection is not going anywhere."
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_StoneServeYouWell",
+      "en_US": [
+        "Butler: May it serve you and your\n",
+        "Pokémon well."
+      ]
     }
   ]
 }
