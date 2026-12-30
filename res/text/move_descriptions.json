@@ -4330,11 +4330,10 @@
     {
       "id": "pl_msg_00000646_00445",
       "en_US": [
-        "If it is the opposite\n",
-        "gender of the user,\n",
-        "the foe is charmed\n",
+        "The foe is charmed\n",
         "into sharply lowering\n",
-        "its Sp. Atk stat."
+        "its Sp. Atk stat.\n",
+        "\n"
       ]
     },
     {
