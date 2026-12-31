@@ -3671,7 +3671,8 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
         battleCtx->tryMoveCheckState++;
 
     case TRY_MOVE_STATE_PSYCHIC_TERRAIN:
-        if (battleCtx->defender != BATTLER_NONE
+        if ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
+            && battleCtx->defender != BATTLER_NONE
             && BattleControllerPlayer_CheckPsychicTerrain(battleSys, battleCtx) == TRUE) {
             battleCtx->tryMoveCheckState = TRY_MOVE_STATE_CHECK_MOVE_HITS;
             return;
