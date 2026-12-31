@@ -3605,9 +3605,9 @@ enum TryMoveState {
     TRY_MOVE_STATE_TRIGGER_REDIRECTION_ABILITIES,
     TRY_MOVE_STATE_CHECK_MOVE_HITS,
     TRY_MOVE_STATE_CHECK_MOVE_HIT_OVERRIDES,
+    TRY_MOVE_STATE_PSYCHIC_TERRAIN,
     TRY_MOVE_STATE_TRIGGER_IMMUNITY_ABILITIES,
     TRY_MOVE_STATE_PRANKSTER_IMMUNITY,
-    TRY_MOVE_STATE_PSYCHIC_TERRAIN,
     TRY_MOVE_STATE_CHECK_TYPE_CHART,
     TRY_MOVE_CHOICE_MULTI_TURN_CONFLICT,
 
@@ -3651,6 +3651,16 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
 
         battleCtx->tryMoveCheckState++;
 
+    case TRY_MOVE_STATE_PSYCHIC_TERRAIN:
+        if ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
+            && battleCtx->defender != BATTLER_NONE
+            && BattleControllerPlayer_CheckPsychicTerrain(battleSys, battleCtx) == TRUE) {
+            battleCtx->tryMoveCheckState = TRY_MOVE_STATE_CHECK_MOVE_HITS;
+            return;
+        }
+
+        battleCtx->tryMoveCheckState++;
+
     case TRY_MOVE_STATE_TRIGGER_IMMUNITY_ABILITIES:
         if ((battleCtx->multiHitCheckFlags & SYSCTL_SKIP_IMMUNITY_TRIGGERS) == FALSE
             && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
@@ -3667,16 +3677,6 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
             && BattleControllerPlayer_TriggerPranksterImmunity(battleSys, battleCtx) == 1) {
             battleCtx->tryMoveCheckState = TRY_MOVE_START;
             battleCtx->abilityCheckState = IMMUNITY_ABILITY_STATE_START;
-            return;
-        }
-
-        battleCtx->tryMoveCheckState++;
-
-    case TRY_MOVE_STATE_PSYCHIC_TERRAIN:
-        if ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
-            && battleCtx->defender != BATTLER_NONE
-            && BattleControllerPlayer_CheckPsychicTerrain(battleSys, battleCtx) == TRUE) {
-            battleCtx->tryMoveCheckState = TRY_MOVE_STATE_CHECK_MOVE_HITS;
             return;
         }
 
