@@ -3653,6 +3653,7 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
 
     case TRY_MOVE_STATE_TRIGGER_IMMUNITY_ABILITIES:
         if ((battleCtx->multiHitCheckFlags & SYSCTL_SKIP_IMMUNITY_TRIGGERS) == FALSE
+            && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
             && battleCtx->defender != BATTLER_NONE
             && BattleControllerPlayer_TriggerImmunityAbilities(battleSys, battleCtx) == 1) {
             return;
