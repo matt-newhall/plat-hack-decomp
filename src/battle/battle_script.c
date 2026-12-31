@@ -2232,7 +2232,8 @@ static BOOL BtlCmd_GoToMoveScript(BattleSystem *battleSys, BattleContext *battle
     if (battleCtx->defender == BATTLER_NONE) {
         battleCtx->commandNext = BATTLE_CONTROL_UPDATE_MOVE_BUFFERS;
         BattleScript_Jump(battleCtx, NARC_INDEX_BATTLE__SKILL__SUB_SEQ, subscript_no_target);
-    } else if (BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == FALSE) {
+    } else if (BattleControllerPlayer_TriggerPowder(battleCtx) == FALSE
+        && BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == FALSE) {
         BattleSystem_TryParentalBond(battleSys, battleCtx);
         BattleScript_Jump(battleCtx, NARC_INDEX_BATTLE__SKILL__WAZA_SEQ, battleCtx->moveCur);
     }
@@ -3751,7 +3752,8 @@ static BOOL BtlCmd_SetMirrorMove(BattleSystem *battleSys, BattleContext *battleC
             BattleSystem_CheckRedirectionAbilities(battleSys, battleCtx, battleCtx->attacker, move);
             ATTACKER_ACTION[BATTLE_ACTION_CHOOSE_TARGET] = battleCtx->defender;
 
-            if (BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == FALSE) {
+            if (BattleControllerPlayer_TriggerPowder(battleCtx) == FALSE
+                && BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == FALSE) {
                 BattleSystem_TryParentalBond(battleSys, battleCtx);
                 BattleScript_Jump(battleCtx, NARC_INDEX_BATTLE__SKILL__WAZA_SEQ, move);
             }

@@ -157,4 +157,15 @@ void BattleControllerPlayer_CheckMoveHit(BattleSystem *battleSys, BattleContext 
  */
 BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *battleCtx);
 
+/**
+ * @brief Check if the attacker is powdered and its current move is a
+ * Fire-type move.
+ *
+ * If so, load the explosion script in place of the move.
+ *
+ * @param battleCtx
+ * @return TRUE if the powder exploded; FALSE otherwise.
+ */
+BOOL BattleControllerPlayer_TriggerPowder(BattleContext *battleCtx);
+
 #endif // POKEPLATINUM_BATTLE_CONTROLLER_H

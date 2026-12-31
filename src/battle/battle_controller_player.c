@@ -3482,6 +3482,25 @@ BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *b
     return FALSE;
 }
 
+BOOL BattleControllerPlayer_TriggerPowder(BattleContext *battleCtx)
+{
+    if (ATTACKER_TURN_FLAGS.powdered == FALSE
+        || (Battler_MoveType(battleCtx, battleCtx->attacker, battleCtx->moveCur) != TYPE_FIRE
+            && (battleCtx->moveCur != MOVE_NATURAL_GIFT || Battler_NaturalGiftType(battleCtx, battleCtx->attacker) != TYPE_FIRE))) {
+        return FALSE;
+    }
+
+    ATTACKER_TURN_FLAGS.powdered = FALSE;
+    battleCtx->msgBattlerTemp = battleCtx->attacker;
+    battleCtx->battleStatusMask |= SYSCTL_CHECK_LOOP_ONLY_ONCE;
+
+    LOAD_SUBSEQ(subscript_powder_fire_move);
+    battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+    battleCtx->commandNext = BATTLE_CONTROL_LOOP_FAINTED;
+
+    return TRUE;
+}
+
 static void BattleControllerPlayer_ExecScript(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     if (BattleScript_Exec(battleSys, battleCtx) == TRUE) {
@@ -3545,17 +3564,7 @@ static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleCon
     case BEFORE_MOVE_STATE_POWDER_CHECK:
         battleCtx->beforeMoveCheckState++;
 
-        if (ATTACKER_TURN_FLAGS.powdered && (
-                Battler_MoveType(battleCtx, battleCtx->attacker, battleCtx->moveCur) == TYPE_FIRE
-                || (battleCtx->moveCur == MOVE_NATURAL_GIFT && Battler_NaturalGiftType(battleCtx, battleCtx->attacker) == TYPE_FIRE)
-        )) {
-            ATTACKER_TURN_FLAGS.powdered = 0;
-            battleCtx->msgBattlerTemp = battleCtx->attacker;
-
-            LOAD_SUBSEQ(subscript_powder_fire_move);
-            battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
-            battleCtx->commandNext = BATTLE_CONTROL_LOOP_FAINTED;
-
+        if (BattleControllerPlayer_TriggerPowder(battleCtx) == TRUE) {
             return;
         }
 
