@@ -3818,6 +3818,8 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
             return;
         }
 
+        DEFENDER_SELF_TURN_FLAGS.statusFlags &= ~SELF_TURN_FLAG_SUBSTITUTE_HIT;
+
         if (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_LEAVE_WITH_1_HP
             && DEFENDING_MON.curHP + battleCtx->damage <= 0) {
             battleCtx->damage = (DEFENDING_MON.curHP - 1) * -1;
