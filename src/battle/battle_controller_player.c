@@ -3589,7 +3589,9 @@ static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleCon
         battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
         battleCtx->commandNext = BATTLE_CONTROL_TRY_MOVE;
 
-        BattleSystem_UpdateLastResort(battleSys, battleCtx);
+        if (battleCtx->attacker == battleCtx->battlerActionOrder[battleCtx->turnOrderCounter]) {
+            BattleSystem_UpdateLastResort(battleSys, battleCtx);
+        }
     }
 
     BattleSystem_UpdateMetronomeCount(battleSys, battleCtx);
@@ -4528,6 +4530,11 @@ static void BattleControllerPlayer_LoopSpreadMoves(BattleSystem *battleSys, Batt
             battleCtx->battlerCounter = battleCtx->savedBattlerCounter;
             battleCtx->savedBattlerCounter = 0;
         }
+    }
+
+    if ((battleCtx->moveCur == MOVE_HOWL || battleCtx->moveCur == MOVE_LIFE_DEW)
+        && battleCtx->battlerCounter >= BattleSystem_GetMaxBattlers(battleSys)) {
+        battleCtx->attacker = battleCtx->battlerActionOrder[battleCtx->turnOrderCounter];
     }
 
     BattleControllerPlayer_UpdateFlagsWhenHit(battleSys, battleCtx);
