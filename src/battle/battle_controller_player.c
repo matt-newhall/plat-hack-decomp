@@ -3060,7 +3060,7 @@ static BOOL BattleControllerPlayer_TriggerPranksterImmunity(BattleSystem *battle
         case IMMUNITY_ABILITY_STATE_CHECK:
             if (Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_PRANKSTER
                 && MOVE_DATA(battleCtx->moveTemp).class == CLASS_STATUS
-                && MOVE_DATA(battleCtx->moveTemp).range != RANGE_OPPONENT_SIDE
+                && CURRENT_MOVE_DATA.range != RANGE_OPPONENT_SIDE
                 && MON_HAS_TYPE(battleCtx->defender, TYPE_DARK)
                 && BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) != BattleSystem_GetBattlerSide(battleSys, battleCtx->defender)) {
                 battleCtx->moveStatusFlags |= MOVE_STATUS_INEFFECTIVE;
@@ -3099,7 +3099,8 @@ static BOOL BattleControllerPlayer_TriggerPranksterImmunity(BattleSystem *battle
  */
 static BOOL BattleControllerPlayer_CheckPsychicTerrain(BattleSystem *battleSys, BattleContext *battleCtx)
 {
-    if (BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battleCtx->defender, battleCtx->moveTemp) == FALSE) {
+    if (CURRENT_MOVE_DATA.range == RANGE_OPPONENT_SIDE
+        || BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battleCtx->defender, battleCtx->moveTemp) == FALSE) {
         return FALSE;
     }
 
