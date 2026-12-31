@@ -6802,7 +6802,12 @@ static BOOL BtlCmd_MagicCoat(BattleSystem *battleSys, BattleContext *battleCtx)
     battleCtx->magicCoatMon = attacker;
     battleCtx->attacker = battleCtx->defender;
 
-    if (battleCtx->sideConditions[target].followMe
+    if (CURRENT_MOVE_DATA.range == RANGE_ADJACENT_OPPONENTS || CURRENT_MOVE_DATA.range == RANGE_ALL_ADJACENT) {
+        battleCtx->savedBattlerCounter = battleCtx->battlerCounter;
+        battleCtx->battlerCounter = 0;
+        battleCtx->spreadHitMask = 0;
+        battleCtx->commandNext = BATTLE_CONTROL_LOOP_SPREAD_MOVES;
+    } else if (battleCtx->sideConditions[target].followMe
         && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_STALWART
         && FOLLOW_ME_MON(target).curHP) {
         battleCtx->defender = FOLLOW_ME_USER(target);
@@ -6810,11 +6815,6 @@ static BOOL BtlCmd_MagicCoat(BattleSystem *battleSys, BattleContext *battleCtx)
         && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_STALWART
         && !IS_RAGE_POWDER_IMMUNE(battleCtx->attacker)) {
         battleCtx->defender = RAGE_POWDER_USER(target);
-    } else if (CURRENT_MOVE_DATA.range == RANGE_ADJACENT_OPPONENTS || CURRENT_MOVE_DATA.range == RANGE_ALL_ADJACENT) {
-        battleCtx->savedBattlerCounter = battleCtx->battlerCounter;
-        battleCtx->battlerCounter = 0;
-        battleCtx->spreadHitMask = 0;
-        battleCtx->commandNext = BATTLE_CONTROL_LOOP_SPREAD_MOVES;
     } else {
         target = BattleSystem_Defender(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveCur, TRUE, RANGE_SINGLE_TARGET);
         if (battleCtx->selfTurnFlags[target].lightningRodActivated || battleCtx->selfTurnFlags[target].stormDrainActivated) {
