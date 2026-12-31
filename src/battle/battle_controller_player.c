@@ -3692,6 +3692,7 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
         if ((itemEffect == HOLD_EFFECT_CHOICE_ATK
             || itemEffect == HOLD_EFFECT_CHOICE_SPEED
             || itemEffect == HOLD_EFFECT_CHOICE_SPATK)
+            && battleCtx->attacker == battleCtx->battlerActionOrder[battleCtx->turnOrderCounter]
             && ATTACKING_MON.moveEffectsData.choiceLockedMove != MOVE_NONE
             && ATTACKING_MON.moveEffectsData.choiceLockedMove != battleCtx->moveTemp) {
             battleCtx->moveStatusFlags |= MOVE_STATUS_FAILED;
@@ -4690,7 +4691,8 @@ static BOOL BattleControllerPlayer_MoveFailedThisTurn(BattleContext *battleCtx)
 
 static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, BattleContext *battleCtx)
 {
-    u8 itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->attacker);
+    int turnBattler = battleCtx->battlerActionOrder[battleCtx->turnOrderCounter];
+    u8 itemEffect = Battler_HeldItemEffect(battleCtx, turnBattler);
 
     if ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN)
         || (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN)) {
@@ -4700,10 +4702,10 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
             if (battleCtx->moveTemp != MOVE_STRUGGLE
                 && (battleCtx->moveTemp != MOVE_U_TURN || (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE)
                 && (battleCtx->moveTemp != MOVE_BATON_PASS || (battleCtx->battleStatusMask2 & SYSCTL_MOVE_SUCCEEDED) == FALSE)) {
-                ATTACKING_MON.moveEffectsData.choiceLockedMove = battleCtx->moveTemp;
+                battleCtx->battleMons[turnBattler].moveEffectsData.choiceLockedMove = battleCtx->moveTemp;
             }
         } else {
-            ATTACKING_MON.moveEffectsData.choiceLockedMove = MOVE_NONE;
+            battleCtx->battleMons[turnBattler].moveEffectsData.choiceLockedMove = MOVE_NONE;
         }
     }
 
