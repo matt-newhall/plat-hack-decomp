@@ -3693,6 +3693,7 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
             || itemEffect == HOLD_EFFECT_CHOICE_SPEED
             || itemEffect == HOLD_EFFECT_CHOICE_SPATK)
             && battleCtx->attacker == battleCtx->battlerActionOrder[battleCtx->turnOrderCounter]
+            && battleCtx->moveTemp != MOVE_STRUGGLE
             && ATTACKING_MON.moveEffectsData.choiceLockedMove != MOVE_NONE
             && ATTACKING_MON.moveEffectsData.choiceLockedMove != battleCtx->moveTemp) {
             battleCtx->moveStatusFlags |= MOVE_STATUS_FAILED;
