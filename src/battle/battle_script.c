@@ -7937,11 +7937,11 @@ static BOOL BtlCmd_CheckSideCondition(BattleSystem *battleSys, BattleContext *ba
     case CHECK_SIDE_COND_VAL_NOT_ZERO:
         switch (sidecond) {
         case SIDE_COND_REFLECT_TURNS:
-            val = battleCtx->sideConditions[side].reflectTurns;
+            val = battleCtx->sideConditionsMask[side] & SIDE_CONDITION_REFLECT;
             break;
 
         case SIDE_COND_LIGHT_SCREEN_TURNS:
-            val = battleCtx->sideConditions[side].lightScreenTurns;
+            val = battleCtx->sideConditionsMask[side] & SIDE_CONDITION_LIGHT_SCREEN;
             break;
 
         case SIDE_COND_MIST_TURNS:
@@ -7961,7 +7961,11 @@ static BOOL BtlCmd_CheckSideCondition(BattleSystem *battleSys, BattleContext *ba
             break;
 
         case SIDE_COND_AURORA_VEIL_TURNS:
-            val = battleCtx->sideConditions[side].auroraVeilTurns;
+            val = battleCtx->sideConditionsMask[side] & SIDE_CONDITION_AURORA_VEIL;
+
+            if (side == BATTLER_THEM) {
+                val |= battleCtx->fieldConditionsMask & FIELD_CONDITION_AURORA_VEIL_PERM;
+            }
             break;
         }
         break;
@@ -8001,6 +8005,10 @@ static BOOL BtlCmd_CheckSideCondition(BattleSystem *battleSys, BattleContext *ba
         case SIDE_COND_AURORA_VEIL_TURNS:
             battleCtx->sideConditions[side].auroraVeilTurns = 0;
             battleCtx->sideConditionsMask[side] &= ~SIDE_CONDITION_AURORA_VEIL;
+
+            if (side == BATTLER_THEM) {
+                battleCtx->fieldConditionsMask &= ~FIELD_CONDITION_AURORA_VEIL_PERM;
+            }
             break;
         }
         break;
