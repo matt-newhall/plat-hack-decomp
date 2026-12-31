@@ -12,6 +12,10 @@ _normal_switch:
     Wait
     WaitButtonABTime 30
     RemoveItem BTLSCR_SIDE_EFFECT_MON
+    TryRestoreStatusOnSwitch BTLSCR_SIDE_EFFECT_MON, _natural_cure_done
+    UpdateMonData OPCODE_SET, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_STATUS, MON_CONDITION_NONE
+
+_natural_cure_done:
     TryRegeneratorOnSwitch BTLSCR_SIDE_EFFECT_MON, _regenerator_done
     UpdateMonDataFromVar OPCODE_GET, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_MAX_HP, BTLVAR_HP_CALC_TEMP
     DivideVarByValue BTLVAR_HP_CALC_TEMP, 3

@@ -35,6 +35,10 @@ _neutralizing_gas_wearoff_loop:
     GoTo _neutralizing_gas_wearoff_loop
 
 _do_switch:
+    TryRestoreStatusOnSwitch BTLSCR_ATTACKER, _natural_cure_done
+    UpdateMonData OPCODE_SET, BTLSCR_ATTACKER, BATTLEMON_STATUS, MON_CONDITION_NONE
+
+_natural_cure_done:
     TryRegeneratorOnSwitch BTLSCR_ATTACKER, _regenerator_done
     UpdateMonDataFromVar OPCODE_GET, BTLSCR_ATTACKER, BATTLEMON_MAX_HP, BTLVAR_HP_CALC_TEMP
     DivideVarByValue BTLVAR_HP_CALC_TEMP, 3
