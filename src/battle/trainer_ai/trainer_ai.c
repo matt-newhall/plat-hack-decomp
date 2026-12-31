@@ -3903,14 +3903,12 @@ static BOOL TrainerAI_ExpectsAnalyticBoost(BattleSystem *battleSys, BattleContex
 static s32 TrainerAI_CalcDamage(BattleSystem *battleSys, BattleContext *battleCtx, u16 move, u16 heldItem, u8 *ivs, int attacker, int ability, int embargoTurns, u8 variance)
 {
     // must declare C89-style to match
-    int defendingSide;
     int power;
     int type;
     int typeTmp;
     u32 effectivenessFlags;
     s32 damage;
 
-    defendingSide = BattleSystem_GetBattlerSide(battleSys, AI_CONTEXT.defender);
     damage = 0;
     power = 0;
     type = 0;
@@ -4331,7 +4329,6 @@ static s32 TrainerAI_CalcDamage(BattleSystem *battleSys, BattleContext *battleCt
         damage = BattleSystem_CalcMoveDamage(battleSys,
             battleCtx,
             move,
-            battleCtx->sideConditionsMask[defendingSide],
             battleCtx->fieldConditionsMask,
             power,
             type,

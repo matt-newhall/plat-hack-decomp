@@ -9079,6 +9079,7 @@ static BOOL AnalyticBoostApplies(BattleSystem *battleSys, BattleContext *battleC
 #define MODIFIER_ONE  4096
 #define MODIFIER_0_33 1352
 #define MODIFIER_0_5  2048
+#define MODIFIER_0_67 2732
 #define MODIFIER_0_75 3072
 #define MODIFIER_1_2  4915
 #define MODIFIER_1_25 5120
@@ -9138,7 +9139,6 @@ static u16 ApplyPowerModifier(u16 movePower, u32 chained)
 int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     BattleContext *battleCtx,
     int move,
-    u32 sideConditions,
     u32 fieldConditions,
     u16 inPower,
     u8 inType,
@@ -9645,36 +9645,12 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         damage /= 50;
 
         damage += 2;
-
-        if (((sideConditions & SIDE_CONDITION_PHYSICAL_WALL) != FALSE
-                || ((fieldConditions & FIELD_CONDITION_AURORA_VEIL_PERM) && BattleSystem_GetBattlerSide(battleSys, defender) == BATTLER_THEM))
-            && criticalMul == 1
-            && Battler_Ability(battleCtx, attacker) != ABILITY_INFILTRATOR
-            && MOVE_DATA(move).effect != BATTLE_EFFECT_REMOVE_SCREENS) {
-            if (battleType & BATTLE_TYPE_DOUBLES) {
-                damage = damage * 2 / 3;
-            } else {
-                damage /= 2;
-            }
-        }
     } else if (moveClass == CLASS_SPECIAL) {
         damage = spAttackStat * movePower * (attackerLevel * 2 / 5 + 2);
         damage /= move == MOVE_PSYSHOCK ? defenseStat : spDefenseStat;
         damage /= 50;
 
         damage += 2;
-
-        if (((sideConditions & SIDE_CONDITION_SPECIAL_WALL) != FALSE
-                || ((fieldConditions & FIELD_CONDITION_AURORA_VEIL_PERM) && BattleSystem_GetBattlerSide(battleSys, defender) == BATTLER_THEM))
-            && criticalMul == 1
-            && Battler_Ability(battleCtx, attacker) != ABILITY_INFILTRATOR
-            && MOVE_DATA(move).effect != BATTLE_EFFECT_REMOVE_SCREENS) {
-            if (battleType & BATTLE_TYPE_DOUBLES) {
-                damage = damage * 2 / 3;
-            } else {
-                damage /= 2;
-            }
-        }
     }
 
     if ((battleType & BATTLE_TYPE_DOUBLES)
@@ -9742,7 +9718,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
  * @param defender
  * @param damage
  * @param moveStatusMask    The move's effectiveness against the defender
- * @param criticalMul       3 for a critical hit from an attacker with Sniper
+ * @param criticalMul       1 for no critical hit, 3 for one from an attacker with Sniper
  * @return The damage after applying any modifiers which are relevant.
  */
 int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask, int criticalMul)
@@ -9767,6 +9743,20 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         && Battler_Ability(battleCtx, attacker) != ABILITY_GUTS
         && MOVE_DATA(move).effect != BATTLE_EFFECT_DOUBLE_POWER_WHEN_STATUSED) {
         damage /= 2;
+    }
+
+    battleType = BattleSystem_GetBattleType(battleSys);
+
+    int defendingSide = BattleSystem_GetBattlerSide(battleSys, defender);
+    u32 screenMask = MOVE_DATA(move).class == CLASS_PHYSICAL ? SIDE_CONDITION_PHYSICAL_WALL : SIDE_CONDITION_SPECIAL_WALL;
+    BOOL behindScreen = (battleCtx->sideConditionsMask[defendingSide] & screenMask)
+        || ((battleCtx->fieldConditionsMask & FIELD_CONDITION_AURORA_VEIL_PERM) && defendingSide == BATTLER_THEM);
+
+    if (behindScreen
+        && criticalMul == 1
+        && Battler_Ability(battleCtx, attacker) != ABILITY_INFILTRATOR
+        && MOVE_DATA(move).effect != BATTLE_EFFECT_REMOVE_SCREENS) {
+        damageMod = ChainModifier(damageMod, (battleType & BATTLE_TYPE_DOUBLES) ? MODIFIER_0_67 : MODIFIER_0_5);
     }
 
     if ((battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_MINIMIZE)
@@ -9818,8 +9808,6 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         && Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_ICE_SCALES)) {
         damageMod = ChainModifier(damageMod, MODIFIER_0_5);
     }
-
-    battleType = BattleSystem_GetBattleType(battleSys);
 
     if (battleType & BATTLE_TYPE_DOUBLES) {
         int partner = BattleSystem_GetPartner(battleSys, defender);
@@ -11467,7 +11455,6 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         damageToTarget = BattleSystem_CalcMoveDamage(battleSys,
                             battleCtx,
                             moveDefender,
-                            battleCtx->sideConditionsMask[BattleSystem_GetBattlerSide(battleSys, battler)],
                             battleCtx->fieldConditionsMask,
                             inPower,
                             moveType,
@@ -11662,7 +11649,6 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         damageToTarget = BattleSystem_CalcMoveDamage(battleSys,
                             battleCtx,
                             moveBattler,
-                            battleCtx->sideConditionsMask[BattleSystem_GetBattlerSide(battleSys, defender)],
                             battleCtx->fieldConditionsMask,
                             inPower,
                             moveType,

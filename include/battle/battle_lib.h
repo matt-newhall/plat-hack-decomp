@@ -571,7 +571,7 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
  * @param defender
  * @param damage            Damage after the type chart has been applied
  * @param moveStatusMask    The move's effectiveness against the defender
- * @param criticalMul       3 for a critical hit from an attacker with Sniper
+ * @param criticalMul       1 for no critical hit, 3 for one from an attacker with Sniper
  * @return Damage value after applying the burn and "other" multipliers
  */
 int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask, int criticalMul);
@@ -1646,7 +1646,6 @@ void BattleSystem_SwitchSlots(BattleSystem *battleSys, BattleContext *battleCtx,
  * @param battleSys
  * @param battleCtx
  * @param move              The move being calculated
- * @param sideConditions    State of the side conditions mask at the time of calculation
  * @param fieldConditions   State of the field conditions mask at the time of calculation
  * @param inPower           Input power for variable base-power moves
  * @param inType            Input type for variable type moves (e.g. Hidden Power)
@@ -1659,7 +1658,6 @@ void BattleSystem_SwitchSlots(BattleSystem *battleSys, BattleContext *battleCtx,
 int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     BattleContext *battleCtx,
     int move,
-    u32 sideConditions,
     u32 fieldConditions,
     u16 inPower,
     u8 inType,
