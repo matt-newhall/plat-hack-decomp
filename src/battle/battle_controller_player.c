@@ -2560,7 +2560,8 @@ static int BattleControllerPlayer_CheckTypeChart(BattleSystem *battleSys, Battle
             battleCtx->moveType,
             battleCtx->attacker,
             battleCtx->defender,
-            battleCtx->damage);
+            battleCtx->damage,
+            battleCtx->moveStatusFlags);
 
         if (battleCtx->moveStatusFlags & MOVE_STATUS_INEFFECTIVE) {
             battleCtx->moveFailFlags[battleCtx->attacker].noEffect = TRUE;

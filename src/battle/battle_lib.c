@@ -3128,9 +3128,7 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
     int neutralDamage;
     u8 moveType;
     u32 movePower;
-    u8 attackerItemEffect;
     u8 defenderItemEffect;
-    u8 attackerItemPower;
     u8 defenderItemPower;
 
     totalMul = 1;
@@ -3139,8 +3137,6 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
         return damage;
     }
 
-    attackerItemEffect = Battler_HeldItemEffect(battleCtx, attacker);
-    attackerItemPower = Battler_HeldItemPower(battleCtx, attacker, ITEM_POWER_CHECK_ALL);
     defenderItemEffect = Battler_HeldItemEffect(battleCtx, defender);
     defenderItemPower = Battler_HeldItemPower(battleCtx, defender, ITEM_POWER_CHECK_ALL);
 
@@ -3261,29 +3257,8 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
             || (*moveStatusMask & MOVE_STATUS_BASIC_EFFECTIVENESS) == MOVE_STATUS_BASIC_EFFECTIVENESS)
         && movePower) {
         *moveStatusMask |= MOVE_STATUS_WONDER_GUARD;
-    } else if ((battleCtx->battleStatusMask & SYSCTL_IGNORE_TYPE_CHECKS) == FALSE
-        && (battleCtx->battleStatusMask & SYSCTL_IGNORE_IMMUNITIES) == FALSE) {
-        if ((*moveStatusMask & MOVE_STATUS_SUPER_EFFECTIVE) && movePower) {
-            if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FILTER) == TRUE
-                || Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_SOLID_ROCK) == TRUE) {
-                damage = BattleSystem_Divide(damage * 3, 4);
-            }
-
-            if (attackerItemEffect == HOLD_EFFECT_POWER_UP_SE) {
-                damage = damage * (100 + attackerItemPower) / 100;
-            }
-
-            if (Battler_Ability(battleCtx, attacker) == ABILITY_NEUROFORCE) {
-                damage = damage * 125 / 100;
-            }
-        }
-
-        if ((*moveStatusMask & MOVE_STATUS_NOT_VERY_EFFECTIVE) && movePower) {
-            if (Battler_Ability(battleCtx, attacker) == ABILITY_TINTED_LENS) {
-                damage *= 2;
-            }
-        }
-    } else {
+    } else if ((battleCtx->battleStatusMask & SYSCTL_IGNORE_TYPE_CHECKS)
+        || (battleCtx->battleStatusMask & SYSCTL_IGNORE_IMMUNITIES)) {
         *moveStatusMask &= ~MOVE_STATUS_SUPER_EFFECTIVE;
         *moveStatusMask &= ~MOVE_STATUS_NOT_VERY_EFFECTIVE;
     }
@@ -9812,9 +9787,10 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
  * @param attacker
  * @param defender
  * @param damage
+ * @param moveStatusMask    The move's effectiveness against the defender
  * @return The damage after applying any modifiers which are relevant.
  */
-int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage)
+int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask)
 {
     int i;
     u8 moveType;
@@ -9822,6 +9798,7 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
     u8 heldItemEffect;
     u8 heldItemPower;
     u32 battleType;
+    u32 damageMod = MODIFIER_ONE;
     int initialDamage = damage;
 
     if (battleCtx->battleStatusMask & SYSCTL_IGNORE_TYPE_CHECKS) {
@@ -9839,35 +9816,35 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FLUFFY)) {
         if (moveType == TYPE_FIRE) {
-            damage *= 2;
+            damageMod = ChainModifier(damageMod, MODIFIER_2);
         }
 
         if (Move_MakesContact(battleCtx, attacker, move)) {
-            damage /= 2;
+            damageMod = ChainModifier(damageMod, MODIFIER_0_5);
         }
     }
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_AURA_GUARD)) {
         if (Move_MakesContact(battleCtx, attacker, move)) {
-            damage /= 2;
+            damageMod = ChainModifier(damageMod, MODIFIER_0_5);
         }
     }
 
     for (i = 0; i < NELEMS(sSoundMoves); i++) {
         if (sSoundMoves[i] == move && Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_PUNK_ROCK)) {
-            damage /= 2;
+            damageMod = ChainModifier(damageMod, MODIFIER_0_5);
             break;
         }
     }
 
     if (BattleMon_Get(battleCtx, defender, BATTLEMON_CUR_HP, NULL) == BattleMon_Get(battleCtx, defender, BATTLEMON_MAX_HP, NULL)
         && Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_MULTISCALE)) {
-        damage /= 2;
+        damageMod = ChainModifier(damageMod, MODIFIER_0_5);
     }
 
     if (MOVE_DATA(move).class == CLASS_SPECIAL
         && Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_ICE_SCALES)) {
-        damage /= 2;
+        damageMod = ChainModifier(damageMod, MODIFIER_0_5);
     }
 
     battleType = BattleSystem_GetBattleType(battleSys);
@@ -9876,25 +9853,45 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         int partner = BattleSystem_GetPartner(battleSys, defender);
         if (battleCtx->battleMons[partner].curHP > 0
                 && Battler_IgnorableAbility(battleCtx, attacker, partner, ABILITY_FRIEND_GUARD)) {
-            damage = damage * 3 / 4;
+            damageMod = ChainModifier(damageMod, MODIFIER_0_75);
         }
     }
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_WATER_BUBBLE)
         && moveType == TYPE_FIRE) {
-        damage /= 2;
+        damageMod = ChainModifier(damageMod, MODIFIER_0_5);
     }
 
     heldItem = Battler_HeldItem(battleCtx, attacker);
     heldItemEffect = BattleSystem_GetItemData(battleCtx, heldItem, ITEM_PARAM_HOLD_EFFECT);
     heldItemPower = BattleSystem_GetItemData(battleCtx, heldItem, ITEM_PARAM_HOLD_EFFECT_PARAM);
 
+    if (moveStatusMask & MOVE_STATUS_SUPER_EFFECTIVE) {
+        if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FILTER) == TRUE
+            || Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_SOLID_ROCK) == TRUE) {
+            damageMod = ChainModifier(damageMod, MODIFIER_0_75);
+        }
+
+        if (heldItemEffect == HOLD_EFFECT_POWER_UP_SE) {
+            damageMod = ChainModifier(damageMod, MODIFIER_ONE * (100 + heldItemPower) / 100);
+        }
+
+        if (Battler_Ability(battleCtx, attacker) == ABILITY_NEUROFORCE) {
+            damageMod = ChainModifier(damageMod, MODIFIER_1_25);
+        }
+    }
+
+    if ((moveStatusMask & MOVE_STATUS_NOT_VERY_EFFECTIVE)
+        && Battler_Ability(battleCtx, attacker) == ABILITY_TINTED_LENS) {
+        damageMod = ChainModifier(damageMod, MODIFIER_2);
+    }
+
     if (heldItemEffect == HOLD_EFFECT_HP_DRAIN_ON_ATK) {
-        damage = damage * (100 + heldItemPower) / 100;
+        damageMod = ChainModifier(damageMod, MODIFIER_ONE * (100 + heldItemPower) / 100);
     }
 
     if (heldItemEffect == HOLD_EFFECT_BOOST_REPEATED) {
-        damage = damage * (100 + heldItemPower * (int)battleCtx->battleMons[attacker].moveEffectsData.metronomeTurns) / 100;
+        damageMod = ChainModifier(damageMod, MODIFIER_ONE * (100 + heldItemPower * battleCtx->battleMons[attacker].moveEffectsData.metronomeTurns) / 100);
     }
 
     if (battleCtx->battleMons[attacker].moveEffectsData.meFirst) {
@@ -9905,8 +9902,14 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         }
 
         if (battleCtx->meFirstTurnOrder - meFirstTurnNumber < 2) {
-            damage = damage * 15 / 10;
+            damageMod = ChainModifier(damageMod, MODIFIER_1_5);
         }
+    }
+
+    if (damage < 0) {
+        damage = -(int)PokeRound(-damage * damageMod, MODIFIER_ONE);
+    } else {
+        damage = PokeRound(damage * damageMod, MODIFIER_ONE);
     }
 
     if (damage == 0 && initialDamage != 0) {
@@ -11539,7 +11542,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         moveType,
                         defender,
                         battler,
-                        damageToTarget);
+                        damageToTarget,
+                        moveStatus);
                     battleCtx->battleStatusMask &= ~SYSCTL_IGNORE_TYPE_CHECKS;
 
                     if (moveStatus & MOVE_STATUS_IMMUNE) {
@@ -11734,7 +11738,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         moveType,
                         battler,
                         defender,
-                        damageToTarget);
+                        damageToTarget,
+                        moveStatus);
                     battleCtx->battleStatusMask &= ~SYSCTL_IGNORE_TYPE_CHECKS;
 
                     if (moveStatus & MOVE_STATUS_IMMUNE) {

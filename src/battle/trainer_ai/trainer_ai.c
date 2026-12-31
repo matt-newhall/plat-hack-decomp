@@ -1356,6 +1356,10 @@ static u32 AI_MoveEffectiveness(BattleSystem *battleSys, BattleContext *battleCt
         damage,
         &effectiveness);
 
+    if ((effectiveness & MOVE_STATUS_NOT_VERY_EFFECTIVE) && Battler_Ability(battleCtx, attacker) == ABILITY_TINTED_LENS) {
+        damage *= 2;
+    }
+
     if (damage == TYPE_MULTI_STAB_DAMAGE * 2) {
         damage = TYPE_MULTI_DOUBLE_DAMAGE;
     } else if (damage == TYPE_MULTI_STAB_DAMAGE * 4) {
@@ -4362,7 +4366,8 @@ static s32 TrainerAI_CalcDamage(BattleSystem *battleSys, BattleContext *battleCt
         type,
         attacker,
         AI_CONTEXT.defender,
-        damage);
+        damage,
+        effectivenessFlags);
     battleCtx->battleStatusMask &= ~SYSCTL_IGNORE_TYPE_CHECKS;
 
     if (effectivenessFlags & MOVE_STATUS_IMMUNE) {

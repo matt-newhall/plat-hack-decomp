@@ -7295,7 +7295,8 @@ static BOOL BtlCmd_ApplyTypeEffectiveness(BattleSystem *battleSys, BattleContext
         battleCtx->moveType,
         battleCtx->attacker,
         battleCtx->defender,
-        battleCtx->damage);
+        battleCtx->damage,
+        battleCtx->moveStatusFlags);
 
     return FALSE;
 }
