@@ -6476,15 +6476,6 @@ static BOOL BtlCmd_BeatUp(BattleSystem *battleSys, BattleContext *battleCtx)
         battleCtx->damage = (battleCtx->damage * 9) / 4;
     }
 
-    battleCtx->damage = BattleSystem_ApplyTypeChart(battleSys,
-                        battleCtx,
-                        MOVE_BEAT_UP,
-                        NULL,
-                        battleCtx->attacker,
-                        battleCtx->defender,
-                        battleCtx->damage,
-                        &battleCtx->moveStatusFlags);
-
     battleCtx->damage = BattleSystem_CalcDamageVariance(battleSys, battleCtx, battleCtx->damage);
     battleCtx->damage *= -1;
 
