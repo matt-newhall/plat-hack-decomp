@@ -1388,12 +1388,6 @@ static BOOL BtlCmd_Wait(BattleSystem *battleSys, BattleContext *battleCtx)
  * @brief Calculate the damage for the current move and store the result in
  * the BattleContext struct.
  *
- * Aside from the standard damage calc, this is where the following effects
- * have their damage amplification properties applied:
- * - Life Orb
- * - Metronome
- * - Me First
- *
  * @param battleSys
  * @param battleCtx
  */

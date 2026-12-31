@@ -9256,6 +9256,18 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         powerMod = ChainModifier(powerMod, MODIFIER_2);
     }
 
+    if (battleCtx->battleMons[attacker].moveEffectsData.meFirst) {
+        int meFirstTurnNumber = battleCtx->battleMons[attacker].moveEffectsData.meFirstTurnNumber;
+
+        if (battleCtx->meFirstTurnOrder == meFirstTurnNumber) {
+            meFirstTurnNumber--;
+        }
+
+        if (battleCtx->meFirstTurnOrder - meFirstTurnNumber < 2) {
+            powerMod = ChainModifier(powerMod, MODIFIER_1_5);
+        }
+    }
+
     if (battleCtx->turnFlags[attacker].helpingHand) {
         powerMod = ChainModifier(powerMod, MODIFIER_1_5);
     }
@@ -9859,18 +9871,6 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
 
     if (heldItemEffect == HOLD_EFFECT_BOOST_REPEATED) {
         damageMod = ChainModifier(damageMod, MODIFIER_ONE * (100 + heldItemPower * battleCtx->battleMons[attacker].moveEffectsData.metronomeTurns) / 100);
-    }
-
-    if (battleCtx->battleMons[attacker].moveEffectsData.meFirst) {
-        int meFirstTurnNumber = battleCtx->battleMons[attacker].moveEffectsData.meFirstTurnNumber;
-
-        if (battleCtx->meFirstTurnOrder == meFirstTurnNumber) {
-            meFirstTurnNumber--;
-        }
-
-        if (battleCtx->meFirstTurnOrder - meFirstTurnNumber < 2) {
-            damageMod = ChainModifier(damageMod, MODIFIER_1_5);
-        }
     }
 
     if (damage < 0) {
