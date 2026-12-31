@@ -9430,9 +9430,10 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         powerMod = ChainModifier(powerMod, MODIFIER_1_3);
     }
 
-    if ((moveType == TYPE_DRAGON && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_MISTY_TERRAIN))
-        || ((move == MOVE_EARTHQUAKE || move == MOVE_MAGNITUDE || move == MOVE_BULLDOZE)
-            && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_GRASSY_TERRAIN))) {
+    if ((battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
+        && ((moveType == TYPE_DRAGON && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_MISTY_TERRAIN))
+            || ((move == MOVE_EARTHQUAKE || move == MOVE_MAGNITUDE || move == MOVE_BULLDOZE)
+                && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_GRASSY_TERRAIN)))) {
         powerMod = ChainModifier(powerMod, MODIFIER_0_5);
     }
 
