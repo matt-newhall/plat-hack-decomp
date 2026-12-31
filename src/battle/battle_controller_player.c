@@ -5643,7 +5643,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                 && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken
                     || battleCtx->moveStatusFlags & (MOVE_STATUS_ENDURED | MOVE_STATUS_ENDURED_ITEM))
                 && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
-                && !(battleCtx->multiHitNumHits > 0 && battleCtx->multiHitCounter > 1)
                 && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
 
                 if ((battleType & BATTLE_TYPE_TRAINER) || ((battleCtx->attacker & 1) == BATTLE_SIDE_PLAYER && (battleType & BATTLE_TYPE_DOUBLES))) {
@@ -5761,7 +5760,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                 && sheerForce == FALSE
                 && CURRENT_MOVE_DATA.effect != BATTLE_EFFECT_DRAGON_TAIL
                 && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
-                && !(battleCtx->multiHitNumHits > 0 && battleCtx->multiHitCounter > 1)
                 && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
                 for (int i = 0; i < maxBattlers; i++) {
                     if (battleCtx->battleMons[i].curHP
