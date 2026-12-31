@@ -1428,10 +1428,8 @@ static void BattleScript_CalcMoveDamage(BattleSystem *battleSys, BattleContext *
         }
     }
 
-    if (battleCtx->criticalMul == 2) {
+    if (battleCtx->criticalMul > 1) {
         battleCtx->damage = (battleCtx->damage * 3) / 2;
-    } else if (battleCtx->criticalMul == 3) {
-        battleCtx->damage = (battleCtx->damage * 9) / 4;
     }
 
     // Parental Bond second hit 1/4 damage
@@ -6470,10 +6468,8 @@ static BOOL BtlCmd_BeatUp(BattleSystem *battleSys, BattleContext *battleCtx)
                         battleCtx->defender,
                         battleCtx->criticalMul);
 
-    if (battleCtx->criticalMul == 2) {
+    if (battleCtx->criticalMul > 1) {
         battleCtx->damage = (battleCtx->damage * 3) / 2;
-    } else if (battleCtx->criticalMul == 3) {
-        battleCtx->damage = (battleCtx->damage * 9) / 4;
     }
 
     battleCtx->damage = BattleSystem_CalcDamageVariance(battleSys, battleCtx, battleCtx->damage);
@@ -7287,7 +7283,8 @@ static BOOL BtlCmd_ApplyTypeEffectiveness(BattleSystem *battleSys, BattleContext
         battleCtx->attacker,
         battleCtx->defender,
         battleCtx->damage,
-        battleCtx->moveStatusFlags);
+        battleCtx->moveStatusFlags,
+        battleCtx->criticalMul);
 
     return FALSE;
 }

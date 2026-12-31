@@ -4321,9 +4321,9 @@ static s32 TrainerAI_CalcDamage(BattleSystem *battleSys, BattleContext *battleCt
 
     const BOOL fixedDamage = damage != 0;
 
-    if (!fixedDamage) {
-        int criticalMul = 1;
+    int criticalMul = 1;
 
+    if (!fixedDamage) {
         if (BattleSystem_MoveAlwaysCrits(battleSys, battleCtx, attacker, AI_CONTEXT.defender, move, ability, heldItem)) {
             criticalMul = ability == ABILITY_SNIPER ? 3 : 2;
         }
@@ -4339,10 +4339,8 @@ static s32 TrainerAI_CalcDamage(BattleSystem *battleSys, BattleContext *battleCt
             AI_CONTEXT.defender,
             criticalMul);
 
-        if (criticalMul == 2) {
+        if (criticalMul > 1) {
             damage = damage * 3 / 2;
-        } else if (criticalMul == 3) {
-            damage = damage * 9 / 4;
         }
 
         if (ability == ABILITY_ANALYTIC && TrainerAI_ExpectsAnalyticBoost(battleSys, battleCtx, attacker, move)) {
@@ -4367,7 +4365,8 @@ static s32 TrainerAI_CalcDamage(BattleSystem *battleSys, BattleContext *battleCt
         attacker,
         AI_CONTEXT.defender,
         damage,
-        effectivenessFlags);
+        effectivenessFlags,
+        criticalMul);
     battleCtx->battleStatusMask &= ~SYSCTL_IGNORE_TYPE_CHECKS;
 
     if (effectivenessFlags & MOVE_STATUS_IMMUNE) {

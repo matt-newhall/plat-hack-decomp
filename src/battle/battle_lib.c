@@ -9771,9 +9771,10 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
  * @param defender
  * @param damage
  * @param moveStatusMask    The move's effectiveness against the defender
+ * @param criticalMul       3 for a critical hit from an attacker with Sniper
  * @return The damage after applying any modifiers which are relevant.
  */
-int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask)
+int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask, int criticalMul)
 {
     int i;
     u8 moveType;
@@ -9884,6 +9885,10 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
     if ((moveStatusMask & MOVE_STATUS_NOT_VERY_EFFECTIVE)
         && Battler_Ability(battleCtx, attacker) == ABILITY_TINTED_LENS) {
         damageMod = ChainModifier(damageMod, MODIFIER_2);
+    }
+
+    if (criticalMul == 3) {
+        damageMod = ChainModifier(damageMod, MODIFIER_1_5);
     }
 
     if (heldItemEffect == HOLD_EFFECT_HP_DRAIN_ON_ATK) {
@@ -11480,6 +11485,7 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                     }
 
                     BOOL fixedDamage = TRUE;
+                    int criticalMul = 1;
 
                     if (moveEffect == BATTLE_EFFECT_20_DAMAGE_FLAT) {
                         damageToTarget = 20;
@@ -11499,7 +11505,6 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         fixedDamage = FALSE;
 
                         int defenderAbility = Battler_Ability(battleCtx, defender);
-                        int criticalMul = 1;
 
                         if (BattleSystem_MoveAlwaysCrits(battleSys, battleCtx, defender, battler, moveDefender, defenderAbility, Battler_HeldItem(battleCtx, defender))) {
                             criticalMul = defenderAbility == ABILITY_SNIPER ? 3 : 2;
@@ -11516,10 +11521,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                             battler,
                             criticalMul);
 
-                        if (criticalMul == 2) {
+                        if (criticalMul > 1) {
                             damageToTarget = damageToTarget * 3 / 2;
-                        } else if (criticalMul == 3) {
-                            damageToTarget = damageToTarget * 9 / 4;
                         }
                     }
 
@@ -11543,7 +11546,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         defender,
                         battler,
                         damageToTarget,
-                        moveStatus);
+                        moveStatus,
+                        criticalMul);
                     battleCtx->battleStatusMask &= ~SYSCTL_IGNORE_TYPE_CHECKS;
 
                     if (moveStatus & MOVE_STATUS_IMMUNE) {
@@ -11676,6 +11680,7 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                     // Fixed-damage moves bypass the damage formula entirely, so the type chart
                     // must only decide immunity for them, never scale the result.
                     BOOL fixedDamage = TRUE;
+                    int criticalMul = 1;
 
                     if (moveEffect == BATTLE_EFFECT_20_DAMAGE_FLAT) {
                         damageToTarget = 20;
@@ -11695,7 +11700,6 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         fixedDamage = FALSE;
 
                         int battlerAbility = Battler_Ability(battleCtx, battler);
-                        int criticalMul = 1;
 
                         if (BattleSystem_MoveAlwaysCrits(battleSys, battleCtx, battler, defender, moveBattler, battlerAbility, Battler_HeldItem(battleCtx, battler))) {
                             criticalMul = battlerAbility == ABILITY_SNIPER ? 3 : 2;
@@ -11712,10 +11716,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                             defender,
                             criticalMul);
 
-                        if (criticalMul == 2) {
+                        if (criticalMul > 1) {
                             damageToTarget = damageToTarget * 3 / 2;
-                        } else if (criticalMul == 3) {
-                            damageToTarget = damageToTarget * 9 / 4;
                         }
                     }
 
@@ -11739,7 +11741,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                         battler,
                         defender,
                         damageToTarget,
-                        moveStatus);
+                        moveStatus,
+                        criticalMul);
                     battleCtx->battleStatusMask &= ~SYSCTL_IGNORE_TYPE_CHECKS;
 
                     if (moveStatus & MOVE_STATUS_IMMUNE) {

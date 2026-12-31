@@ -571,9 +571,10 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
  * @param defender
  * @param damage            Damage after the type chart has been applied
  * @param moveStatusMask    The move's effectiveness against the defender
+ * @param criticalMul       3 for a critical hit from an attacker with Sniper
  * @return Damage value after applying the burn and "other" multipliers
  */
-int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask);
+int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContext *battleCtx, int move, int inType, int attacker, int defender, int damage, u32 moveStatusMask, int criticalMul);
 
 /**
  * @brief Calculate the effectiveness mask of the given move.
