@@ -1601,9 +1601,6 @@ BOOL BattleSystem_TriggerPrimaryEffect(BattleSystem *battleSys, BattleContext *b
 
         if (battleCtx->battleMons[battleCtx->sideEffectMon].curHP
             && ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS) == FALSE
-                // Brick Break's effect still applies even if the target is immune.
-                || ((battleCtx->sideEffectDirectFlags & MOVE_SIDE_EFFECT_BREAK_SCREENS)
-                    && (battleCtx->moveStatusFlags & MOVE_STATUS_DID_NOT_AFFECT))
                 // Various other moves can still apply their effect even if the target
                 // is semi-invulnerable.
                 || ((battleCtx->sideEffectDirectFlags & MOVE_SIDE_EFFECT_CHECK_HP)
