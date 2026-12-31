@@ -6756,9 +6756,11 @@ BOOL BattleSystem_TriggerHeldItem(BattleSystem *battleSys, BattleContext *battle
 BOOL BattleSystem_TriggerThroatSpray(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     int battler = battleCtx->attacker;
+    BOOL isHowlAlly = battleCtx->moveCur == MOVE_HOWL && battleCtx->battlerCounter != 0;
 
     if (Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_RAISE_SP_ATK_SOUND_MOVE
-        && BattleSystem_IsSoundMove(battleCtx->moveTemp)
+        && isHowlAlly == FALSE
+        && BattleSystem_IsSoundMove(battleCtx->moveCur)
         && !(battleCtx->moveStatusFlags & MOVE_STATUS_DID_NOT_HIT)
         && Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_SP_ATTACK)) {
         battleCtx->msgBattlerTemp = battler;
