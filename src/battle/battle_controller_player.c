@@ -2675,6 +2675,7 @@ static BOOL BattleControllerPlayer_CheckStatusDisruption(BattleSystem *battleSys
 
                     if (ATTACKING_MON.status & MON_CONDITION_SLEEP) {
                         if (battleCtx->moveCur != MOVE_SNORE && battleCtx->moveTemp != MOVE_SLEEP_TALK) {
+                            ATTACKING_MON.moveEffectsData.truant ^= 1;
                             LOAD_SUBSEQ(subscript_sleeping);
 
                             battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
@@ -2703,6 +2704,7 @@ static BOOL BattleControllerPlayer_CheckStatusDisruption(BattleSystem *battleSys
                     if (moveEffect != BATTLE_EFFECT_THAW_AND_BURN_HIT
                         && moveEffect != BATTLE_EFFECT_RECOIL_BURN_HIT
                         && battleCtx->moveCur != MOVE_SCALD) {
+                        ATTACKING_MON.moveEffectsData.truant ^= 1;
                         LOAD_SUBSEQ(subscript_frozen);
                         battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
                         battleCtx->commandNext = BATTLE_CONTROL_UPDATE_MOVE_BUFFERS;
