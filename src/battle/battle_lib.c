@@ -9149,7 +9149,6 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     // vars have to all be declared C89-style to match
     int i;
     s32 damage = 0;
-    s32 stageDivisor = 0;
     u8 moveType;
     u8 moveClass;
     u16 attackStat;
@@ -9163,6 +9162,11 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     u8 attackerLevel;
     u16 movePower;
     u32 powerMod;
+    u32 offenseMod = MODIFIER_ONE;
+    u32 attackMod = MODIFIER_ONE;
+    u32 spAttackMod = MODIFIER_ONE;
+    u32 defenseMod = MODIFIER_ONE;
+    u32 spDefenseMod = MODIFIER_ONE;
     u16 itemTmp;
     u32 battleType;
     DamageCalcParams attackerParams;
@@ -9266,14 +9270,42 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         attackStage = BattleMon_Get(battleCtx, defender, BATTLEMON_ATTACK_STAGE, NULL) - DEFAULT_STAT_STAGE;
     }
 
+    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_UNAWARE) == TRUE) {
+        attackStage = 0;
+        spAttackStage = 0;
+    }
+
+    if (attackerParams.ability == ABILITY_UNAWARE
+        || MOVE_DATA(move).effect == BATTLE_EFFECT_IGNORE_TARGET_STAT_CHANGES) {
+        defenseStage = 0;
+        spDefenseStage = 0;
+    }
+
+    attackStage += DEFAULT_STAT_STAGE;
+    defenseStage += DEFAULT_STAT_STAGE;
+    spAttackStage += DEFAULT_STAT_STAGE;
+    spDefenseStage += DEFAULT_STAT_STAGE;
+
+    if (criticalMul > 1) {
+        attackStage = max(attackStage, DEFAULT_STAT_STAGE);
+        spAttackStage = max(spAttackStage, DEFAULT_STAT_STAGE);
+        defenseStage = min(defenseStage, DEFAULT_STAT_STAGE);
+        spDefenseStage = min(spDefenseStage, DEFAULT_STAT_STAGE);
+    }
+
+    attackStat = attackStat * sStatStageBoosts[attackStage].numerator / sStatStageBoosts[attackStage].denominator;
+    defenseStat = defenseStat * sStatStageBoosts[defenseStage].numerator / sStatStageBoosts[defenseStage].denominator;
+    spAttackStat = spAttackStat * sStatStageBoosts[spAttackStage].numerator / sStatStageBoosts[spAttackStage].denominator;
+    spDefenseStat = spDefenseStat * sStatStageBoosts[spDefenseStage].numerator / sStatStageBoosts[spDefenseStage].denominator;
+
     if (attackerParams.ability == ABILITY_HUGE_POWER || attackerParams.ability == ABILITY_PURE_POWER) {
-        attackStat = attackStat * 2;
+        attackMod = ChainModifier(attackMod, MODIFIER_2);
     }
     if (attackerParams.ability == ABILITY_SLOW_START
         && BattleContext_Get(battleSys, battleCtx, BATTLECTX_TOTAL_TURNS, NULL)
                 - BattleMon_Get(battleCtx, attacker, BATTLEMON_SLOW_START_TURN_NUMBER, NULL)
             < 5) {
-        attackStat /= 2;
+        attackMod = ChainModifier(attackMod, MODIFIER_0_5);
     }
 
     for (i = 0; i < NELEMS(sTypeBoostingItems); i++) {
@@ -9286,10 +9318,10 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     }
 
     if (attackerParams.heldItemEffect == HOLD_EFFECT_CHOICE_ATK) {
-        attackStat = attackStat * 150 / 100;
+        attackMod = ChainModifier(attackMod, MODIFIER_1_5);
     }
     if (attackerParams.heldItemEffect == HOLD_EFFECT_CHOICE_SPATK) {
-        spAttackStat = spAttackStat * 150 / 100;
+        spAttackMod = ChainModifier(spAttackMod, MODIFIER_1_5);
     }
     if (attackerParams.heldItemEffect == HOLD_EFFECT_LATI_SPECIAL
         && (battleType & BATTLE_TYPE_FRONTIER) == FALSE
@@ -9299,36 +9331,35 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     }
     if (attackerParams.heldItemEffect == HOLD_EFFECT_CLAMPERL_SPATK
         && attackerParams.species == SPECIES_CLAMPERL) {
-        spAttackStat *= 2;
+        spAttackMod = ChainModifier(spAttackMod, MODIFIER_2);
     }
     if (defenderParams.heldItemEffect == HOLD_EFFECT_CLAMPERL_SPDEF
         && defenderParams.species == SPECIES_CLAMPERL) {
-        spDefenseStat *= 2;
+        spDefenseMod = ChainModifier(spDefenseMod, MODIFIER_2);
     }
     if (attackerParams.heldItemEffect == HOLD_EFFECT_PIKA_SPATK_UP
         && attackerParams.species == SPECIES_PIKACHU) {
-        attackStat *= 2;
-        spAttackStat *= 2;
+        offenseMod = ChainModifier(offenseMod, MODIFIER_2);
     }
     if (defenderParams.heldItemEffect == HOLD_EFFECT_BOOST_DEFENSES
         && SpeciesCanEvolve(defenderParams.species)) {
-        defenseStat = defenseStat * (100 + defenderParams.heldItemPower) / 100;
-        spDefenseStat = spDefenseStat * (100 + defenderParams.heldItemPower) / 100;
+        defenseMod = ChainModifier(defenseMod, MODIFIER_ONE * (100 + defenderParams.heldItemPower) / 100);
+        spDefenseMod = ChainModifier(spDefenseMod, MODIFIER_ONE * (100 + defenderParams.heldItemPower) / 100);
     }
     if (defenderParams.heldItemEffect == HOLD_EFFECT_RAISE_SP_DEF_ONLY_STATUS_MOVES) {
-        spDefenseStat = spDefenseStat * (100 + defenderParams.heldItemPower) / 100;
+        spDefenseMod = ChainModifier(spDefenseMod, MODIFIER_ONE * (100 + defenderParams.heldItemPower) / 100);
     }
     if (defenderParams.heldItemEffect == HOLD_EFFECT_DITTO_DEF_UP) {
         Pokemon *mon = BattleSystem_GetPartyPokemon(battleSys, defender, battleCtx->selectedPartySlot[defender]);
         u16 species = Pokemon_GetValue(mon, MON_DATA_SPECIES, NULL);
 
         if (species == SPECIES_DITTO || defenderParams.species == SPECIES_DITTO) {
-            defenseStat *= 2;
+            defenseMod = ChainModifier(defenseMod, MODIFIER_2);
         }
     }
     if (attackerParams.heldItemEffect == HOLD_EFFECT_CUBONE_ATK_UP
         && (attackerParams.species == SPECIES_CUBONE || attackerParams.species == SPECIES_MAROWAK)) {
-        attackStat *= 2;
+        attackMod = ChainModifier(attackMod, MODIFIER_2);
     }
     if (attackerParams.heldItemEffect == HOLD_EFFECT_DIALGA_BOOST
         && (moveType == TYPE_DRAGON || moveType == TYPE_STEEL)
@@ -9361,37 +9392,37 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_THICK_FAT) == TRUE
         && (moveType == TYPE_FIRE || moveType == TYPE_ICE)) {
-        powerMod = ChainModifier(powerMod, MODIFIER_0_5);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_0_5);
     }
 
     if (attackerParams.ability == ABILITY_HUSTLE) {
-        attackStat = attackStat * 150 / 100;
+        attackStat = PokeRound(attackStat * 3, 2);
     }
     if (attackerParams.ability == ABILITY_GUTS && attackerParams.statusMask) {
-        attackStat = attackStat * 150 / 100;
+        attackMod = ChainModifier(attackMod, MODIFIER_1_5);
     }
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_MARVEL_SCALE) == TRUE
         && defenderParams.statusMask) {
-        defenseStat = defenseStat * 150 / 100;
+        defenseMod = ChainModifier(defenseMod, MODIFIER_1_5);
     }
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_GRASS_PELT) == TRUE
         && (battleCtx->fieldConditionsMask & FIELD_CONDITION_GRASSY_TERRAIN)) {
-        defenseStat = defenseStat * 150 / 100;
+        defenseMod = ChainModifier(defenseMod, MODIFIER_1_5);
     }
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FUR_COAT)) {
-        defenseStat = defenseStat * 2;
+        defenseMod = ChainModifier(defenseMod, MODIFIER_2);
     }
 
     if (attackerParams.ability == ABILITY_PLUS
         && (BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, attacker, ABILITY_MINUS) || BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, attacker, ABILITY_PLUS) == 2)) {
-        spAttackStat = spAttackStat * 150 / 100;
+        spAttackMod = ChainModifier(spAttackMod, MODIFIER_1_5);
     }
     if (attackerParams.ability == ABILITY_MINUS
         && (BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, attacker, ABILITY_PLUS) || BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, attacker, ABILITY_MINUS) == 2)) {
-        spAttackStat = spAttackStat * 150 / 100;
+        spAttackMod = ChainModifier(spAttackMod, MODIFIER_1_5);
     }
 
     if ((moveType == TYPE_ELECTRIC && battleCtx->fieldConditions.mudSportTurns)
@@ -9421,27 +9452,27 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     if (moveType == TYPE_GRASS
         && attackerParams.ability == ABILITY_OVERGROW
         && attackerParams.curHP <= (attackerParams.maxHP / 3)) {
-        powerMod = ChainModifier(powerMod, MODIFIER_1_5);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_1_5);
     }
     if (moveType == TYPE_FIRE
         && attackerParams.ability == ABILITY_BLAZE
         && attackerParams.curHP <= (attackerParams.maxHP / 3)) {
-        powerMod = ChainModifier(powerMod, MODIFIER_1_5);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_1_5);
     }
     if (moveType == TYPE_WATER
         && attackerParams.ability == ABILITY_TORRENT
         && attackerParams.curHP <= (attackerParams.maxHP / 3)) {
-        powerMod = ChainModifier(powerMod, MODIFIER_1_5);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_1_5);
     }
     if (moveType == TYPE_BUG
         && attackerParams.ability == ABILITY_SWARM
         && attackerParams.curHP <= (attackerParams.maxHP / 3)) {
-        powerMod = ChainModifier(powerMod, MODIFIER_1_5);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_1_5);
     }
 
     if (moveType == TYPE_FIRE
         && Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_HEATPROOF) == TRUE) {
-        powerMod = ChainModifier(powerMod, MODIFIER_0_5);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_0_5);
     }
     if (moveType == TYPE_FIRE
         && Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_DRY_SKIN) == TRUE) {
@@ -9451,22 +9482,6 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     if (move == MOVE_KNOCK_OFF && Battler_CanRemoveItem(battleCtx, defender)) {
         powerMod = ChainModifier(powerMod, MODIFIER_1_5);
     }
-
-    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_UNAWARE) == TRUE) {
-        attackStage = 0;
-        spAttackStage = 0;
-    }
-
-    if (attackerParams.ability == ABILITY_UNAWARE
-        || MOVE_DATA(move).effect == BATTLE_EFFECT_IGNORE_TARGET_STAT_CHANGES) {
-        defenseStage = 0;
-        spDefenseStage = 0;
-    }
-
-    attackStage += DEFAULT_STAT_STAGE;
-    defenseStage += DEFAULT_STAT_STAGE;
-    spAttackStage += DEFAULT_STAT_STAGE;
-    spDefenseStage += DEFAULT_STAT_STAGE;
 
     if (attackerParams.ability == ABILITY_RIVALRY
         && attackerParams.gender == defenderParams.gender
@@ -9484,7 +9499,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     if (attackerParams.ability == ABILITY_STAKEOUT
         && battleCtx->battlerActions[defender][BATTLE_ACTION_PICK_COMMAND] == BATTLE_CONTROL_MOVE_END
         && battleCtx->battleMons[defender].newlySwitched == TRUE) {
-        powerMod = ChainModifier(powerMod, MODIFIER_2);
+        offenseMod = ChainModifier(offenseMod, MODIFIER_2);
     }
 
     if (battleType & BATTLE_TYPE_DOUBLES) {
@@ -9557,7 +9572,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
 
     if (NO_CLOUD_NINE) {
         if ((fieldConditions & FIELD_CONDITION_SUNNY) && attackerParams.ability == ABILITY_SOLAR_POWER) {
-            spAttackStat = spAttackStat * 15 / 10;
+            spAttackMod = ChainModifier(spAttackMod, MODIFIER_1_5);
         }
 
         if ((fieldConditions & FIELD_CONDITION_SANDSTORM)
@@ -9569,29 +9584,48 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         if (megaSol == FALSE
             && (fieldConditions & FIELD_CONDITION_SANDSTORM)
             && (defenderParams.type1 == TYPE_ROCK || defenderParams.type2 == TYPE_ROCK)) {
-            spDefenseStat = spDefenseStat * 15 / 10;
+            spDefenseStat = PokeRound(spDefenseStat * 3, 2);
         }
 
         if (megaSol == FALSE
             && (fieldConditions & FIELD_CONDITION_HAILING)
             && (defenderParams.type1 == TYPE_ICE || defenderParams.type2 == TYPE_ICE)) {
-            defenseStat = defenseStat * 15 / 10;
+            defenseStat = PokeRound(defenseStat * 3, 2);
         }
 
         if ((fieldConditions & FIELD_CONDITION_SUNNY)
             && Battler_Ability(battleCtx, attacker) != ABILITY_MOLD_BREAKER
             && BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, attacker, ABILITY_FLOWER_GIFT)) {
-            attackStat = attackStat * 15 / 10;
+            attackMod = ChainModifier(attackMod, MODIFIER_1_5);
         }
 
         if ((fieldConditions & FIELD_CONDITION_SUNNY)
             && Battler_Ability(battleCtx, attacker) != ABILITY_MOLD_BREAKER
             && BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, defender, ABILITY_FLOWER_GIFT)) {
-            spDefenseStat = spDefenseStat * 15 / 10;
+            spDefenseMod = ChainModifier(spDefenseMod, MODIFIER_1_5);
         }
     }
 
+    if (BattleMon_Get(battleCtx, attacker, BATTLEMON_FLASH_FIRE, NULL) && moveType == TYPE_FIRE) {
+        offenseMod = ChainModifier(offenseMod, MODIFIER_1_5);
+    }
+
+    if (Battler_Ability(battleCtx, attacker) == ABILITY_WATER_BUBBLE
+        && moveType == TYPE_WATER) {
+        offenseMod = ChainModifier(offenseMod, MODIFIER_2);
+    }
+
+    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_WATER_BUBBLE)
+        && moveType == TYPE_FIRE) {
+        offenseMod = ChainModifier(offenseMod, MODIFIER_0_5);
+    }
+
     movePower = ApplyPowerModifier(movePower, powerMod);
+
+    attackStat = PokeRound(attackStat * ChainModifier(attackMod, offenseMod), MODIFIER_ONE);
+    spAttackStat = PokeRound(spAttackStat * ChainModifier(spAttackMod, offenseMod), MODIFIER_ONE);
+    defenseStat = PokeRound(defenseStat * defenseMod, MODIFIER_ONE);
+    spDefenseStat = PokeRound(spDefenseStat * spDefenseMod, MODIFIER_ONE);
 
     if (MOVE_DATA(move).effect == BATTLE_EFFECT_HALVE_DEFENSE) {
         defenseStat = defenseStat / 2;
@@ -9602,34 +9636,8 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     }
 
     if (moveClass == CLASS_PHYSICAL) {
-        if (criticalMul > 1) {
-            if (attackStage > DEFAULT_STAT_STAGE) {
-                damage = attackStat * sStatStageBoosts[attackStage].numerator;
-                damage /= sStatStageBoosts[attackStage].denominator;
-            } else {
-                damage = attackStat;
-            }
-        } else {
-            damage = attackStat * sStatStageBoosts[attackStage].numerator;
-            damage /= sStatStageBoosts[attackStage].denominator;
-        }
-
-        damage *= movePower;
-        damage *= (attackerLevel * 2 / 5 + 2);
-
-        if (criticalMul > 1) {
-            if (defenseStage < DEFAULT_STAT_STAGE) {
-                stageDivisor = defenseStat * sStatStageBoosts[defenseStage].numerator;
-                stageDivisor /= sStatStageBoosts[defenseStage].denominator;
-            } else {
-                stageDivisor = defenseStat;
-            }
-        } else {
-            stageDivisor = defenseStat * sStatStageBoosts[defenseStage].numerator;
-            stageDivisor /= sStatStageBoosts[defenseStage].denominator;
-        }
-
-        damage /= stageDivisor;
+        damage = attackStat * movePower * (attackerLevel * 2 / 5 + 2);
+        damage /= defenseStat;
         damage /= 50;
 
         damage += 2;
@@ -9646,46 +9654,8 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
             }
         }
     } else if (moveClass == CLASS_SPECIAL) {
-        if (criticalMul > 1) {
-            if (spAttackStage > DEFAULT_STAT_STAGE) {
-                damage = spAttackStat * sStatStageBoosts[spAttackStage].numerator;
-                damage /= sStatStageBoosts[spAttackStage].denominator;
-            } else {
-                damage = spAttackStat;
-            }
-        } else {
-            damage = spAttackStat * sStatStageBoosts[spAttackStage].numerator;
-            damage /= sStatStageBoosts[spAttackStage].denominator;
-        }
-
-        damage *= movePower;
-        damage *= (attackerLevel * 2 / 5 + 2);
-
-        if (move == MOVE_PSYSHOCK) {
-            if (criticalMul > 1) {
-                if (defenseStage < DEFAULT_STAT_STAGE) {
-                    stageDivisor = defenseStat * sStatStageBoosts[defenseStage].numerator;
-                    stageDivisor /= sStatStageBoosts[defenseStage].denominator;
-                } else {
-                    stageDivisor = defenseStat;
-                }
-            } else {
-                stageDivisor = defenseStat * sStatStageBoosts[defenseStage].numerator;
-                stageDivisor /= sStatStageBoosts[defenseStage].denominator;
-            }
-        } else if (criticalMul > 1) {
-            if (spDefenseStage < DEFAULT_STAT_STAGE) {
-                stageDivisor = spDefenseStat * sStatStageBoosts[spDefenseStage].numerator;
-                stageDivisor /= sStatStageBoosts[spDefenseStage].denominator;
-            } else {
-                stageDivisor = spDefenseStat;
-            }
-        } else {
-            stageDivisor = spDefenseStat * sStatStageBoosts[spDefenseStage].numerator;
-            stageDivisor /= sStatStageBoosts[spDefenseStage].denominator;
-        }
-
-        damage /= stageDivisor;
+        damage = spAttackStat * movePower * (attackerLevel * 2 / 5 + 2);
+        damage /= move == MOVE_PSYSHOCK ? defenseStat : spDefenseStat;
         damage /= 50;
 
         damage += 2;
@@ -9751,15 +9721,6 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
             damage = BattleSystem_Divide(damage, 2);
             break;
         }
-    }
-
-    if (BattleMon_Get(battleCtx, attacker, BATTLEMON_FLASH_FIRE, NULL) && moveType == TYPE_FIRE) {
-        damage = damage * 15 / 10;
-    }
-
-    if (Battler_Ability(battleCtx, attacker) == ABILITY_WATER_BUBBLE
-        && moveType == TYPE_WATER) {
-        damage *= 2;
     }
 
     return damage;
@@ -9862,11 +9823,6 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
                 && Battler_IgnorableAbility(battleCtx, attacker, partner, ABILITY_FRIEND_GUARD)) {
             damageMod = ChainModifier(damageMod, MODIFIER_0_75);
         }
-    }
-
-    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_WATER_BUBBLE)
-        && moveType == TYPE_FIRE) {
-        damageMod = ChainModifier(damageMod, MODIFIER_0_5);
     }
 
     heldItem = Battler_HeldItem(battleCtx, attacker);
