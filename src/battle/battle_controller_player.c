@@ -3418,6 +3418,7 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
             || Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_MAGIC_BOUNCE)
         )
         && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)
+        && (DEFENDING_MON.moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
         && ((CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_PROTECT) == FALSE
             || DEFENDER_TURN_FLAGS.protecting == FALSE
             || DEFENDER_TURN_FLAGS.silkTrapping)
