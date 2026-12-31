@@ -40,17 +40,7 @@
 
 #define BATTLER_OPP(battler) (battler ^ 1)
 
-#define CALC_SELF_HIT(move, power) (BattleSystem_CalcMoveDamage( \
-    battleSys,                                                   \
-    battleCtx,                                                   \
-    move,                                                        \
-    0,                                                           \
-    0,                                                           \
-    power,                                                       \
-    0,                                                           \
-    battleCtx->attacker,                                         \
-    battleCtx->attacker,                                         \
-    1))
+#define SELF_HIT_POWER 40
 
 #define MON_IS_UPROARING(mon)  (battleCtx->fieldConditionsMask & (FlagIndex(mon) << FIELD_CONDITION_UPROAR_SHIFT))
 #define MON_IS_IDENTIFIED(mon) ((battleCtx->battleMons[mon].statusVolatile & VOLATILE_CONDITION_FORESIGHT) \

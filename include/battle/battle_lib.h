@@ -1666,6 +1666,16 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     u8 criticalMul);
 
 /**
+ * @brief Calculate the damage a battler deals to itself from confusion or
+ * disobedience, before random variance.
+ *
+ * @param battleCtx
+ * @param battler
+ * @return The computed damage
+ */
+int BattleSystem_CalcSelfHitDamage(BattleContext *battleCtx, int battler);
+
+/**
  * @brief Incorporate random variance in the given damage value.
  *
  * A random factor in the range of [0.85, 1] will be used to vary the output

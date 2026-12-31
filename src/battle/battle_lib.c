@@ -9263,7 +9263,6 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     powerMod = ChainModifier(powerMod, battleCtx->powerMul * MODIFIER_ONE / 10);
 
     if (attackerParams.ability == ABILITY_TECHNICIAN
-        && (!(move == MOVE_STRUGGLE && inPower == 40))
         && ApplyPowerModifier(movePower, powerMod) <= 60) {
         powerMod = ChainModifier(powerMod, MODIFIER_1_5);
     }
@@ -9272,7 +9271,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         powerMod = ChainModifier(powerMod, MODIFIER_2);
     }
 
-    if (battleCtx->turnFlags[attacker].helpingHand && (!(move == MOVE_STRUGGLE && inPower == 40))) {
+    if (battleCtx->turnFlags[attacker].helpingHand) {
         powerMod = ChainModifier(powerMod, MODIFIER_1_5);
     }
 
@@ -9286,7 +9285,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         attackStage = BattleMon_Get(battleCtx, defender, BATTLEMON_ATTACK_STAGE, NULL) - DEFAULT_STAT_STAGE;
     }
 
-    if ((attackerParams.ability == ABILITY_HUGE_POWER || attackerParams.ability == ABILITY_PURE_POWER) && (!(move == MOVE_STRUGGLE && inPower == 40))) {
+    if (attackerParams.ability == ABILITY_HUGE_POWER || attackerParams.ability == ABILITY_PURE_POWER) {
         attackStat = attackStat * 2;
     }
     if (attackerParams.ability == ABILITY_SLOW_START
@@ -9384,7 +9383,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         powerMod = ChainModifier(powerMod, MODIFIER_0_5);
     }
 
-    if (attackerParams.ability == ABILITY_HUSTLE && (!(move == MOVE_STRUGGLE && inPower == 40))) {
+    if (attackerParams.ability == ABILITY_HUSTLE) {
         attackStat = attackStat * 150 / 100;
     }
     if (attackerParams.ability == ABILITY_GUTS && attackerParams.statusMask) {
@@ -9401,7 +9400,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         defenseStat = defenseStat * 150 / 100;
     }
 
-    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FUR_COAT) && (!(move == MOVE_STRUGGLE && inPower == 40))) {
+    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FUR_COAT)) {
         defenseStat = defenseStat * 2;
     }
 
@@ -9490,15 +9489,13 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     if (attackerParams.ability == ABILITY_RIVALRY
         && attackerParams.gender == defenderParams.gender
         && attackerParams.gender != GENDER_NONE
-        && defenderParams.gender != GENDER_NONE
-        && (!(move == MOVE_STRUGGLE && inPower == 40))) {
+        && defenderParams.gender != GENDER_NONE) {
         powerMod = ChainModifier(powerMod, MODIFIER_1_25);
     }
     if (attackerParams.ability == ABILITY_RIVALRY
         && attackerParams.gender != defenderParams.gender
         && attackerParams.gender != GENDER_NONE
-        && defenderParams.gender != GENDER_NONE
-        && (!(move == MOVE_STRUGGLE && inPower == 40))) {
+        && defenderParams.gender != GENDER_NONE) {
         powerMod = ChainModifier(powerMod, MODIFIER_0_75);
     }
 
@@ -9905,6 +9902,17 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
     }
 
     return damage;
+}
+
+int BattleSystem_CalcSelfHitDamage(BattleContext *battleCtx, int battler)
+{
+    BattleMon *mon = &battleCtx->battleMons[battler];
+    const Fraction *attackBoost = &sStatStageBoosts[mon->statBoosts[BATTLE_STAT_ATTACK]];
+    const Fraction *defenseBoost = &sStatStageBoosts[mon->statBoosts[BATTLE_STAT_DEFENSE]];
+    int attack = mon->attack * attackBoost->numerator / attackBoost->denominator;
+    int defense = mon->defense * defenseBoost->numerator / defenseBoost->denominator;
+
+    return (mon->level * 2 / 5 + 2) * SELF_HIT_POWER * attack / defense / 50 + 2;
 }
 
 int BattleSystem_CalcDamageVariance(BattleSystem *battleSys, BattleContext *battleCtx, int damage)

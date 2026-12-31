@@ -2422,7 +2422,7 @@ static int BattleControllerPlayer_CheckObedience(BattleSystem *battleSys, Battle
         battleCtx->defender = battleCtx->attacker;
         battleCtx->msgBattlerTemp = battleCtx->defender;
 
-        battleCtx->hpCalcTemp = CALC_SELF_HIT(MOVE_STRUGGLE, 40);
+        battleCtx->hpCalcTemp = BattleSystem_CalcSelfHitDamage(battleCtx, battleCtx->attacker);
         battleCtx->hpCalcTemp = BattleSystem_CalcDamageVariance(battleSys, battleCtx, battleCtx->hpCalcTemp);
         battleCtx->hpCalcTemp *= -1;
 
@@ -2831,7 +2831,7 @@ static BOOL BattleControllerPlayer_CheckStatusDisruption(BattleSystem *battleSys
                         battleCtx->defender = battleCtx->attacker;
                         battleCtx->msgBattlerTemp = battleCtx->defender;
 
-                        battleCtx->hpCalcTemp = CALC_SELF_HIT(MOVE_STRUGGLE, 40);
+                        battleCtx->hpCalcTemp = BattleSystem_CalcSelfHitDamage(battleCtx, battleCtx->attacker);
                         battleCtx->hpCalcTemp = BattleSystem_CalcDamageVariance(battleSys, battleCtx, battleCtx->hpCalcTemp);
                         battleCtx->hpCalcTemp *= -1;
 
