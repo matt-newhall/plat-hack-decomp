@@ -3741,6 +3741,7 @@ static BOOL BtlCmd_SetMirrorMove(BattleSystem *battleSys, BattleContext *battleC
             ATTACKER_ACTION[BATTLE_ACTION_CHOOSE_TARGET] = battleCtx->defender;
 
             if (BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == FALSE) {
+                BattleSystem_TryParentalBond(battleSys, battleCtx);
                 BattleScript_Jump(battleCtx, NARC_INDEX_BATTLE__SKILL__WAZA_SEQ, move);
             }
         }
