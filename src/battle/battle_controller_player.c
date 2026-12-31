@@ -3849,27 +3849,9 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
             battleCtx->damage = (DEFENDING_MON.curHP - 1) * -1;
         }
 
-        if (DEFENDER_TURN_FLAGS.enduring == TRUE || DEFENDER_SELF_TURN_FLAGS.focusItemActivated == TRUE) {
-            if (itemEffect == HOLD_EFFECT_MAYBE_ENDURE) {
-                if ((BattleSystem_RandNext(battleSys) % 100) >= itemPower) {
-                    DEFENDER_SELF_TURN_FLAGS.focusItemActivated = FALSE;
-                }
-            }
-
-            if (itemEffect == HOLD_EFFECT_ENDURE && DEFENDING_MON.curHP != DEFENDING_MON.maxHP) {
-                DEFENDER_SELF_TURN_FLAGS.focusItemActivated = FALSE;
-            }
-        }
-
-        if (DEFENDER_TURN_FLAGS.enduring == 0) {
-            if (itemEffect == HOLD_EFFECT_MAYBE_ENDURE && (BattleSystem_RandNext(battleSys) % 100) < itemPower) {
-                DEFENDER_SELF_TURN_FLAGS.focusItemActivated = TRUE;
-            }
-
-            if (itemEffect == HOLD_EFFECT_ENDURE && DEFENDING_MON.curHP == DEFENDING_MON.maxHP) {
-                DEFENDER_SELF_TURN_FLAGS.focusItemActivated = TRUE;
-            }
-        }
+        DEFENDER_SELF_TURN_FLAGS.focusItemActivated = !DEFENDER_TURN_FLAGS.enduring
+            && ((itemEffect == HOLD_EFFECT_MAYBE_ENDURE && (BattleSystem_RandNext(battleSys) % 100) < itemPower)
+                || (itemEffect == HOLD_EFFECT_ENDURE && DEFENDING_MON.curHP == DEFENDING_MON.maxHP));
 
         BOOL sturdy = Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STURDY) == TRUE
             && DEFENDING_MON.curHP == DEFENDING_MON.maxHP;
