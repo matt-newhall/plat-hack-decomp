@@ -5680,16 +5680,12 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                               || !Pokemon_GetValue(mon, MON_DATA_HP, NULL));
 
                         battleCtx->switchedPartySlot[battleCtx->attacker] = i;
-                        battleCtx->afterMoveHitCheckTemp = 1;
-                        battleCtx->battleStatusMask2 |= SYSCTL_RED_CARD_SWITCHED;
                         LOAD_SUBSEQ(subscript_red_card_force_switch);
                         battleCtx->commandNext = battleCtx->command;
                         battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
                         machineState = STATE_BREAK_OUT;
                     }
                 } else if ((battleCtx->attacker & 1) == BATTLE_SIDE_PLAYER) {
-                    battleCtx->afterMoveHitCheckTemp = 1;
-                    battleCtx->battleStatusMask2 |= SYSCTL_RED_CARD_SWITCHED;
                     LOAD_SUBSEQ(subscript_red_card_force_switch);
                     battleCtx->commandNext = battleCtx->command;
                     battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
