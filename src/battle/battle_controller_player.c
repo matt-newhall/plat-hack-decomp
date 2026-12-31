@@ -5539,9 +5539,9 @@ enum AfterMoveHitState {
     AFTER_MOVE_HIT_STATE_RAGE = AFTER_MOVE_HIT_START,
     AFTER_MOVE_HIT_STATE_MULTI_HIT_COLOR_CHANGE,
     AFTER_MOVE_HIT_STATE_RED_CARD,
-    AFTER_MOVE_HIT_STATE_EJECT_ITEMS,
     AFTER_MOVE_HIT_STATE_SHELL_BELL,
     AFTER_MOVE_HIT_STATE_LIFE_ORB,
+    AFTER_MOVE_HIT_STATE_EJECT_ITEMS,
     AFTER_MOVE_HIT_STATE_PICKPOCKET,
     AFTER_MOVE_HIT_STATE_ICE_SPINNER,
     AFTER_MOVE_HIT_STATE_SCALE_SHOT,
@@ -5697,6 +5697,51 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             break;
         }
 
+        case AFTER_MOVE_HIT_STATE_SHELL_BELL:
+            if (battleCtx->defender != BATTLER_NONE
+                && itemEffect == HOLD_EFFECT_HP_RESTORE_ON_DMG
+                && sheerForce == FALSE
+                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
+                && (battleCtx->battleStatusMask & SYSCTL_MOVE_HIT || Battler_SubstituteWasHit(battleCtx, battleCtx->defender))
+                && ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt
+                && battleCtx->attacker != battleCtx->defender
+                && ATTACKING_MON.curHP < ATTACKING_MON.maxHP
+                && !(ATTACKING_MON.moveEffectsData.healBlockTurns)
+                && ATTACKING_MON.curHP) {
+                battleCtx->hpCalcTemp = BattleSystem_Divide(ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt * -1, itemPower);
+                battleCtx->msgBattlerTemp = battleCtx->attacker;
+
+                LOAD_SUBSEQ(subscript_restore_a_little_hp);
+                battleCtx->commandNext = battleCtx->command;
+                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+                machineState = STATE_BREAK_OUT;
+            }
+
+            battleCtx->afterMoveHitCheckState++;
+            break;
+
+        case AFTER_MOVE_HIT_STATE_LIFE_ORB:
+            if (itemEffect == HOLD_EFFECT_HP_DRAIN_ON_ATK
+                && sheerForce == FALSE
+                && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_MAGIC_GUARD
+                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
+                && (battleCtx->battleStatusMask & SYSCTL_MOVE_HIT || Battler_SubstituteWasHit(battleCtx, battleCtx->defender))
+                && CURRENT_MOVE_DATA.class != CLASS_STATUS
+                && ATTACKING_MON.curHP) {
+                battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battleCtx->attacker].maxHP * -1, 10);
+                battleCtx->msgBattlerTemp = battleCtx->attacker;
+
+                LOAD_SUBSEQ(subscript_lose_hp_from_item);
+                battleCtx->commandNext = battleCtx->command;
+                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+                machineState = STATE_BREAK_OUT;
+            }
+
+            battleCtx->afterMoveHitCheckState++;
+            break;
+
         case AFTER_MOVE_HIT_STATE_EJECT_ITEMS: {
             u32 battleType = BattleSystem_GetBattleType(battleSys);
             int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
@@ -5841,53 +5886,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             }
             break;
         }
-
-        case AFTER_MOVE_HIT_STATE_SHELL_BELL:
-            if (battleCtx->defender != BATTLER_NONE
-                && itemEffect == HOLD_EFFECT_HP_RESTORE_ON_DMG
-                && sheerForce == FALSE
-                && battleCtx->afterMoveHitCheckTemp == 0
-                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
-                && (battleCtx->battleStatusMask & SYSCTL_MOVE_HIT || Battler_SubstituteWasHit(battleCtx, battleCtx->defender))
-                && ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt
-                && battleCtx->attacker != battleCtx->defender
-                && ATTACKING_MON.curHP < ATTACKING_MON.maxHP
-                && !(ATTACKING_MON.moveEffectsData.healBlockTurns)
-                && ATTACKING_MON.curHP) {
-                battleCtx->hpCalcTemp = BattleSystem_Divide(ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt * -1, itemPower);
-                battleCtx->msgBattlerTemp = battleCtx->attacker;
-
-                LOAD_SUBSEQ(subscript_restore_a_little_hp);
-                battleCtx->commandNext = battleCtx->command;
-                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
-
-                machineState = STATE_BREAK_OUT;
-            }
-
-            battleCtx->afterMoveHitCheckState++;
-            break;
-
-        case AFTER_MOVE_HIT_STATE_LIFE_ORB:
-            if (itemEffect == HOLD_EFFECT_HP_DRAIN_ON_ATK
-                && sheerForce == FALSE
-                && battleCtx->afterMoveHitCheckTemp == 0
-                && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_MAGIC_GUARD
-                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
-                && (battleCtx->battleStatusMask & SYSCTL_MOVE_HIT || Battler_SubstituteWasHit(battleCtx, battleCtx->defender))
-                && CURRENT_MOVE_DATA.class != CLASS_STATUS
-                && ATTACKING_MON.curHP) {
-                battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battleCtx->attacker].maxHP * -1, 10);
-                battleCtx->msgBattlerTemp = battleCtx->attacker;
-
-                LOAD_SUBSEQ(subscript_lose_hp_from_item);
-                battleCtx->commandNext = battleCtx->command;
-                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
-
-                machineState = STATE_BREAK_OUT;
-            }
-
-            battleCtx->afterMoveHitCheckState++;
-            break;
 
         case AFTER_MOVE_HIT_STATE_PICKPOCKET: {
             int thief = BattleControllerPlayer_PickpocketThief(battleSys, battleCtx, sheerForce);
