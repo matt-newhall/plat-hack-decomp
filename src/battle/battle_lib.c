@@ -4170,6 +4170,7 @@ void BattleSystem_SetupLoop(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     battleCtx->moveStatusFlags = 0;
     battleCtx->criticalMul = 1;
+    battleCtx->criticalBoosts = 0;
     battleCtx->battleStatusMask &= ~SYSCTL_REUSE_LAST_MOVE;
 }
 
