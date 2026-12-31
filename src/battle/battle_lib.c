@@ -2665,7 +2665,8 @@ int BattleSystem_CheckInvalidMoves(BattleSystem *battleSys, BattleContext *battl
 
         if (battleCtx->battleMons[battler].moveEffectsData.tauntedTurns
             && (opMask & CHECK_INVALID_TAUNTED)
-            && MOVE_DATA(battleCtx->battleMons[battler].moves[i]).power == 0) {
+            && MOVE_DATA(battleCtx->battleMons[battler].moves[i]).power == 0
+            && battleCtx->battleMons[battler].moves[i] != MOVE_ME_FIRST) {
             invalidMoves |= FlagIndex(i);
         }
 
