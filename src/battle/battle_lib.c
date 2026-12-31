@@ -10429,6 +10429,35 @@ void BattleSystem_DecPPForPressure(BattleContext *battleCtx, int attacker, int d
     }
 }
 
+int BattleSystem_PressurePPCost(BattleSystem *battleSys, BattleContext *battleCtx, int move)
+{
+    if (move == MOVE_IMPRISON || move == MOVE_SNATCH) {
+        return BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_THEIR_SIDE, battleCtx->attacker, ABILITY_PRESSURE);
+    }
+
+    switch (Battler_MoveRange(battleCtx, battleCtx->attacker, move)) {
+    case RANGE_ALL_ADJACENT:
+    case RANGE_FIELD:
+    case RANGE_ADJACENT_OPPONENTS:
+    case RANGE_OPPONENT_SIDE:
+        if (move == MOVE_STICKY_WEB) {
+            return 0;
+        }
+
+        return BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_THEIR_SIDE, battleCtx->attacker, ABILITY_PRESSURE);
+
+    case RANGE_USER_SIDE:
+    case RANGE_USER:
+    case RANGE_USER_OR_ALLY:
+    case RANGE_ALLY:
+        return 0;
+
+    default:
+        return BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) != BattleSystem_GetBattlerSide(battleSys, battleCtx->defender)
+            && Battler_Ability(battleCtx, battleCtx->defender) == ABILITY_PRESSURE;
+    }
+}
+
 BOOL BattleSystem_IsRecordingStopped(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     if (BattleSystem_GetRecordingStopped(battleSys)) {

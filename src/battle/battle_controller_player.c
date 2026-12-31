@@ -2445,36 +2445,7 @@ static BOOL BattleControllerPlayer_DecrementPP(BattleSystem *battleSys, BattleCo
 {
     int ppCost = 1;
     if (ATTACKER_SELF_TURN_FLAGS.skipPressureCheck == FALSE && battleCtx->defender != BATTLER_NONE) {
-        if (battleCtx->moveTemp == MOVE_IMPRISON || battleCtx->moveTemp == MOVE_SNATCH) {
-            ppCost += BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_THEIR_SIDE, battleCtx->attacker, ABILITY_PRESSURE);
-        } else {
-            switch (Battler_MoveRange(battleCtx, battleCtx->attacker, battleCtx->moveTemp)) {
-            case RANGE_ALL_ADJACENT:
-            case RANGE_FIELD:
-            case RANGE_ADJACENT_OPPONENTS:
-            case RANGE_OPPONENT_SIDE:
-                // Number of mons on the enemy side with Pressure
-                if (battleCtx->moveTemp != MOVE_STICKY_WEB) {
-                    ppCost += BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_THEIR_SIDE, battleCtx->attacker, ABILITY_PRESSURE);
-                }
-
-                break;
-
-            case RANGE_USER_SIDE:
-            case RANGE_USER:
-            case RANGE_USER_OR_ALLY:
-            case RANGE_ALLY:
-                break;
-
-            default:
-                if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) != BattleSystem_GetBattlerSide(battleSys, battleCtx->defender)
-                    && Battler_Ability(battleCtx, battleCtx->defender) == ABILITY_PRESSURE) {
-                    ppCost++;
-                }
-
-                break;
-            }
-        }
+        ppCost += BattleSystem_PressurePPCost(battleSys, battleCtx, battleCtx->moveTemp);
     }
 
     int moveSlot = Battler_SlotForMove(&ATTACKING_MON, battleCtx->moveTemp);

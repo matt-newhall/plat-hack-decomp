@@ -2187,6 +2187,7 @@ static BOOL BtlCmd_GoToEffectScript(BattleSystem *battleSys, BattleContext *batt
  * - battleCtx->moveCur is reassigned to battleCtx->msgMoveTemp.
  * - The defender is assigned for the move.
  * - The battler's chosen target is reassigned to the assigned defender.
+ * - The calling move loses additional PP if the called move targets Pressure.
  *
  * @param battleSys
  * @param battleCtx
@@ -2196,6 +2197,7 @@ static BOOL BtlCmd_GoToMoveScript(BattleSystem *battleSys, BattleContext *battle
 {
     BattleScript_Iter(battleCtx, 1);
     BOOL targetIsSet = BattleScript_Read(battleCtx);
+    int moveSlot = Battler_SlotForMove(&ATTACKING_MON, battleCtx->moveTemp);
 
     battleCtx->battleStatusMask &= ~SYSCTL_SKIP_ATTACK_MESSAGE;
     battleCtx->battleStatusMask &= ~SYSCTL_PLAYED_MOVE_ANIMATION;
@@ -2217,6 +2219,15 @@ static BOOL BtlCmd_GoToMoveScript(BattleSystem *battleSys, BattleContext *battle
 
     BattleSystem_CheckRedirectionAbilities(battleSys, battleCtx, battleCtx->attacker, battleCtx->msgMoveTemp);
     ATTACKER_ACTION[BATTLE_ACTION_CHOOSE_TARGET] = battleCtx->defender;
+
+    if (targetIsSet == FALSE
+        && battleCtx->defender != BATTLER_NONE
+        && battleCtx->moveTemp != MOVE_ME_FIRST
+        && moveSlot < LEARNED_MOVES_MAX) {
+        int ppCost = BattleSystem_PressurePPCost(battleSys, battleCtx, battleCtx->moveCur);
+        ATTACKING_MON.ppCur[moveSlot] -= min(ppCost, ATTACKING_MON.ppCur[moveSlot]);
+        BattleMon_CopyToParty(battleSys, battleCtx, battleCtx->attacker);
+    }
 
     if (battleCtx->defender == BATTLER_NONE) {
         battleCtx->commandNext = BATTLE_CONTROL_UPDATE_MOVE_BUFFERS;

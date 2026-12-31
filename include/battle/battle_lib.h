@@ -1846,6 +1846,17 @@ BOOL BattleSystem_TriggerAttackerAbilityOnHit(BattleSystem *battleSys, BattleCon
 void BattleSystem_DecPPForPressure(BattleContext *battleCtx, int attacker, int defender);
 
 /**
+ * @brief Get the additional PP that Pressure costs the attacker for a move,
+ * depending on its target(s).
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @param move
+ * @return The PP to deduct on top of the move's usual cost.
+ */
+int BattleSystem_PressurePPCost(BattleSystem *battleSys, BattleContext *battleCtx, int move);
+
+/**
  * @brief Check if the recording for a battle has finished playing.
  *
  * If the recording has finished, then the controller will be set to a
