@@ -2596,6 +2596,8 @@ static BOOL BtlCmd_SwitchAndUpdateMon(BattleSystem *battleSys, BattleContext *ba
 
     case BTLSCR_FORCED_OUT:
         battler = battleCtx->defender;
+        MI_CpuClearFast(&battleCtx->selfTurnFlags[battler], sizeof(SelfTurnFlags));
+        battleCtx->moveStatusFlags &= ~(MOVE_STATUS_ENDURED | MOVE_STATUS_ENDURED_ITEM);
         break;
     }
 

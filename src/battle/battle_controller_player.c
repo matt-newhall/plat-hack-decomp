@@ -5710,7 +5710,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                 && Battler_SubstituteWasHit(battleCtx, battleCtx->defender) == FALSE
                 && DEFENDING_MON.curHP
                 && ATTACKING_MON.curHP
-                && CURRENT_MOVE_DATA.effect != BATTLE_EFFECT_DRAGON_TAIL
                 && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken
                     || battleCtx->moveStatusFlags & (MOVE_STATUS_ENDURED | MOVE_STATUS_ENDURED_ITEM))
                 && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
@@ -5829,7 +5828,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             int fastestButtonMon = BATTLER_NONE;
             if (!packWon
                 && sheerForce == FALSE
-                && CURRENT_MOVE_DATA.effect != BATTLE_EFFECT_DRAGON_TAIL
                 && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
                 && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
                 for (int i = 0; i < maxBattlers; i++) {
