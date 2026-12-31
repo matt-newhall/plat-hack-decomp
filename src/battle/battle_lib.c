@@ -9723,14 +9723,14 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
 
     if ((battleType & BATTLE_TYPE_DOUBLES)
         && BattleSystem_MoveTargetCount(battleSys, battleCtx, attacker, move) >= 2) {
-        damage = damage * 3 / 4;
+        damage = BattleSystem_Divide(damage * 3, 4);
     }
 
     if (NO_CLOUD_NINE) {
         if ((fieldConditions & FIELD_CONDITION_RAINING) && megaSol == FALSE) {
             switch (moveType) {
             case TYPE_FIRE:
-                damage /= 2;
+                damage = BattleSystem_Divide(damage, 2);
                 break;
             case TYPE_WATER:
                 damage = damage * 15 / 10;
@@ -9739,7 +9739,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         }
 
         if ((fieldConditions & FIELD_CONDITION_SOLAR_DOWN) && BattleSystem_IsSolarMove(move) && megaSol == FALSE) {
-            damage /= 2;
+            damage = BattleSystem_Divide(damage, 2);
         }
 
         if ((fieldConditions & FIELD_CONDITION_SUNNY) && megaSol == FALSE) {
@@ -9748,7 +9748,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
                 damage = damage * 15 / 10;
                 break;
             case TYPE_WATER:
-                damage /= 2;
+                damage = BattleSystem_Divide(damage, 2);
                 break;
             }
         }
@@ -9760,7 +9760,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
             damage = damage * 15 / 10;
             break;
         case TYPE_WATER:
-            damage /= 2;
+            damage = BattleSystem_Divide(damage, 2);
             break;
         }
     }
@@ -9815,6 +9815,7 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
     u8 heldItemEffect;
     u8 heldItemPower;
     u32 battleType;
+    int initialDamage = damage;
 
     if (battleCtx->battleStatusMask & SYSCTL_IGNORE_TYPE_CHECKS) {
         return damage;
@@ -9899,6 +9900,10 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         if (battleCtx->meFirstTurnOrder - meFirstTurnNumber < 2) {
             damage = damage * 15 / 10;
         }
+    }
+
+    if (damage == 0 && initialDamage != 0) {
+        damage = initialDamage < 0 ? -1 : 1;
     }
 
     return damage;
