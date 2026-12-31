@@ -4567,6 +4567,7 @@ static void BattleControllerPlayer_LoopMultiHit(BattleSystem *battleSys, BattleC
                 battleCtx->msgTemp = battleCtx->multiHitNumHits - battleCtx->multiHitCounter + 1;
             } else {
                 battleCtx->msgTemp = battleCtx->multiHitNumHits - battleCtx->multiHitCounter;
+                battleCtx->moveStatusFlags &= ~MOVE_STATUS_MULTI_HIT_DISRUPTED;
             }
 
             LOAD_SUBSEQ(subscript_hit_x_times);
