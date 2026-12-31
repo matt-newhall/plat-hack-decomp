@@ -5964,19 +5964,29 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             break;
 
         case AFTER_MOVE_HIT_STATE_ANGER_SHELL:
-            if (DEFENDER_SELF_TURN_FLAGS.angerShellActivated == TRUE) {
-                battleCtx->sideEffectType = SIDE_EFFECT_TYPE_ABILITY;
-                battleCtx->sideEffectMon = battleCtx->defender;
-                battleCtx->msgBattlerTemp = battleCtx->defender;
+            for (int i = 0; i < maxBattlers; i++) {
+                int battler = battleCtx->monSpeedOrder[i];
 
-                LOAD_SUBSEQ(subscript_anger_shell);
-                battleCtx->commandNext = battleCtx->command;
-                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+                if (battleCtx->selfTurnFlags[battler].angerShellActivated
+                    && battleCtx->battleMons[battler].curHP
+                    && Battler_Ability(battleCtx, battler) == ABILITY_ANGER_SHELL) {
+                    battleCtx->selfTurnFlags[battler].angerShellActivated = FALSE;
+                    battleCtx->sideEffectType = SIDE_EFFECT_TYPE_ABILITY;
+                    battleCtx->sideEffectMon = battler;
+                    battleCtx->msgBattlerTemp = battler;
 
-                machineState = STATE_BREAK_OUT;
+                    LOAD_SUBSEQ(subscript_anger_shell);
+                    battleCtx->commandNext = battleCtx->command;
+                    battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+                    machineState = STATE_BREAK_OUT;
+                    break;
+                }
             }
 
-            battleCtx->afterMoveHitCheckState++;
+            if (machineState != STATE_BREAK_OUT) {
+                battleCtx->afterMoveHitCheckState++;
+            }
             break;
 
         case AFTER_MOVE_HIT_STATE_SWITCH_HIT:
