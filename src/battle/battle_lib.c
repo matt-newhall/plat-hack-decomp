@@ -9706,6 +9706,12 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     if ((battleType & BATTLE_TYPE_DOUBLES)
         && BattleSystem_MoveTargetCount(battleSys, battleCtx, attacker, move) >= 2) {
         damage = PokeRound(damage * 3, 4);
+    } else if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE) && battleCtx->multiHitCounter == 1) {
+        damage = PokeRound(damage, 4);
+
+        if (damage == 0) {
+            damage = 1;
+        }
     }
 
     if (NO_CLOUD_NINE) {

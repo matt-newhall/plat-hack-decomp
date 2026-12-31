@@ -1431,16 +1431,6 @@ static void BattleScript_CalcMoveDamage(BattleSystem *battleSys, BattleContext *
     if (battleCtx->criticalMul > 1) {
         battleCtx->damage = (battleCtx->damage * 3) / 2;
     }
-
-    // Parental Bond second hit 1/4 damage
-    if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE)
-        && battleCtx->multiHitCounter < battleCtx->multiHitNumHits) {
-        battleCtx->damage /= 4;
-
-        if (battleCtx->damage == 0) {
-            battleCtx->damage = 1;
-        }
-    }
 }
 
 /**
