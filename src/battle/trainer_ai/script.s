@@ -148,8 +148,8 @@ Basic_ScoreMoveEffect:
 Basic_ScoreMoveEffectByEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STATUS_SLEEP, Basic_CheckCannotSleep
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_POWDER, Basic_CheckPowder
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_DEFENSE, Basic_CheckCannotExplode
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_SP_DEFENSE, Basic_CheckCannotExplode
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SELF_DESTRUCT, Basic_CheckCannotExplode
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MISTY_EXPLOSION, Basic_CheckCannotExplode
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_RECOVER_DAMAGE_SLEEP, Basic_CheckDreamEater
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_UP, Basic_CheckHighStatStage_Attack
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DEF_UP, Basic_CheckHighStatStage_Defense
@@ -1835,8 +1835,8 @@ Expert_Main:
     // Evaluate moves which match a known effect according to this jump table.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STATUS_SLEEP, Expert_StatusSleep
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STATUS_SLEEP_NEXT_TURN, Expert_StatusSleep
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_DEFENSE, Expert_Explosion
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HALVE_SP_DEFENSE, Expert_Explosion
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SELF_DESTRUCT, Expert_Explosion
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MISTY_EXPLOSION, Expert_Explosion
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DEAL_CURRENT_HP, Expert_FinalGambit
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_UP, Expert_Setup
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_DEF_UP, Expert_Setup
@@ -3703,8 +3703,8 @@ EvalAttack_CheckKill:
     GoTo EvalAttack_CheckLastDitchPriority
 
 EvalAttack_ExcludedFromKillBonus:
-    TableEntry BATTLE_EFFECT_HALVE_DEFENSE
-    TableEntry BATTLE_EFFECT_HALVE_SP_DEFENSE
+    TableEntry BATTLE_EFFECT_SELF_DESTRUCT
+    TableEntry BATTLE_EFFECT_MISTY_EXPLOSION
     TableEntry BATTLE_EFFECT_DEAL_CURRENT_HP
     TableEntry BATTLE_EFFECT_DOUBLE_POWER_EACH_TURN_LOCK_INTO
     TableEntry TABLE_END
@@ -4382,8 +4382,8 @@ CheckHP_Terminate:
     PopOrEnd 
 
 CheckHP_DiscourageAtHighHP:
-    TableEntry BATTLE_EFFECT_HALVE_DEFENSE
-    TableEntry BATTLE_EFFECT_HALVE_SP_DEFENSE
+    TableEntry BATTLE_EFFECT_SELF_DESTRUCT
+    TableEntry BATTLE_EFFECT_MISTY_EXPLOSION
     TableEntry BATTLE_EFFECT_RESTORE_HALF_HP
     TableEntry BATTLE_EFFECT_HEAL_ALLIES_QUARTER
     TableEntry BATTLE_EFFECT_REST
@@ -4397,8 +4397,8 @@ CheckHP_DiscourageAtHighHP:
     TableEntry TABLE_END
 
 CheckHP_DiscourageAtMediumHP:
-    TableEntry BATTLE_EFFECT_HALVE_DEFENSE
-    TableEntry BATTLE_EFFECT_HALVE_SP_DEFENSE
+    TableEntry BATTLE_EFFECT_SELF_DESTRUCT
+    TableEntry BATTLE_EFFECT_MISTY_EXPLOSION
     TableEntry BATTLE_EFFECT_ATK_UP
     TableEntry BATTLE_EFFECT_DEF_UP
     TableEntry BATTLE_EFFECT_SPEED_UP
@@ -4559,8 +4559,8 @@ CheckHP_Target_DiscourageAtMediumHP:
 
 CheckHP_Target_DiscourageAtLowHP:
     TableEntry BATTLE_EFFECT_STATUS_SLEEP
-    TableEntry BATTLE_EFFECT_HALVE_DEFENSE // done
-    TableEntry BATTLE_EFFECT_HALVE_SP_DEFENSE
+    TableEntry BATTLE_EFFECT_SELF_DESTRUCT // done
+    TableEntry BATTLE_EFFECT_MISTY_EXPLOSION
     TableEntry BATTLE_EFFECT_ATK_UP
     TableEntry BATTLE_EFFECT_DEF_UP
     TableEntry BATTLE_EFFECT_SPEED_UP

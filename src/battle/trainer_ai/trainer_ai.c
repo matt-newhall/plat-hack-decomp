@@ -30,8 +30,8 @@
 
 // Moves with an effect ID in either of these tables do not use the standard damage-calculation during scoring.
 static const u16 sNoDamageCalcMoveEffects[] = {
-    BATTLE_EFFECT_HALVE_DEFENSE,
-    BATTLE_EFFECT_HALVE_SP_DEFENSE,
+    BATTLE_EFFECT_SELF_DESTRUCT,
+    BATTLE_EFFECT_MISTY_EXPLOSION,
     0xFFFF
 };
 
@@ -63,8 +63,8 @@ static const u16 sAltPowerMoveEffects[] = {
 // their own Pokemon. They are also skipped when deciding which *other* move is the best, so
 // that an excluded move cannot rob a legitimate pick of the bonus.
 static const u16 sExcludedFromBestDamageMoveEffects[] = {
-    BATTLE_EFFECT_HALVE_DEFENSE, // Explosion
-    BATTLE_EFFECT_HALVE_SP_DEFENSE, // Self-Destruct, Misty Explosion
+    BATTLE_EFFECT_SELF_DESTRUCT, // Explosion, Self-Destruct
+    BATTLE_EFFECT_MISTY_EXPLOSION,
     BATTLE_EFFECT_DEAL_CURRENT_HP, // Final Gambit
     BATTLE_EFFECT_DOUBLE_POWER_EACH_TURN_LOCK_INTO, // Rollout, Ice Ball
     BATTLE_EFFECT_BIND_HIT, // Wrap, Fire Spin, Clamp, Infestation, Sand Tomb, Magma Storm
@@ -85,8 +85,8 @@ static const u16 sExcludedFromBestDamageMoveEffects[] = {
 // Of the above, the moves which should not be treated as able to secure a KO either. The
 // remainder (trapping moves and Meteor Beam) still earn the kill bonuses.
 static const u16 sNoKillCheckMoveEffects[] = {
-    BATTLE_EFFECT_HALVE_DEFENSE,
-    BATTLE_EFFECT_HALVE_SP_DEFENSE,
+    BATTLE_EFFECT_SELF_DESTRUCT,
+    BATTLE_EFFECT_MISTY_EXPLOSION,
     BATTLE_EFFECT_DOUBLE_POWER_EACH_TURN_LOCK_INTO,
     0xFFFF
 };

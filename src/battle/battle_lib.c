@@ -1788,8 +1788,8 @@ BOOL BattleSystem_ParentalBondAppliesToMove(BattleContext *battleCtx, u16 move)
     // Don't double Parental Bond on these
     case BATTLE_EFFECT_ONE_HIT_KO:
     case BATTLE_EFFECT_FLING:
-    case BATTLE_EFFECT_HALVE_DEFENSE:
-    case BATTLE_EFFECT_HALVE_SP_DEFENSE:
+    case BATTLE_EFFECT_SELF_DESTRUCT:
+    case BATTLE_EFFECT_MISTY_EXPLOSION:
     case BATTLE_EFFECT_UPROAR:
     case BATTLE_EFFECT_DOUBLE_POWER_EACH_TURN_LOCK_INTO:
     case BATTLE_EFFECT_SET_HP_EQUAL_TO_USER:
@@ -9639,14 +9639,6 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
     defenseStat = PokeRound(defenseStat * defenseMod, MODIFIER_ONE);
     spDefenseStat = PokeRound(spDefenseStat * spDefenseMod, MODIFIER_ONE);
 
-    if (MOVE_DATA(move).effect == BATTLE_EFFECT_HALVE_DEFENSE) {
-        defenseStat = defenseStat / 2;
-    }
-
-    if (MOVE_DATA(move).effect == BATTLE_EFFECT_HALVE_SP_DEFENSE) {
-        spDefenseStat = spDefenseStat / 2;
-    }
-
     if (moveClass == CLASS_PHYSICAL) {
         damage = attackStat * movePower * (attackerLevel * 2 / 5 + 2);
         damage /= defenseStat;
@@ -10865,8 +10857,8 @@ static const u16 sMovesCannotTriggerAnticipation[] = {
     BATTLE_EFFECT_40_DAMAGE_FLAT,
     BATTLE_EFFECT_LEVEL_DAMAGE_FLAT,
     BATTLE_EFFECT_RANDOM_DAMAGE_1_TO_150_LEVEL,
-    BATTLE_EFFECT_HALVE_DEFENSE,
-    BATTLE_EFFECT_HALVE_SP_DEFENSE,
+    BATTLE_EFFECT_SELF_DESTRUCT,
+    BATTLE_EFFECT_MISTY_EXPLOSION,
 };
 
 static BOOL MoveCannotTriggerAnticipation(BattleContext *battleCtx, int move)
@@ -11382,8 +11374,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                     int moveEffect = MOVE_DATA(moveDefender).effect;
                     int moveType = Move_CalcVariableType(battleSys, battleCtx, defenderPokemon, moveDefender);
 
-                    if (moveEffect == BATTLE_EFFECT_HALVE_DEFENSE
-                        || moveEffect == BATTLE_EFFECT_HALVE_SP_DEFENSE
+                    if (moveEffect == BATTLE_EFFECT_SELF_DESTRUCT
+                        || moveEffect == BATTLE_EFFECT_MISTY_EXPLOSION
                         || moveEffect == BATTLE_EFFECT_ONE_HIT_KO) {
                         continue;
                     }
@@ -11575,8 +11567,8 @@ static int PostKOSwitchIn(BattleSystem *battleSys, int battler, BOOL requireSupe
                     int moveEffect = MOVE_DATA(moveBattler).effect;
                     int moveType = Move_CalcVariableType(battleSys, battleCtx, battlerPokemon, moveBattler);
 
-                    if (moveEffect == BATTLE_EFFECT_HALVE_DEFENSE
-                        || moveEffect == BATTLE_EFFECT_HALVE_SP_DEFENSE
+                    if (moveEffect == BATTLE_EFFECT_SELF_DESTRUCT
+                        || moveEffect == BATTLE_EFFECT_MISTY_EXPLOSION
                         || moveEffect == BATTLE_EFFECT_ONE_HIT_KO) {
                         continue;
                     }

@@ -2492,7 +2492,7 @@ static BOOL BattleControllerPlayer_HasNoTarget(BattleSystem *battleSys, BattleCo
     int effect = MOVE_DATA(battleCtx->moveCur).effect;
 
     if (NO_TARGET) {
-        if (effect == BATTLE_EFFECT_HALVE_DEFENSE || effect == BATTLE_EFFECT_HALVE_SP_DEFENSE) {
+        if (effect == BATTLE_EFFECT_SELF_DESTRUCT || effect == BATTLE_EFFECT_MISTY_EXPLOSION) {
             battleCtx->faintedMon = battleCtx->attacker;
             LOAD_SUBSEQ(subscript_fail_selfdestruct_kill_user);
             battleCtx->commandNext = BATTLE_CONTROL_TRIGGER_AFTER_HIT_EFFECTS;
