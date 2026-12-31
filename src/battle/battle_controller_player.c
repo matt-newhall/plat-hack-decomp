@@ -4474,8 +4474,12 @@ static void BattleControllerPlayer_LeftoverState32(BattleSystem *battleSys, Batt
 static void BattleControllerPlayer_LoopMultiHit(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     if (battleCtx->multiHitNumHits) {
+        BOOL fellAsleep = (ATTACKING_MON.status & MON_CONDITION_SLEEP)
+            && battleCtx->moveTemp != MOVE_SLEEP_TALK
+            && battleCtx->moveTemp != MOVE_SNORE;
+
         if (battleCtx->faintedMon == BATTLER_NONE
-            && (ATTACKING_MON.status & MON_CONDITION_SLEEP) == FALSE // e.g., Effect Spore
+            && fellAsleep == FALSE // e.g., Effect Spore
             && (battleCtx->moveStatusFlags & MOVE_STATUS_MULTI_HIT_DISRUPTED) == FALSE) {
             if (--battleCtx->multiHitCounter) {
                 battleCtx->multiHitLoop = TRUE;
@@ -4495,7 +4499,7 @@ static void BattleControllerPlayer_LoopMultiHit(BattleSystem *battleSys, BattleC
                 battleCtx->commandNext = BATTLE_CONTROL_LOOP_FAINTED;
             }
         } else {
-            if (battleCtx->faintedMon != BATTLER_NONE || (ATTACKING_MON.status & MON_CONDITION_SLEEP)) {
+            if (battleCtx->faintedMon != BATTLER_NONE || fellAsleep) {
                 // If an effect (such as Effect Spore) puts the attacker to sleep or the target faints
                 // during the multi-hit loop, immediately terminate it.
                 battleCtx->msgTemp = battleCtx->multiHitNumHits - battleCtx->multiHitCounter + 1;

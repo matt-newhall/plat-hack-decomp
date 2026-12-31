@@ -1644,7 +1644,7 @@ static BOOL ParentalBondDefersSideEffect(BattleContext *battleCtx)
 
     // stop the attack if we can't attack again
     if (battleCtx->faintedMon != BATTLER_NONE
-        || (ATTACKING_MON.status & MON_CONDITION_SLEEP)
+        || ((ATTACKING_MON.status & MON_CONDITION_SLEEP) && battleCtx->moveTemp != MOVE_SLEEP_TALK)
         || (battleCtx->moveStatusFlags & MOVE_STATUS_MULTI_HIT_DISRUPTED)) {
         return FALSE;
     }
