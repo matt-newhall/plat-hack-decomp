@@ -4754,6 +4754,12 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
 
     battleCtx->moveFailedTurn[battleCtx->attacker] = BattleControllerPlayer_MoveFailedThisTurn(battleCtx) ? battleCtx->totalTurns + 1 : 0;
 
+    if (battleCtx->moveCur != MOVE_CHARGE
+        && battleCtx->moveCur != MOVE_STRUGGLE
+        && Battler_MoveType(battleCtx, turnBattler, battleCtx->moveCur) == TYPE_ELECTRIC) {
+        battleCtx->battleMons[turnBattler].moveEffectsMask &= ~MOVE_EFFECT_CHARGE;
+    }
+
     BattleControllerPlayer_UpdateFlagsWhenHit(battleSys, battleCtx);
     BattleSystem_VerifyMetronomeCount(battleSys, battleCtx);
 

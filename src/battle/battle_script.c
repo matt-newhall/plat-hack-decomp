@@ -1418,10 +1418,6 @@ static void BattleScript_CalcMoveDamage(BattleSystem *battleSys, BattleContext *
         battleCtx->defender,
         battleCtx->criticalMul);
 
-    if ((ATTACKING_MON.moveEffectsMask & MOVE_EFFECT_CHARGE) && moveType == TYPE_ELECTRIC) {
-        ATTACKING_MON.moveEffectsMask &= ~MOVE_EFFECT_CHARGE;
-    }
-
     if (ATTACKING_MON.moveEffectsData.meFirst) {
         if (battleCtx->meFirstTurnOrder == ATTACKING_MON.moveEffectsData.meFirstTurnNumber) {
             ATTACKING_MON.moveEffectsData.meFirstTurnNumber--;
