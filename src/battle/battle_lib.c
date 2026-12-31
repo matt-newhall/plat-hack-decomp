@@ -4260,15 +4260,16 @@ BOOL Move_HealBlocked(BattleSystem *battleSys, BattleContext *battleCtx, int bat
 
 static const u16 sTriageBoostedMoves[] = {
     MOVE_ABSORB,
-    MOVE_AQUA_RING,
     MOVE_DRAIN_PUNCH,
     MOVE_DRAINING_KISS,
     MOVE_DREAM_EATER,
     MOVE_GIGA_DRAIN,
     MOVE_HEAL_ORDER,
+    MOVE_HEALING_WISH,
     MOVE_HORN_LEECH,
-    MOVE_INGRAIN,
     MOVE_LEECH_LIFE,
+    MOVE_LIFE_DEW,
+    MOVE_LUNAR_DANCE,
     MOVE_MEGA_DRAIN,
     MOVE_MOONLIGHT,
     MOVE_MILK_DRINK,
