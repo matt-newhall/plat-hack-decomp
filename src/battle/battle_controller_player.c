@@ -4154,6 +4154,46 @@ static void BattleControllerPlayer_LeftoverState29(BattleSystem *battleSys, Batt
 }
 
 /**
+ * @brief Get the subscript for the recoil of the current move.
+ *
+ * Recoil comes after the target's contact punishment, and only once per move, so
+ * a Parental Bond move takes it after the last strike.
+ *
+ * @param battleCtx
+ * @return The subscript to run, or 0 if there is none.
+ */
+static int BattleControllerPlayer_RecoilSubscript(BattleContext *battleCtx)
+{
+    if (ATTACKING_MON.curHP == 0
+        || (battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS)
+        || BattleSystem_ParentalBondStrikesAgain(battleCtx)) {
+        return 0;
+    }
+
+    switch (CURRENT_MOVE_DATA.effect) {
+    case BATTLE_EFFECT_RECOIL_QUARTER:
+        return subscript_recoil_1_4;
+
+    case BATTLE_EFFECT_RECOIL_THIRD:
+    case BATTLE_EFFECT_RECOIL_BURN_HIT:
+    case BATTLE_EFFECT_RECOIL_PARALYZE_HIT:
+        return subscript_recoil_1_3;
+
+    case BATTLE_EFFECT_RECOIL_HALF:
+        return subscript_recoil_1_2;
+
+    case BATTLE_EFFECT_STRUGGLE:
+        return subscript_struggle;
+
+    case BATTLE_EFFECT_STEEL_BEAM:
+        return subscript_steel_beam;
+
+    default:
+        return 0;
+    }
+}
+
+/**
  * @brief Get the subscript for a move effect which must wait until the user has
  * survived the target's contact punishment.
  *
@@ -4203,6 +4243,7 @@ enum AfterMoveEffectState {
     AFTER_MOVE_EFFECT_THROAT_SPRAY,
     AFTER_MOVE_EFFECT_TRIGGER_ITEMS_ON_HIT,
     AFTER_MOVE_EFFECT_THAW_DEFENDER,
+    AFTER_MOVE_EFFECT_RECOIL,
     AFTER_MOVE_EFFECT_HELD_ITEM_STATUS,
     AFTER_MOVE_EFFECT_KNOCK_OFF,
     AFTER_MOVE_EFFECT_DEFERRED_ON_HIT,
@@ -4418,6 +4459,19 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
 
             return;
         }
+
+    case AFTER_MOVE_EFFECT_RECOIL: {
+        battleCtx->afterMoveEffectState++;
+
+        int recoilSeq = BattleControllerPlayer_RecoilSubscript(battleCtx);
+        if (recoilSeq) {
+            LOAD_SUBSEQ(recoilSeq);
+            battleCtx->commandNext = battleCtx->command;
+            battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+            return;
+        }
+    }
 
     case AFTER_MOVE_EFFECT_HELD_ITEM_STATUS:
         int battler;

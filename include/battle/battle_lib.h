@@ -267,6 +267,14 @@ BOOL BattleSystem_TriggerSecondaryEffect(BattleSystem *battleSys, BattleContext 
 BOOL BattleSystem_ParentalBondAppliesToMove(BattleContext *battleCtx, u16 move);
 
 /**
+ * @brief Check if a Parental Bond move still has another strike to come.
+ *
+ * @param battleCtx
+ * @return TRUE if the move will strike again, FALSE otherwise.
+ */
+BOOL BattleSystem_ParentalBondStrikesAgain(BattleContext *battleCtx);
+
+/**
  * @brief Count how many battlers a move will actually hit.
  *
  * Spread moves are counted against the battlers still standing, so a move with a multi-target

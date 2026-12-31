@@ -1620,35 +1620,18 @@ static inline void SetupSideEffect(BattleContext *battleCtx, int *effect, int so
     battleCtx->sideEffectIndirectFlags = 0;
 }
 
-/**
- * @brief Check if a self-inflicted side effect must be held back until the last
- * strike of a Parental Bond move.
- *
- * Recoil which is proportional to the damage dealt can safely apply on each
- * strike, since the total is the same either way. Recoil which is a fixed
- * fraction of the user's max HP cannot; Struggle and Steel Beam would each cost
- * the user its entire HP bar across two strikes instead of half.
- *
- * @param battleCtx
- * @return TRUE if the pending side effect must be deferred; FALSE otherwise.
- */
-static BOOL ParentalBondDefersSideEffect(BattleContext *battleCtx)
+BOOL BattleSystem_ParentalBondStrikesAgain(BattleContext *battleCtx)
 {
     if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE) == FALSE
         || battleCtx->multiHitCounter <= 1) {
         return FALSE;
     }
 
-    // stop the attack if we can't attack again
-    if (battleCtx->faintedMon != BATTLER_NONE
-        || ((ATTACKING_MON.status & MON_CONDITION_SLEEP) && battleCtx->moveTemp != MOVE_SLEEP_TALK)
-        || (battleCtx->moveStatusFlags & MOVE_STATUS_MULTI_HIT_DISRUPTED)) {
-        return FALSE;
-    }
+    BOOL fellAsleep = (ATTACKING_MON.status & MON_CONDITION_SLEEP) && battleCtx->moveTemp != MOVE_SLEEP_TALK;
 
-    u32 subscript = battleCtx->sideEffectIndirectFlags & MOVE_SIDE_EFFECT_SUBSCRIPT_POINTER;
-
-    return subscript == MOVE_SUBSCRIPT_PTR_STRUGGLE || subscript == MOVE_SUBSCRIPT_PTR_STEEL_BEAM;
+    return battleCtx->faintedMon == BATTLER_NONE
+        && fellAsleep == FALSE
+        && (battleCtx->moveStatusFlags & MOVE_STATUS_MULTI_HIT_DISRUPTED) == FALSE;
 }
 
 /**
@@ -1675,10 +1658,6 @@ BOOL BattleSystem_TriggerSecondaryEffect(BattleSystem *battleSys, BattleContext 
     BOOL result = FALSE;
     u16 effectChance;
     BOOL sheerForce = BattleSystem_SheerForceBoostsMove(battleCtx, battleCtx->attacker, battleCtx->moveCur);
-
-    if (ParentalBondDefersSideEffect(battleCtx)) {
-        return FALSE;
-    }
 
     if (ParentalBondSkipsSideEffect(battleCtx)) {
         battleCtx->sideEffectIndirectFlags = 0;
