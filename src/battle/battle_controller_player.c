@@ -3412,31 +3412,41 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
         return FALSE;
     }
 
-    if ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS) == FALSE
-        && (
-            DEFENDER_TURN_FLAGS.magicCoat
-            || Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_MAGIC_BOUNCE)
-        )
-        && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)
-        && (DEFENDING_MON.moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
-        && ((CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_PROTECT) == FALSE
-            || DEFENDER_TURN_FLAGS.protecting == FALSE
-            || DEFENDER_TURN_FLAGS.silkTrapping)
-        && BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battleCtx->defender, battleCtx->moveTemp) == FALSE) {
-        battleCtx->moveProtect[battleCtx->attacker] = FALSE;
-        battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->moveTemp;
-        battleCtx->movePrev = battleCtx->moveTemp;
+    for (i = 0; i < maxBattlers; i++) {
+        battler = battleCtx->monSpeedOrder[i];
 
-        battleCtx->moveIsStolen = TRUE;
+        if (battler != battleCtx->defender
+            && (CURRENT_MOVE_DATA.range != RANGE_OPPONENT_SIDE
+                || battleCtx->battleMons[battler].curHP == 0
+                || BattleSystem_GetBattlerSide(battleSys, battler) == BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker))) {
+            continue;
+        }
 
-        battleCtx->battleStatusMask |= SYSCTL_REUSE_LAST_MOVE;
+        if ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS) == FALSE
+            && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)
+            && (battleCtx->battleMons[battler].moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
+            && ((CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_PROTECT) == FALSE
+                || battleCtx->turnFlags[battler].protecting == FALSE
+                || battleCtx->turnFlags[battler].silkTrapping)
+            && BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battler, battleCtx->moveTemp) == FALSE
+            && (battleCtx->turnFlags[battler].magicCoat
+                || Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battler, ABILITY_MAGIC_BOUNCE))) {
+            battleCtx->defender = battler;
+            battleCtx->moveProtect[battleCtx->attacker] = FALSE;
+            battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->moveTemp;
+            battleCtx->movePrev = battleCtx->moveTemp;
 
-        LOAD_SUBSEQ(subscript_magic_coat);
-        battleCtx->commandNext = battleCtx->command;
-        battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+            battleCtx->moveIsStolen = TRUE;
 
-        BattleSystem_DecPPForPressure(battleCtx, battleCtx->defender, battleCtx->attacker);
-        return TRUE;
+            battleCtx->battleStatusMask |= SYSCTL_REUSE_LAST_MOVE;
+
+            LOAD_SUBSEQ(subscript_magic_coat);
+            battleCtx->commandNext = battleCtx->command;
+            battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+            BattleSystem_DecPPForPressure(battleCtx, battleCtx->defender, battleCtx->attacker);
+            return TRUE;
+        }
     }
 
     for (i = 0; i < maxBattlers; i++) {
