@@ -3833,11 +3833,6 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
             if (itemEffect == HOLD_EFFECT_ENDURE && DEFENDING_MON.curHP != DEFENDING_MON.maxHP) {
                 DEFENDER_SELF_TURN_FLAGS.focusItemActivated = FALSE;
             }
-
-            if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STURDY) == TRUE
-                && DEFENDING_MON.curHP != DEFENDING_MON.maxHP) {
-                DEFENDER_TURN_FLAGS.enduring = FALSE;
-            }
         }
 
         if (DEFENDER_TURN_FLAGS.enduring == 0) {
@@ -3848,23 +3843,21 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
             if (itemEffect == HOLD_EFFECT_ENDURE && DEFENDING_MON.curHP == DEFENDING_MON.maxHP) {
                 DEFENDER_SELF_TURN_FLAGS.focusItemActivated = TRUE;
             }
-
-            if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STURDY) == TRUE
-                && DEFENDING_MON.curHP == DEFENDING_MON.maxHP) {
-                DEFENDER_TURN_FLAGS.enduring = TRUE;
-            }
         }
 
-        if (!DEFENDER_TURN_FLAGS.enduring && !DEFENDER_SELF_TURN_FLAGS.focusItemActivated) {
+        BOOL sturdy = Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STURDY) == TRUE
+            && DEFENDING_MON.curHP == DEFENDING_MON.maxHP;
+
+        if (!DEFENDER_TURN_FLAGS.enduring && !sturdy && !DEFENDER_SELF_TURN_FLAGS.focusItemActivated) {
             battleCtx->moveStatusFlags &= ~MOVE_STATUS_ENDURED;
             battleCtx->moveStatusFlags &= ~MOVE_STATUS_ENDURED_ITEM;
         }
 
-        if ((DEFENDER_TURN_FLAGS.enduring || DEFENDER_SELF_TURN_FLAGS.focusItemActivated)
+        if ((DEFENDER_TURN_FLAGS.enduring || sturdy || DEFENDER_SELF_TURN_FLAGS.focusItemActivated)
             && DEFENDING_MON.curHP + battleCtx->damage <= 0) {
             battleCtx->damage = (DEFENDING_MON.curHP - 1) * -1;
 
-            if (DEFENDER_TURN_FLAGS.enduring) {
+            if (DEFENDER_TURN_FLAGS.enduring || sturdy) {
                 battleCtx->moveStatusFlags |= MOVE_STATUS_ENDURED;
             } else {
                 battleCtx->moveStatusFlags |= MOVE_STATUS_ENDURED_ITEM;
