@@ -61,6 +61,7 @@ _067:
     End 
 
 _074:
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, MOVE_DRAGON_TAIL, _100
     UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, MOVE_STATUS_FAILED
     End 
 
@@ -84,6 +85,7 @@ _090:
     PrintBufferedMessage 
     Wait 
     WaitButtonABTime 30
+    CompareVarToValue OPCODE_EQU, BTLVAR_CURRENT_MOVE, MOVE_DRAGON_TAIL, _100
     UpdateVar OPCODE_FLAG_ON, BTLVAR_MOVE_STATUS_FLAGS, MOVE_STATUS_NO_MORE_WORK
     End 
 
