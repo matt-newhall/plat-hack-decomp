@@ -14406,7 +14406,6 @@ static BOOL BtlCmd_MarkEntryAbilitiesAnnounced(BattleSystem *battleSys, BattleCo
     mon->moldBreakerAnnounced = TRUE;
     mon->pressureAnnounced = TRUE;
     mon->neutralizingGasAnnounced = TRUE;
-    mon->windRiderTailwindBoosted = TRUE;
     mon->slowStartAnnounced = TRUE;
 
     return FALSE;
