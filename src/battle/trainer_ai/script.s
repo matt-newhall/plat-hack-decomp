@@ -543,6 +543,10 @@ Basic_CheckCanForceSwitch:
     IfLoadedEqualTo ABILITY_MOLD_BREAKER, Basic_CheckCanForceSwitch_Terminate
     LoadBattlerAbility AI_BATTLER_DEFENDER
     IfLoadedEqualTo ABILITY_SUCTION_CUPS, ScoreMinus10
+    IfLoadedNotEqualTo ABILITY_WIND_RIDER, Basic_CheckCanForceSwitch_Terminate
+
+    // Wind Rider absorbs Whirlwind but allows Roar
+    IfCurrentMoveIsWind ScoreMinus30
 
 Basic_CheckCanForceSwitch_Terminate:
     PopOrEnd 
