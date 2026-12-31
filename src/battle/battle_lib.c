@@ -1827,6 +1827,7 @@ BOOL BattleSystem_SheerForceBoostsMove(BattleContext *battleCtx, int attacker, u
     case BATTLE_EFFECT_PARALYZE_HIT:
     case BATTLE_EFFECT_BADLY_POISON_HIT:
     case BATTLE_EFFECT_CONFUSE_HIT:
+    case BATTLE_EFFECT_CONFUSE_HIT_CRASH_ON_MISS:
     case BATTLE_EFFECT_TRI_ATTACK:
     case BATTLE_EFFECT_RANDOM_STATUS:
     case BATTLE_EFFECT_THAW_AND_BURN_HIT:
@@ -6740,6 +6741,7 @@ BOOL BattleSystem_TriggerThroatSpray(BattleSystem *battleSys, BattleContext *bat
     if (Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_RAISE_SP_ATK_SOUND_MOVE
         && isHowlAlly == FALSE
         && BattleSystem_IsSoundMove(battleCtx->moveCur)
+        && BattleSystem_SheerForceBoostsMove(battleCtx, battler, battleCtx->moveCur) == FALSE
         && !(battleCtx->moveStatusFlags & MOVE_STATUS_DID_NOT_HIT)
         && Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_SP_ATTACK)) {
         battleCtx->msgBattlerTemp = battler;
