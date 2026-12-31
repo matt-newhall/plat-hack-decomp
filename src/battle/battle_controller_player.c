@@ -2468,7 +2468,7 @@ static BOOL BattleControllerPlayer_DecrementPP(BattleSystem *battleSys, BattleCo
                 break;
 
             default:
-                if (battleCtx->attacker != battleCtx->defender
+                if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) != BattleSystem_GetBattlerSide(battleSys, battleCtx->defender)
                     && Battler_Ability(battleCtx, battleCtx->defender) == ABILITY_PRESSURE) {
                     ppCost++;
                 }
