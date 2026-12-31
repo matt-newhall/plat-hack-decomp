@@ -9751,23 +9751,6 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         damage = damage * 15 / 10;
     }
 
-    if ((battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_MINIMIZE)
-        && (move == MOVE_STOMP || move == MOVE_BODY_SLAM || move == MOVE_DRAGON_RUSH || move == MOVE_HEAVY_SLAM || move == MOVE_HEAT_CRASH)) {
-        damage *= 2;
-    }
-
-    if ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_DIG) && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_UNDERGROUND)) {
-        damage *= 2;
-    }
-
-    if ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_DIVE) && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_UNDERWATER)) {
-        damage *= 2;
-    }
-
-    if ((move == MOVE_GUST || move == MOVE_TWISTER) && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_AIRBORNE)) {
-        damage *= 2;
-    }
-
     if (Battler_Ability(battleCtx, attacker) == ABILITY_WATER_BUBBLE
         && moveType == TYPE_WATER) {
         damage *= 2;
@@ -9812,6 +9795,23 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         && Battler_Ability(battleCtx, attacker) != ABILITY_GUTS
         && MOVE_DATA(move).effect != BATTLE_EFFECT_DOUBLE_POWER_WHEN_STATUSED) {
         damage /= 2;
+    }
+
+    if ((battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_MINIMIZE)
+        && (move == MOVE_STOMP || move == MOVE_BODY_SLAM || move == MOVE_DRAGON_RUSH || move == MOVE_HEAVY_SLAM || move == MOVE_HEAT_CRASH)) {
+        damageMod = ChainModifier(damageMod, MODIFIER_2);
+    }
+
+    if ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_DIG) && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_UNDERGROUND)) {
+        damageMod = ChainModifier(damageMod, MODIFIER_2);
+    }
+
+    if ((battleCtx->battleStatusMask & SYSCTL_HIT_DURING_DIVE) && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_UNDERWATER)) {
+        damageMod = ChainModifier(damageMod, MODIFIER_2);
+    }
+
+    if ((move == MOVE_GUST || move == MOVE_TWISTER) && (battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_AIRBORNE)) {
+        damageMod = ChainModifier(damageMod, MODIFIER_2);
     }
 
     if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_FLUFFY)) {
