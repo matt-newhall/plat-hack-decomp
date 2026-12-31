@@ -3125,6 +3125,7 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
 {
     int chartEntry;
     int totalMul;
+    int neutralDamage;
     u8 moveType;
     u32 movePower;
     u8 attackerItemEffect;
@@ -3187,6 +3188,7 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
         *moveStatusMask |= MOVE_STATUS_MAGNET_RISE;
     } else {
         chartEntry = 0;
+        neutralDamage = damage;
 
         while (sTypeMatchupMultipliers[chartEntry][0] != 0xFF) {
             if (sTypeMatchupMultipliers[chartEntry][0] == 0xFE) {
@@ -3225,6 +3227,10 @@ int BattleSystem_ApplyTypeChart(BattleSystem *battleSys, BattleContext *battleCt
             }
 
             chartEntry++;
+        }
+
+        if ((*moveStatusMask & (MOVE_STATUS_BASIC_EFFECTIVENESS | MOVE_STATUS_INEFFECTIVE)) == FALSE) {
+            damage = neutralDamage;
         }
     }
 
