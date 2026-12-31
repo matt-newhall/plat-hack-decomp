@@ -3417,6 +3417,7 @@ BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *b
         }
 
         if ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS) == FALSE
+            && (battleCtx->battleStatusMask2 & SYSCTL_MAGIC_COAT_REFLECTED) == FALSE
             && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)
             && (battleCtx->battleMons[battler].moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
             && ((CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_PROTECT) == FALSE
