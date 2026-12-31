@@ -6,7 +6,7 @@ _000:
     Wait
     WaitButtonABTime 15
     CheckIgnorableAbility CHECK_HAVE, BTLSCR_ATTACKER, ABILITY_SUCTION_CUPS, _suction_cups
-    CompareMonDataToValue OPCODE_EQU, BTLSCR_ATTACKER, BATTLEMON_MOVE_EFFECTS_MASK, MOVE_EFFECT_INGRAIN, _ingrain
+    CompareMonDataToValue OPCODE_FLAG_SET, BTLSCR_ATTACKER, BATTLEMON_MOVE_EFFECTS_MASK, MOVE_EFFECT_INGRAIN, _ingrain
 
 _normal_switch:
     // {0}'s {1} was held up!
