@@ -11,4 +11,5 @@ _000:
     WaitButtonABTime 30
     PlayMoveAnimation BTLSCR_ATTACKER
     Wait
+    Call BATTLE_SUBSCRIPT_TYPE_RESIST_BERRY
     End
