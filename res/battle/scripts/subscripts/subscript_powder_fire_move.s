@@ -6,16 +6,6 @@ _000:
     PrintAttackMessage
     Wait
     WaitButtonABTime 30
-    CheckAbility CHECK_HAVE, BTLSCR_ATTACKER, ABILITY_MEGA_SOL, _005
-    CheckIgnoreWeather _005
-    CompareVarToValue OPCODE_FLAG_NOT, BTLVAR_FIELD_CONDITIONS, FIELD_CONDITION_RAINING, _005
-    // The rain quenched the powder!
-    PrintMessage BattleStrings_Text_PowderQuenchedByRain, TAG_NONE
-    Wait
-    WaitButtonABTime 30
-    GoTo _015
-
-_005:
     CheckAbility CHECK_HAVE, BTLSCR_ATTACKER, ABILITY_MAGIC_GUARD, _010
     UpdateVarFromVar OPCODE_SET, BTLVAR_MSG_BATTLER_TEMP, BTLVAR_ATTACKER
     UpdateMonDataFromVar OPCODE_GET, BTLSCR_MSG_TEMP, BATTLEMON_MAX_HP, BTLVAR_HP_CALC_TEMP
