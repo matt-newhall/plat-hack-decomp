@@ -113,7 +113,6 @@ static BOOL BattleControllerPlayer_TriggerImmunityAbilities(BattleSystem *battle
 static BOOL BattleControllerPlayer_LoadQuickClawCheck(BattleSystem *battleSys, BattleContext *battleCtx);
 static int BattleControllerPlayer_CheckMoveHitAccuracy(BattleSystem *battleSys, BattleContext *battleCtx, int attacker, int defender, int move);
 static int BattleControllerPlayer_CheckMoveHitOverrides(BattleSystem *battleSys, BattleContext *battleCtx, int attacker, int defender, int move);
-static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BattleControllerPlayer_ReplaceFainted(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BattleControllerPlayer_CheckBattleOver(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BattleControllerPlayer_MustSelectTarget(BattleSystem *battleSys, BattleContext *battleCtx, u8 battler, u32 battleType, int *range, int moveSlot, u32 *target);
@@ -3391,6 +3390,21 @@ static int BattleControllerPlayer_CheckMoveHitOverrides(BattleSystem *battleSys,
     return 0;
 }
 
+enum BeforeMoveState {
+    BEFORE_MOVE_START = 0,
+
+    BEFORE_MOVE_STATE_QUICK_CLAW = BEFORE_MOVE_START,
+    BEFORE_MOVE_STATE_STATUS_DISRUPTION,
+    BEFORE_MOVE_STATE_CHECK_OBEDIENCE,
+    BEFORE_MOVE_STATE_DECREMENT_PP,
+    BEFORE_MOVE_STATE_POWDER_CHECK,
+    BEFORE_MOVE_STATE_CHECK_TARGET_EXISTS,
+    BEFORE_MOVE_STATE_REDIRECT_TARGET,
+    BEFORE_MOVE_STATE_CHECK_STOLEN,
+
+    BEFORE_MOVE_END,
+};
+
 /**
  * @brief Check if the attacker's move for the turn has been stolen.
  *
@@ -3404,10 +3418,11 @@ static int BattleControllerPlayer_CheckMoveHitOverrides(BattleSystem *battleSys,
  * @return TRUE if the move should be stolen and its targets updated, FALSE
  * otherwise.
  */
-static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *battleCtx)
+BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     int i, battler; // must declare up here to match
     int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
+    u16 effectiveMove = Move_IsInvoker(battleCtx->moveTemp) ? battleCtx->moveCur : battleCtx->moveTemp;
 
     if (battleCtx->defender == BATTLER_NONE) {
         return FALSE;
@@ -3434,20 +3449,22 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
             && ((CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_PROTECT) == FALSE
                 || battleCtx->turnFlags[battler].protecting == FALSE
                 || battleCtx->turnFlags[battler].silkTrapping)
-            && BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battler, battleCtx->moveTemp) == FALSE
+            && (CURRENT_MOVE_DATA.range == RANGE_OPPONENT_SIDE
+                || BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battler, battleCtx->moveTemp) == FALSE)
             && (battleCtx->turnFlags[battler].magicCoat
                 || Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battler, ABILITY_MAGIC_BOUNCE))) {
             battleCtx->defender = battler;
             battleCtx->moveProtect[battleCtx->attacker] = FALSE;
-            battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->moveTemp;
-            battleCtx->movePrev = battleCtx->moveTemp;
+            battleCtx->movePrevByBattler[battleCtx->attacker] = effectiveMove;
+            battleCtx->movePrev = effectiveMove;
 
             battleCtx->moveIsStolen = TRUE;
 
             battleCtx->battleStatusMask |= SYSCTL_REUSE_LAST_MOVE;
 
             LOAD_SUBSEQ(subscript_magic_coat);
-            battleCtx->commandNext = battleCtx->command;
+            battleCtx->beforeMoveCheckState = BEFORE_MOVE_STATE_REDIRECT_TARGET;
+            battleCtx->commandNext = BATTLE_CONTROL_BEFORE_MOVE;
             battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
 
             return TRUE;
@@ -3460,8 +3477,8 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
             && battleCtx->turnFlags[battler].snatching
             && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_SNATCH)) {
 
-            if (battleCtx->moveTemp == MOVE_REST || battleCtx->moveTemp == MOVE_SWALLOW) {
-                if (!BattleSystem_CanSnatchRestSwallow(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveTemp)) {
+            if (battleCtx->moveCur == MOVE_REST || battleCtx->moveCur == MOVE_SWALLOW) {
+                if (!BattleSystem_CanSnatchRestSwallow(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveCur)) {
                     continue;
                 }
             }
@@ -3473,14 +3490,15 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
 
             if ((battleCtx->battleStatusMask & SYSCTL_REUSE_LAST_MOVE) == FALSE) {
                 battleCtx->moveProtect[battleCtx->attacker] = 0;
-                battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->moveTemp;
-                battleCtx->movePrev = battleCtx->moveTemp;
+                battleCtx->movePrevByBattler[battleCtx->attacker] = effectiveMove;
+                battleCtx->movePrev = effectiveMove;
 
                 battleCtx->battleStatusMask |= SYSCTL_REUSE_LAST_MOVE;
             }
 
             LOAD_SUBSEQ(subscript_snatch);
-            battleCtx->commandNext = battleCtx->command;
+            battleCtx->beforeMoveCheckState = BEFORE_MOVE_STATE_REDIRECT_TARGET;
+            battleCtx->commandNext = BATTLE_CONTROL_BEFORE_MOVE;
             battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
 
             return TRUE;
@@ -3497,21 +3515,6 @@ static void BattleControllerPlayer_ExecScript(BattleSystem *battleSys, BattleCon
         battleCtx->command = battleCtx->commandNext;
     }
 }
-
-enum BeforeMoveState {
-    BEFORE_MOVE_START = 0,
-
-    BEFORE_MOVE_STATE_QUICK_CLAW = BEFORE_MOVE_START,
-    BEFORE_MOVE_STATE_STATUS_DISRUPTION,
-    BEFORE_MOVE_STATE_CHECK_OBEDIENCE,
-    BEFORE_MOVE_STATE_DECREMENT_PP,
-    BEFORE_MOVE_STATE_POWDER_CHECK,
-    BEFORE_MOVE_STATE_CHECK_TARGET_EXISTS,
-    BEFORE_MOVE_STATE_REDIRECT_TARGET,
-    BEFORE_MOVE_STATE_CHECK_STOLEN,
-
-    BEFORE_MOVE_END,
-};
 
 static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleContext *battleCtx)
 {
@@ -3596,7 +3599,6 @@ static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleCon
     case BEFORE_MOVE_STATE_CHECK_STOLEN:
         if ((battleCtx->multiHitCheckFlags & SYSCTL_SKIP_STOLEN_CHECK) == FALSE
             && BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == 1) {
-            battleCtx->beforeMoveCheckState = BEFORE_MOVE_STATE_REDIRECT_TARGET;
             return;
         }
 

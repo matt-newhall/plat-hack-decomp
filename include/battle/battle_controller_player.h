@@ -144,4 +144,17 @@ void BattleContext_Free(BattleContext *battleCtx);
  */
 void BattleControllerPlayer_CheckMoveHit(BattleSystem *battleSys, BattleContext *battleCtx, int attacker, int defender, int move);
 
+/**
+ * @brief Check if the attacker's current move is reflected by Magic Coat or
+ * Magic Bounce, or stolen by Snatch.
+ *
+ * If it is, the relevant script is loaded and the move will then restart
+ * from its new user.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return TRUE if the move was reflected or stolen; FALSE otherwise.
+ */
+BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleContext *battleCtx);
+
 #endif // POKEPLATINUM_BATTLE_CONTROLLER_H
