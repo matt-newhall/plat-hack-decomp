@@ -1501,7 +1501,11 @@ u8 BattleSystem_CompareBattlerSpeed(BattleSystem *battleSys, BattleContext *batt
         BOOL isBattler2Stalled = battler2LaggingTail || battler2Ability == ABILITY_STALL;
 
         if (battler1QuickClaw && battler2QuickClaw) {
-            if (battler1Speed < battler2Speed) {
+            BOOL isBattler1Outsped = (battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM)
+                ? battler1Speed > battler2Speed
+                : battler1Speed < battler2Speed;
+
+            if (isBattler1Outsped) {
                 result = COMPARE_SPEED_SLOWER;
             } else if (battler1Speed == battler2Speed && (BattleSystem_RandNext(battleSys) & 1)) {
                 result = COMPARE_SPEED_TIE;
