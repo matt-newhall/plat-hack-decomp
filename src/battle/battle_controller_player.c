@@ -3665,6 +3665,8 @@ static void BattleControllerPlayer_TryMove(BattleSystem *battleSys, BattleContex
         if ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_MORE_WORK) == FALSE
             && battleCtx->defender != BATTLER_NONE
             && BattleControllerPlayer_TriggerPranksterImmunity(battleSys, battleCtx) == 1) {
+            battleCtx->tryMoveCheckState = TRY_MOVE_START;
+            battleCtx->abilityCheckState = IMMUNITY_ABILITY_STATE_START;
             return;
         }
 
