@@ -981,6 +981,7 @@ enum FieldCondCheckState {
     FIELD_COND_CHECK_STATE_SAFEGUARD,
     FIELD_COND_CHECK_STATE_TAILWIND,
     FIELD_COND_CHECK_STATE_LUCKY_CHANT,
+    FIELD_COND_CHECK_STATE_AURORA_VEIL,
     FIELD_COND_CHECK_STATE_WISH,
     FIELD_COND_CHECK_STATE_RAINING,
     FIELD_COND_CHECK_STATE_SANDSTORM,
@@ -1177,6 +1178,29 @@ static void BattleControllerPlayer_CheckFieldConditions(BattleSystem *battleSys,
                         battleCtx->msgBattlerTemp = BattleSystem_SideToBattler(battleSys, battleCtx, side);
                         state = STATE_BREAK_OUT;
                     }
+                }
+
+                battleCtx->fieldConditionCheckTemp++;
+                if (state) {
+                    break;
+                }
+            }
+
+            StepFieldConditionCheck(battleCtx, state);
+            break;
+
+        case FIELD_COND_CHECK_STATE_AURORA_VEIL:
+            while (battleCtx->fieldConditionCheckTemp < NUM_BATTLE_SIDES) {
+                side = battleCtx->fieldConditionCheckTemp;
+
+                if (battleCtx->sideConditionsMask[side] & SIDE_CONDITION_AURORA_VEIL
+                    && --battleCtx->sideConditions[side].auroraVeilTurns == 0) {
+                    battleCtx->sideConditionsMask[side] &= ~SIDE_CONDITION_AURORA_VEIL;
+                    battleCtx->msgMoveTemp = MOVE_AURORA_VEIL;
+
+                    PrepareSubroutineSequence(battleCtx, subscript_move_effect_end);
+                    battleCtx->msgBattlerTemp = BattleSystem_SideToBattler(battleSys, battleCtx, side);
+                    state = STATE_BREAK_OUT;
                 }
 
                 battleCtx->fieldConditionCheckTemp++;
