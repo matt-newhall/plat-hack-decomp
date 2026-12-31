@@ -3417,7 +3417,11 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
             DEFENDER_TURN_FLAGS.magicCoat
             || Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_MAGIC_BOUNCE)
         )
-        && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)) {
+        && (CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_MAGIC_COAT)
+        && ((CURRENT_MOVE_DATA.flags & MOVE_FLAG_CAN_PROTECT) == FALSE
+            || DEFENDER_TURN_FLAGS.protecting == FALSE
+            || DEFENDER_TURN_FLAGS.silkTrapping)
+        && BattleSystem_PsychicTerrainBlocksMove(battleSys, battleCtx, battleCtx->attacker, battleCtx->defender, battleCtx->moveTemp) == FALSE) {
         battleCtx->moveProtect[battleCtx->attacker] = FALSE;
         battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->moveTemp;
         battleCtx->movePrev = battleCtx->moveTemp;
@@ -3487,8 +3491,8 @@ enum BeforeMoveState {
     BEFORE_MOVE_STATE_DECREMENT_PP,
     BEFORE_MOVE_STATE_POWDER_CHECK,
     BEFORE_MOVE_STATE_CHECK_TARGET_EXISTS,
-    BEFORE_MOVE_STATE_CHECK_STOLEN,
     BEFORE_MOVE_STATE_REDIRECT_TARGET,
+    BEFORE_MOVE_STATE_CHECK_STOLEN,
 
     BEFORE_MOVE_END,
 };
@@ -3569,16 +3573,17 @@ static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleCon
 
         battleCtx->beforeMoveCheckState++;
 
+    case BEFORE_MOVE_STATE_REDIRECT_TARGET:
+        BattleSystem_CheckRedirectionAbilities(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveCur);
+        battleCtx->beforeMoveCheckState++;
+
     case BEFORE_MOVE_STATE_CHECK_STOLEN:
         if ((battleCtx->multiHitCheckFlags & SYSCTL_SKIP_STOLEN_CHECK) == FALSE
             && BattleControllerPlayer_MoveStolen(battleSys, battleCtx) == 1) {
+            battleCtx->beforeMoveCheckState = BEFORE_MOVE_STATE_REDIRECT_TARGET;
             return;
         }
 
-        battleCtx->beforeMoveCheckState++;
-
-    case BEFORE_MOVE_STATE_REDIRECT_TARGET:
-        BattleSystem_CheckRedirectionAbilities(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveCur);
         battleCtx->beforeMoveCheckState = BEFORE_MOVE_START;
     }
 
