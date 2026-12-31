@@ -6835,7 +6835,10 @@ static BOOL BtlCmd_TryBreakScreens(BattleSystem *battleSys, BattleContext *battl
         battleCtx->sideConditions[defending].reflectTurns = 0;
         battleCtx->sideConditions[defending].lightScreenTurns = 0;
         battleCtx->sideConditions[defending].auroraVeilTurns = 0;
-        battleCtx->fieldConditionsMask &= ~FIELD_CONDITION_AURORA_VEIL_PERM;
+
+        if (defending == BATTLER_THEM) {
+            battleCtx->fieldConditionsMask &= ~FIELD_CONDITION_AURORA_VEIL_PERM;
+        }
     } else {
         BattleScript_Iter(battleCtx, jumpIfNoScreens);
     }
