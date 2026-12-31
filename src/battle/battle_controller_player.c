@@ -4195,6 +4195,7 @@ enum AfterMoveEffectState {
     AFTER_MOVE_EFFECT_SYNCHRONIZE_STATUS,
     AFTER_MOVE_EFFECT_TRIGGER_SWITCH_IN_EFFECTS,
     AFTER_MOVE_EFFECT_UPROAR_FIRST_TURN,
+    AFTER_MOVE_EFFECT_ANGER_SHELL,
     AFTER_MOVE_EFFECT_ATTACKER_ITEM,
     AFTER_MOVE_EFFECT_DEFENDER_ITEM,
     AFTER_MOVE_EFFECT_ROOM_SERVICE,
@@ -4202,7 +4203,6 @@ enum AfterMoveEffectState {
     AFTER_MOVE_EFFECT_THROAT_SPRAY,
     AFTER_MOVE_EFFECT_TRIGGER_ITEMS_ON_HIT,
     AFTER_MOVE_EFFECT_THAW_DEFENDER,
-    AFTER_MOVE_EFFECT_ANGER_SHELL,
     AFTER_MOVE_EFFECT_HELD_ITEM_STATUS,
     AFTER_MOVE_EFFECT_KNOCK_OFF,
     AFTER_MOVE_EFFECT_DEFERRED_ON_HIT,
@@ -4285,6 +4285,21 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
         }
 
         battleCtx->afterMoveEffectState++;
+
+    case AFTER_MOVE_EFFECT_ANGER_SHELL:
+        battleCtx->afterMoveEffectState++;
+
+        if (battleCtx->defender != BATTLER_NONE
+            && DEFENDING_MON.curHP
+            && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken)
+            && Battler_Ability(battleCtx, battleCtx->defender) == ABILITY_ANGER_SHELL
+            && BattleSystem_SheerForceBoostsMove(battleCtx, battleCtx->attacker, battleCtx->moveCur) == FALSE
+            && DEFENDING_MON.curHP <= DEFENDING_MON.maxHP / 2
+            && (DEFENDING_MON.curHP
+                - DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken
+                - DEFENDER_SELF_TURN_FLAGS.specialDamageTaken) > DEFENDING_MON.maxHP / 2) {
+            DEFENDER_SELF_TURN_FLAGS.angerShellActivated = TRUE;
+        }
 
     case AFTER_MOVE_EFFECT_ATTACKER_ITEM:
         battleCtx->afterMoveEffectState++;
@@ -4402,21 +4417,6 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
             battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
 
             return;
-        }
-
-    case AFTER_MOVE_EFFECT_ANGER_SHELL:
-        battleCtx->afterMoveEffectState++;
-
-        if (battleCtx->defender != BATTLER_NONE
-            && DEFENDING_MON.curHP
-            && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken)
-            && Battler_Ability(battleCtx, battleCtx->defender) == ABILITY_ANGER_SHELL
-            && BattleSystem_SheerForceBoostsMove(battleCtx, battleCtx->attacker, battleCtx->moveCur) == FALSE
-            && DEFENDING_MON.curHP <= DEFENDING_MON.maxHP / 2
-            && (DEFENDING_MON.curHP
-                - DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken
-                - DEFENDER_SELF_TURN_FLAGS.specialDamageTaken) > DEFENDING_MON.maxHP / 2) {
-            DEFENDER_SELF_TURN_FLAGS.angerShellActivated = TRUE;
         }
 
     case AFTER_MOVE_EFFECT_HELD_ITEM_STATUS:
@@ -5997,7 +5997,11 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             for (int i = 0; i < maxBattlers; i++) {
                 int battler = battleCtx->monSpeedOrder[i];
 
+                BOOL healedAboveHalf = battleCtx->multiHitNumHits
+                    && battleCtx->battleMons[battler].curHP > battleCtx->battleMons[battler].maxHP / 2;
+
                 if (battleCtx->selfTurnFlags[battler].angerShellActivated
+                    && healedAboveHalf == FALSE
                     && battleCtx->battleMons[battler].curHP
                     && Battler_Ability(battleCtx, battler) == ABILITY_ANGER_SHELL) {
                     battleCtx->selfTurnFlags[battler].angerShellActivated = FALSE;
