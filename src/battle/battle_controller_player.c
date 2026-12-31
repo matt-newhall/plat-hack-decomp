@@ -3013,8 +3013,9 @@ static BOOL BattleControllerPlayer_TriggerImmunityAbilities(BattleSystem *battle
         case IMMUNITY_ABILITY_STATE_CHECK:
             int nextSeq = BattleSystem_TriggerImmunityAbility(battleCtx, battleCtx->attacker, battleCtx->defender);
 
-            if ((nextSeq && (battleCtx->moveStatusFlags & MOVE_STATUS_DID_NOT_HIT) == FALSE)
+            if ((nextSeq && (battleCtx->moveStatusFlags & (MOVE_STATUS_DID_NOT_HIT & ~MOVE_STATUS_MISSED)) == FALSE)
                 || nextSeq == subscript_blocked_by_soundproof) {
+                battleCtx->moveStatusFlags &= ~MOVE_STATUS_MISSED;
                 LOAD_SUBSEQ(nextSeq);
                 battleCtx->commandNext = battleCtx->command;
                 battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
