@@ -2134,6 +2134,8 @@ static void BattleControllerPlayer_ItemCommand(BattleSystem *battleSys, BattleCo
         battleCtx->msgItemTemp = used->item;
     }
 
+    ATTACKING_MON.moveEffectsData.truant ^= 1;
+
     LOAD_SUBSEQ(nextSeq);
     battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
     battleCtx->commandNext = BATTLE_CONTROL_MOVE_END;
