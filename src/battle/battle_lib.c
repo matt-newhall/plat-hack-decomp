@@ -9723,7 +9723,7 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
 
     if ((battleType & BATTLE_TYPE_DOUBLES)
         && BattleSystem_MoveTargetCount(battleSys, battleCtx, attacker, move) >= 2) {
-        damage = BattleSystem_Divide(damage * 3, 4);
+        damage = PokeRound(damage * 3, 4);
     }
 
     if (NO_CLOUD_NINE) {
