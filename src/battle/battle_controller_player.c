@@ -1472,7 +1472,6 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_BIND,
     MON_COND_CHECK_STATE_BAD_DREAMS,
     MON_COND_CHECK_STATE_UPROAR,
-    MON_COND_CHECK_STATE_THRASH,
     MON_COND_CHECK_STATE_DISABLE,
     MON_COND_CHECK_STATE_ENCORE,
     MON_COND_CHECK_STATE_LOCK_ON,
@@ -1744,29 +1743,6 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             if (state != STATE_DONE) {
                 battleCtx->monConditionCheckTemp++;
             }
-            break;
-
-        case MON_COND_CHECK_STATE_THRASH:
-            if (battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_THRASH) {
-                battleCtx->battleMons[battler].statusVolatile -= (1 << VOLATILE_CONDITION_THRASH_SHIFT);
-
-                BOOL wasDisrupted = BattleContext_ThrashDisrupted(battleCtx, battler);
-                BOOL shouldTriggerConfusion = ((battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_THRASH) == FALSE
-                    && (battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_CONFUSION) == FALSE);
-
-                if (wasDisrupted) {
-                    battleCtx->battleMons[battler].statusVolatile &= ~VOLATILE_CONDITION_THRASH;
-                }
-
-                if (shouldTriggerConfusion) {
-                    battleCtx->sideEffectMon = battler;
-
-                    PrepareSubroutineSequence(battleCtx, subscript_thrash_end);
-                    state = STATE_BREAK_OUT;
-                }
-            }
-
-            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_DISABLE:
@@ -4822,6 +4798,28 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
     }
 
     battleCtx->command = BATTLE_CONTROL_MOVE_END;
+
+    BattleMon *turnMon = &battleCtx->battleMons[turnBattler];
+
+    if (turnMon->statusVolatile & VOLATILE_CONDITION_THRASH) {
+        turnMon->statusVolatile -= (1 << VOLATILE_CONDITION_THRASH_SHIFT);
+
+        BOOL isLastTurn = (turnMon->statusVolatile & VOLATILE_CONDITION_THRASH) == FALSE;
+        BOOL wasDisrupted = BattleControllerPlayer_MoveFailedThisTurn(battleCtx)
+            || (battleCtx->moveStatusFlags & MOVE_STATUS_PROTECTED);
+
+        if (wasDisrupted) {
+            turnMon->statusVolatile &= ~VOLATILE_CONDITION_THRASH;
+        }
+
+        if (isLastTurn
+            && turnMon->curHP
+            && (turnMon->statusVolatile & VOLATILE_CONDITION_CONFUSION) == FALSE
+            && BattleSystem_AnyOpposingMonsLeft(battleSys, turnBattler)) {
+            battleCtx->sideEffectMon = turnBattler;
+            PrepareSubroutineSequence(battleCtx, subscript_thrash_end);
+        }
+    }
 }
 
 static void BattleControllerPlayer_MoveEnd(BattleSystem *battleSys, BattleContext *battleCtx)
