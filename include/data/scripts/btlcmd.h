@@ -276,6 +276,7 @@ ScriptCommand(BTLCMD_FINISHFUTURESIGHT,                   BtlCmd_FinishFutureSig
 ScriptCommand(BTLCMD_SHOWABILITYPOPUPPAIR,                 BtlCmd_ShowAbilityPopupPair)
 ScriptCommand(BTLCMD_CALCSTRENGTHSAPHEAL,                 BtlCmd_CalcStrengthSapHeal)
 ScriptCommand(BTLCMD_TRYINCINERATE,                       BtlCmd_TryIncinerate)
+ScriptCommand(BTLCMD_CHECKGROUNDED,                       BtlCmd_CheckGrounded)
 
 // clang-format on
 

@@ -349,6 +349,7 @@ static BOOL BtlCmd_GoToIfStatStageChangeUnblocked(BattleSystem *battleSys, Battl
 static BOOL BtlCmd_PlayEntryAnimation(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_SetTerrainBackground(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CheckTerrainProtection(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_CheckGrounded(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TrySetTerrain(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_RecordPayDayUse(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TrySetSport(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -14130,6 +14131,30 @@ static BOOL BtlCmd_SetTerrainBackground(BattleSystem *battleSys, BattleContext *
     BattleScript_Iter(battleCtx, 1);
 
     BattleController_EmitSetTerrainBackground(battleSys, BATTLER_US, battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN);
+
+    return FALSE;
+}
+
+/**
+ * @brief Jump if a battler is not on the ground.
+ *
+ * Inputs:
+ * 1. The battler to check.
+ * 2. How far ahead to jump if the battler is airborne.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_CheckGrounded(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int inBattler = BattleScript_Read(battleCtx);
+    int jumpIfAirborne = BattleScript_Read(battleCtx);
+
+    if (Battler_IsGrounded(battleCtx, BattleScript_Battler(battleSys, battleCtx, inBattler)) == FALSE) {
+        BattleScript_Iter(battleCtx, jumpIfAirborne);
+    }
 
     return FALSE;
 }

@@ -1433,6 +1433,12 @@
     .long BTLCMD_SETTERRAINBACKGROUND
     .endm
 
+    .macro CheckGrounded battler:req, jump_if_airborne:req
+    .long BTLCMD_CHECKGROUNDED
+    .long \battler
+    .long (\jump_if_airborne-.) / 4 - 1
+    .endm
+
     .macro CheckTerrainProtection battler:req, terrain:req, jump_if_protected:req
     .long BTLCMD_CHECKTERRAINPROTECTION
     .long \battler
