@@ -14255,20 +14255,6 @@ static BOOL BtlCmd_SetHealingWishPending(BattleSystem *battleSys, BattleContext 
 }
 
 /**
- * @brief Check whether the Pokemon just switched in can benefit from a
- * Lunar Dance or Healing Wish pending on its slot.
- *
- * Inputs:
- * 1. The jump-distance if neither effect applies.
- *
- * Side effects:
- * - battleCtx->msgBattlerTemp is set to the switched-in battler.
- *
- * @param battleSys
- * @param battleCtx
- * @return FALSE
- */
-/**
  * @brief Set up a pending Future Sight or Doom Desire to hit its target.
  *
  * @param battleSys
@@ -14354,6 +14340,20 @@ static BOOL BtlCmd_FinishFutureSight(BattleSystem *battleSys, BattleContext *bat
     return FALSE;
 }
 
+/**
+ * @brief Check whether the Pokemon just switched in can benefit from a
+ * Lunar Dance or Healing Wish pending on its slot.
+ *
+ * Inputs:
+ * 1. The jump-distance if neither effect applies.
+ *
+ * Side effects:
+ * - battleCtx->msgBattlerTemp is set to the switched-in battler.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
 static BOOL BtlCmd_TryPendingHealingWish(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     BattleScript_Iter(battleCtx, 1);
