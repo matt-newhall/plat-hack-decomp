@@ -4,7 +4,7 @@
 _000:
     TryTeleport _026 _025
     TryReplaceFaintedMon BTLSCR_ATTACKER, TRUE, _026
-    TryRestoreStatusOnSwitch BTLSCR_ATTACKER, _010
+    TryRestoreStatusOnSwitch BTLSCR_ATTACKER, _007
     UpdateMonData OPCODE_SET, BTLSCR_ATTACKER, BATTLEMON_STATUS, MON_CONDITION_NONE
     GoTo _010
 
