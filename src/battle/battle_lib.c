@@ -3766,7 +3766,7 @@ enum TakeItemResult Battler_CanTakeItem(BattleSystem *battleSys, BattleContext *
         return TAKE_ITEM_FAILED;
     }
 
-    if (victimMon->moveEffectsData.custapBerry || victimMon->moveEffectsData.quickClaw) {
+    if (victimMon->moveEffectsData.custapBerry) {
         return TAKE_ITEM_FAILED;
     }
 
