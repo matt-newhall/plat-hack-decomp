@@ -5614,16 +5614,16 @@ enum AfterMoveHitState {
     AFTER_MOVE_HIT_STATE_RAGE = AFTER_MOVE_HIT_START,
     AFTER_MOVE_HIT_STATE_MULTI_HIT_COLOR_CHANGE,
     AFTER_MOVE_HIT_STATE_RED_CARD,
-    AFTER_MOVE_HIT_STATE_PICKPOCKET,
     AFTER_MOVE_HIT_STATE_SHELL_BELL,
     AFTER_MOVE_HIT_STATE_LIFE_ORB,
+    AFTER_MOVE_HIT_STATE_PICKPOCKET,
     AFTER_MOVE_HIT_STATE_ICE_SPINNER,
     AFTER_MOVE_HIT_STATE_SCALE_SHOT,
     AFTER_MOVE_HIT_STATE_UPROAR,
     AFTER_MOVE_HIT_STATE_ANGER_SHELL,
     AFTER_MOVE_HIT_STATE_EJECT_BUTTON,
-    AFTER_MOVE_HIT_STATE_EJECT_PACK,
     AFTER_MOVE_HIT_STATE_SWITCH_HIT,
+    AFTER_MOVE_HIT_STATE_EJECT_PACK,
 
     AFTER_MOVE_HIT_STATE_END
 };
@@ -5632,15 +5632,14 @@ enum AfterMoveHitState {
  * @brief Trigger effects which apply after a move hits its target.
  *
  * This handles:
- * - Pickpocket stealing the attacker's item before Shell Bell or Life Orb can
- *   activate; the thief's damage taken flags are cleared so that a stolen
- *   Eject Button does not activate off the same hit
  * - granting Shell Bell HP restoration
  * - deducting HP due to Life Orb
+ * - Pickpocket stealing the attacker's item; the thief's damage taken flags are
+ *   cleared so that a stolen Eject Button does not activate off the same hit
  * - Ice Spinner removing terrain, once the user has survived Life Orb and was
  *   not forced out by Red Card
- * - Eject Button, then Eject Pack once everything else is done; an Eject Button
- *   that switches its holder cancels any Eject Pack
+ * - Eject Button, then U-turn style moves, then Eject Pack once everything else
+ *   is done; each one that switches a battler cancels the ones after it
  *
  * @param battleSys
  * @param battleCtx
@@ -5776,25 +5775,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             break;
         }
 
-        case AFTER_MOVE_HIT_STATE_PICKPOCKET: {
-            int thief = BattleControllerPlayer_PickpocketThief(battleSys, battleCtx, sheerForce);
-
-            if (thief != BATTLER_NONE) {
-                battleCtx->selfTurnFlags[thief].physicalDamageTaken = 0;
-                battleCtx->selfTurnFlags[thief].specialDamageTaken = 0;
-                battleCtx->msgBattlerTemp = thief;
-
-                LOAD_SUBSEQ(subscript_pickpocket);
-                battleCtx->commandNext = battleCtx->command;
-                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
-
-                machineState = STATE_BREAK_OUT;
-            }
-
-            battleCtx->afterMoveHitCheckState++;
-            break;
-        }
-
         case AFTER_MOVE_HIT_STATE_SHELL_BELL:
             if (battleCtx->defender != BATTLER_NONE
                 && itemEffect == HOLD_EFFECT_HP_RESTORE_ON_DMG
@@ -5839,6 +5819,25 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
 
             battleCtx->afterMoveHitCheckState++;
             break;
+
+        case AFTER_MOVE_HIT_STATE_PICKPOCKET: {
+            int thief = BattleControllerPlayer_PickpocketThief(battleSys, battleCtx, sheerForce);
+
+            if (thief != BATTLER_NONE) {
+                battleCtx->selfTurnFlags[thief].physicalDamageTaken = 0;
+                battleCtx->selfTurnFlags[thief].specialDamageTaken = 0;
+                battleCtx->msgBattlerTemp = thief;
+
+                LOAD_SUBSEQ(subscript_pickpocket);
+                battleCtx->commandNext = battleCtx->command;
+                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+                machineState = STATE_BREAK_OUT;
+            }
+
+            battleCtx->afterMoveHitCheckState++;
+            break;
+        }
 
         case AFTER_MOVE_HIT_STATE_ICE_SPINNER:
             if (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_REMOVE_TERRAIN_HIT
@@ -5990,27 +5989,9 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             break;
         }
 
-        case AFTER_MOVE_HIT_STATE_EJECT_PACK:
-            if ((battleCtx->battleStatusMask2 & SYSCTL_EJECT_PACK_PENDING_MASK)
-                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
-                battleCtx->battleStatusMask2 |= SYSCTL_EJECT_PACK_WON;
-
-                LOAD_SUBSEQ(subscript_eject_pack_check);
-                battleCtx->commandNext = battleCtx->command;
-                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
-
-                machineState = STATE_BREAK_OUT;
-            }
-
-            battleCtx->afterMoveHitCheckState++;
-            break;
-
-        case AFTER_MOVE_HIT_STATE_SWITCH_HIT: {
-            BOOL onlyTargetEjected = (battleCtx->battleStatusMask2 & SYSCTL_EJECT_PACK_WON)
-                && ATTACKING_MON.newlySwitched == FALSE;
-
+        case AFTER_MOVE_HIT_STATE_SWITCH_HIT:
             if (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_SWITCH_HIT
-                && ((battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE || onlyTargetEjected)
+                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
                 && (battleCtx->moveStatusFlags & (MOVE_STATUS_DID_NOT_HIT | MOVE_STATUS_NO_EFFECTS)) == FALSE
                 && battleCtx->attacker != BATTLER_NONE
                 && ATTACKING_MON.curHP) {
@@ -6023,7 +6004,19 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
 
             battleCtx->afterMoveHitCheckState++;
             break;
-        }
+
+        case AFTER_MOVE_HIT_STATE_EJECT_PACK:
+            if ((battleCtx->battleStatusMask2 & SYSCTL_EJECT_PACK_PENDING_MASK)
+                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
+                LOAD_SUBSEQ(subscript_eject_pack_check);
+                battleCtx->commandNext = battleCtx->command;
+                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+                machineState = STATE_BREAK_OUT;
+            }
+
+            battleCtx->afterMoveHitCheckState++;
+            break;
 
         case AFTER_MOVE_HIT_STATE_END:
             battleCtx->afterMoveHitCheckState = 0;
