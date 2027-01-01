@@ -2908,6 +2908,25 @@ static inline void SetupNicknameAbilityNicknameAbilityMsg(BattleContext *battleC
 }
 
 /**
+ * @brief Get the battler whose Mold Breaker can ignore the target's ability for
+ * the pending stat stage change.
+ *
+ * Sticky Web is only affected by the Mold Breaker of a battler which forced the
+ * target in, so any other Sticky Web drop uses the target itself.
+ *
+ * @param battleCtx
+ * @return The battler to check for Mold Breaker.
+ */
+static inline int StatStageChangeAbilityIgnorer(BattleContext *battleCtx)
+{
+    if (battleCtx->sideEffectType != SIDE_EFFECT_TYPE_STICKY_WEB) {
+        return battleCtx->attacker;
+    }
+
+    return battleCtx->msgTemp == MOVE_ROAR ? battleCtx->lastBattlerId : battleCtx->sideEffectMon;
+}
+
+/**
  * @brief Check if the pending stat stage change should be inverted by Contrary.
  *
  * Mold Breaker only ignores Contrary for stat changes inflicted by its user's
@@ -2925,7 +2944,7 @@ static inline BOOL StatStageChangeIsInverted(BattleContext *battleCtx)
         return Battler_Ability(battleCtx, battler) == ABILITY_CONTRARY;
     }
 
-    return Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battler, ABILITY_CONTRARY);
+    return Battler_IgnorableAbility(battleCtx, StatStageChangeAbilityIgnorer(battleCtx), battler, ABILITY_CONTRARY);
 }
 
 /**
@@ -2945,7 +2964,7 @@ static inline BOOL SimpleDoublesStatStageChange(BattleContext *battleCtx)
         return Battler_Ability(battleCtx, battler) == ABILITY_SIMPLE;
     }
 
-    return Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battler, ABILITY_SIMPLE);
+    return Battler_IgnorableAbility(battleCtx, StatStageChangeAbilityIgnorer(battleCtx), battler, ABILITY_SIMPLE);
 }
 
 /**
@@ -3089,8 +3108,8 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                     battleCtx->msgBuffer.params[1] = battleCtx->battleMons[battleCtx->sideEffectMon].heldItem;
 
                     result = 1;
-                } else if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->sideEffectMon, ABILITY_CLEAR_BODY) == TRUE
-                    || Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->sideEffectMon, ABILITY_WHITE_SMOKE) == TRUE) {
+                } else if (Battler_IgnorableAbility(battleCtx, StatStageChangeAbilityIgnorer(battleCtx), battleCtx->sideEffectMon, ABILITY_CLEAR_BODY) == TRUE
+                    || Battler_IgnorableAbility(battleCtx, StatStageChangeAbilityIgnorer(battleCtx), battleCtx->sideEffectMon, ABILITY_WHITE_SMOKE) == TRUE) {
                     if (battleCtx->sideEffectType == SIDE_EFFECT_TYPE_ABILITY) {
                         SetupNicknameAbilityNicknameAbilityMsg(battleCtx, BattleStrings_Text_PokemonsAbilitySuppressedPokemonsAbility_AllyAlly); // "{0}'s {1} suppressed {2}'s {3}!"
                     } else {
@@ -3131,7 +3150,7 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                     result = 1;
                 } else if (battleCtx->battleMons[battleCtx->sideEffectMon].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE
                     && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE || battleCtx->moveCur == MOVE_TEARFUL_LOOK)
-                    && !(Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_INFILTRATOR)) {
+                    && (battleCtx->sideEffectType == SIDE_EFFECT_TYPE_STICKY_WEB || Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_INFILTRATOR)) {
                     result = 2;
                 }
             } else if (mon->statBoosts[BATTLE_STAT_ATTACK + statOffset] == MIN_STAT_STAGE) {
@@ -3154,7 +3173,8 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                 BattleScript_Iter(battleCtx, jumpBlockedBySubstitute);
 
                 return FALSE;
-            } else if (result && battleCtx->sideEffectType == SIDE_EFFECT_TYPE_INDIRECT) {
+            } else if (result
+                && (battleCtx->sideEffectType == SIDE_EFFECT_TYPE_INDIRECT || battleCtx->sideEffectType == SIDE_EFFECT_TYPE_STICKY_WEB)) {
                 BattleScript_Iter(battleCtx, jumpBlocked);
 
                 return FALSE;
@@ -3188,9 +3208,9 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
 
         if (battleCtx->attacker != battleCtx->sideEffectMon
             && BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) != BattleSystem_GetBattlerSide(battleSys, battleCtx->sideEffectMon)) {
-            if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->sideEffectMon, ABILITY_DEFIANT) == TRUE) {
+            if (Battler_Ability(battleCtx, battleCtx->sideEffectMon) == ABILITY_DEFIANT) {
                 battleCtx->battleStatusMask2 |= SYSCTL_DEFIANT_PENDING;
-            } else if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->sideEffectMon, ABILITY_COMPETITIVE) == TRUE) {
+            } else if (Battler_Ability(battleCtx, battleCtx->sideEffectMon) == ABILITY_COMPETITIVE) {
                 battleCtx->battleStatusMask2 |= SYSCTL_COMPETITIVE_PENDING;
             } else if (Battler_Ability(battleCtx, battleCtx->sideEffectMon) == ABILITY_RATTLED
                 && battleCtx->sideEffectType == SIDE_EFFECT_TYPE_ABILITY
@@ -8971,7 +8991,7 @@ static BOOL BtlCmd_CheckStealthRock(BattleSystem *battleSys, BattleContext *batt
  * 2. The distance to jump if there is no effect to apply.
  *
  * Side effects:
- * - battleCtx->sideEffectType will be set to SIDE_EFFECT_TYPE_INDIRECT.
+ * - battleCtx->sideEffectType will be set to SIDE_EFFECT_TYPE_STICKY_WEB.
  * - battleCtx->lastBattlerId will be set to the previous attacker (for restore).
  * - battleCtx->attacker will be set to the first opposing battler.
  *
@@ -9001,7 +9021,7 @@ static BOOL BtlCmd_CheckStickyWeb(BattleSystem *battleSys, BattleContext *battle
         }
         battleCtx->lastBattlerId = battleCtx->attacker;
         battleCtx->attacker = opponent;
-        battleCtx->sideEffectType = SIDE_EFFECT_TYPE_INDIRECT;
+        battleCtx->sideEffectType = SIDE_EFFECT_TYPE_STICKY_WEB;
     }
 
     return FALSE;
