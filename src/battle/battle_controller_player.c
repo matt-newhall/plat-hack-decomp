@@ -984,16 +984,19 @@ enum FieldCondCheckState {
     FIELD_COND_CHECK_STATE_MAGMA_STORM,
     FIELD_COND_CHECK_STATE_FUTURE_SIGHT,
     FIELD_COND_CHECK_STATE_WISH,
+    FIELD_COND_CHECK_STATE_MON_CONDITIONS,
     FIELD_COND_CHECK_STATE_REFLECT,
     FIELD_COND_CHECK_STATE_LIGHT_SCREEN,
-    FIELD_COND_CHECK_STATE_MIST,
     FIELD_COND_CHECK_STATE_SAFEGUARD,
+    FIELD_COND_CHECK_STATE_MIST,
     FIELD_COND_CHECK_STATE_TAILWIND,
     FIELD_COND_CHECK_STATE_LUCKY_CHANT,
     FIELD_COND_CHECK_STATE_AURORA_VEIL,
+    FIELD_COND_CHECK_STATE_TRICK_ROOM,
+    FIELD_COND_CHECK_STATE_GRAVITY,
     FIELD_COND_CHECK_STATE_WATER_SPORT,
     FIELD_COND_CHECK_STATE_MUD_SPORT,
-    FIELD_COND_CHECK_STATE_GRAVITY,
+    FIELD_COND_CHECK_STATE_TERRAIN,
 
     FIELD_COND_CHECK_END
 };
@@ -1440,6 +1443,36 @@ static void BattleControllerPlayer_CheckFieldConditions(BattleSystem *battleSys,
             StepFieldConditionCheck(battleCtx, state);
             break;
 
+        case FIELD_COND_CHECK_STATE_MON_CONDITIONS:
+            battleCtx->fieldConditionCheckState++;
+            battleCtx->command = BATTLE_CONTROL_CHECK_MON_CONDITIONS;
+            return;
+
+        case FIELD_COND_CHECK_STATE_TRICK_ROOM:
+            if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM)
+                && (battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM_PERM) == FALSE) {
+                battleCtx->fieldConditionsMask -= (1 << FIELD_CONDITION_TRICK_ROOM_SHIFT);
+
+                if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM) == FALSE) {
+                    PrepareSubroutineSequence(battleCtx, subscript_trick_room_end);
+                    state = STATE_BREAK_OUT;
+                }
+            }
+
+            battleCtx->fieldConditionCheckState++;
+            break;
+
+        case FIELD_COND_CHECK_STATE_TERRAIN:
+            if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN)
+                && (battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN_PERM) == FALSE
+                && --battleCtx->fieldConditions.terrainTurns == 0) {
+                PrepareSubroutineSequence(battleCtx, subscript_terrain_end);
+                state = STATE_BREAK_OUT;
+            }
+
+            battleCtx->fieldConditionCheckState++;
+            break;
+
         case FIELD_COND_CHECK_END:
             state = STATE_DONE;
             break;
@@ -1460,27 +1493,27 @@ enum MonCondCheckState {
     MON_COND_CHECK_START = 0,
 
     MON_COND_CHECK_STATE_GRASSY_TERRAIN = MON_COND_CHECK_START,
-    MON_COND_CHECK_STATE_INGRAIN,
-    MON_COND_CHECK_STATE_AQUA_RING,
     MON_COND_CHECK_STATE_CURE_ABILITY,
     MON_COND_CHECK_STATE_LEFTOVERS,
+    MON_COND_CHECK_STATE_AQUA_RING,
+    MON_COND_CHECK_STATE_INGRAIN,
     MON_COND_CHECK_STATE_LEECH_SEED,
     MON_COND_CHECK_STATE_POISON,
     MON_COND_CHECK_STATE_BURN,
     MON_COND_CHECK_STATE_NIGHTMARE,
     MON_COND_CHECK_STATE_CURSE,
     MON_COND_CHECK_STATE_BIND,
-    MON_COND_CHECK_STATE_BAD_DREAMS,
-    MON_COND_CHECK_STATE_UPROAR,
-    MON_COND_CHECK_STATE_DISABLE,
-    MON_COND_CHECK_STATE_ENCORE,
     MON_COND_CHECK_STATE_LOCK_ON,
     MON_COND_CHECK_STATE_TAUNT,
+    MON_COND_CHECK_STATE_ENCORE,
+    MON_COND_CHECK_STATE_DISABLE,
     MON_COND_CHECK_STATE_MAGNET_RISE,
     MON_COND_CHECK_STATE_HEAL_BLOCK,
     MON_COND_CHECK_STATE_EMBARGO,
     MON_COND_CHECK_STATE_YAWN,
-    MON_COND_CHECK_STATE_TERRAIN,
+    MON_COND_CHECK_STATE_SIDE_CONDITIONS,
+    MON_COND_CHECK_STATE_UPROAR,
+    MON_COND_CHECK_STATE_BAD_DREAMS,
     MON_COND_CHECK_STATE_ABILITY,
     MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT,
 
@@ -1504,7 +1537,21 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
     while (battleCtx->monConditionCheckState < MON_COND_CHECK_END) {
         if (battleCtx->monConditionCheckTemp >= maxBattlers) {
             battleCtx->monConditionCheckTemp = 0;
-            battleCtx->monConditionCheckState++;
+
+            switch (battleCtx->monConditionCheckState) {
+            case MON_COND_CHECK_STATE_GRASSY_TERRAIN:
+                battleCtx->monConditionCheckState = MON_COND_CHECK_STATE_AQUA_RING;
+                break;
+
+            case MON_COND_CHECK_STATE_UPROAR:
+                battleCtx->monConditionCheckState = MON_COND_CHECK_END;
+                break;
+
+            default:
+                battleCtx->monConditionCheckState++;
+                break;
+            }
+
             continue;
         }
 
@@ -1512,6 +1559,11 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
 
         if (battleCtx->battlersSwitchingMask & FlagIndex(battler)) {
             battleCtx->monConditionCheckTemp++;
+
+            if (battleCtx->monConditionCheckState > MON_COND_CHECK_STATE_UPROAR) {
+                battleCtx->monConditionCheckState = MON_COND_CHECK_STATE_UPROAR;
+            }
+
             continue;
         }
 
@@ -1528,7 +1580,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckTemp++;
+            battleCtx->monConditionCheckState++;
             break;
 
         case MON_COND_CHECK_STATE_INGRAIN:
@@ -1585,7 +1637,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckTemp++;
+            battleCtx->monConditionCheckState++;
             break;
 
         case MON_COND_CHECK_STATE_LEFTOVERS:
@@ -1594,6 +1646,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             }
 
             battleCtx->monConditionCheckTemp++;
+            battleCtx->monConditionCheckState = MON_COND_CHECK_STATE_GRASSY_TERRAIN;
             break;
 
         case MON_COND_CHECK_STATE_LEECH_SEED:
@@ -1714,8 +1767,14 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckTemp++;
+            battleCtx->monConditionCheckState++;
             break;
+
+        case MON_COND_CHECK_STATE_SIDE_CONDITIONS:
+            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp = 0;
+            battleCtx->command = BATTLE_CONTROL_CHECK_SIDE_CONDITIONS;
+            return;
 
         case MON_COND_CHECK_STATE_UPROAR:
             if (battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_UPROAR) {
@@ -1740,9 +1799,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            if (state != STATE_DONE) {
-                battleCtx->monConditionCheckTemp++;
-            }
+            battleCtx->monConditionCheckState++;
             break;
 
         case MON_COND_CHECK_STATE_DISABLE:
@@ -1870,24 +1927,13 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             battleCtx->monConditionCheckTemp++;
             break;
 
-        case MON_COND_CHECK_STATE_TERRAIN:
-            if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN)
-                && (battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN_PERM) == FALSE
-                && --battleCtx->fieldConditions.terrainTurns == 0) {
-                PrepareSubroutineSequence(battleCtx, subscript_terrain_end);
-                state = STATE_BREAK_OUT;
-            }
-
-            battleCtx->monConditionCheckState++;
-            battleCtx->monConditionCheckTemp = 0;
-            break;
-
         case MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT:
             if (BattleSystem_TriggerDetrimentalHeldItem(battleSys, battleCtx, battler) == TRUE) {
                 state = STATE_BREAK_OUT;
             }
 
             battleCtx->monConditionCheckTemp++;
+            battleCtx->monConditionCheckState = MON_COND_CHECK_STATE_UPROAR;
             break;
         }
 
@@ -1906,14 +1952,13 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
 
     battleCtx->monConditionCheckState = MON_COND_CHECK_START;
     battleCtx->monConditionCheckTemp = 0;
-    battleCtx->command = BATTLE_CONTROL_CHECK_SIDE_CONDITIONS;
+    battleCtx->command = BATTLE_CONTROL_TURN_END;
 }
 
 enum SideCondCheckState {
     SIDE_COND_CHECK_START = 0,
 
     SIDE_COND_CHECK_STATE_PERISH_SONG = SIDE_COND_CHECK_START,
-    SIDE_COND_CHECK_STATE_TRICK_ROOM,
 
     SIDE_COND_CHECK_END
 };
@@ -1959,21 +2004,6 @@ static void BattleControllerPlayer_CheckSideConditions(BattleSystem *battleSys, 
 
         battleCtx->sideConditionCheckState++;
         battleCtx->sideConditionCheckTemp = 0;
-        // fall-through
-
-    case SIDE_COND_CHECK_STATE_TRICK_ROOM:
-        if (!(battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM_PERM)) {
-            if (battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM) {
-                battleCtx->fieldConditionsMask -= (1 << FIELD_CONDITION_TRICK_ROOM_SHIFT);
-                if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TRICK_ROOM) == FALSE) {
-                    PrepareSubroutineSequence(battleCtx, subscript_trick_room_end);
-                    return;
-                }
-            }
-        }
-
-        battleCtx->sideConditionCheckState++;
-        battleCtx->sideConditionCheckTemp = 0;
         break;
 
     default:
@@ -1982,7 +2012,7 @@ static void BattleControllerPlayer_CheckSideConditions(BattleSystem *battleSys, 
 
     battleCtx->sideConditionCheckState = SIDE_COND_CHECK_START;
     battleCtx->sideConditionCheckTemp = 0;
-    battleCtx->command = BATTLE_CONTROL_TURN_END;
+    battleCtx->command = BATTLE_CONTROL_CHECK_FIELD_CONDITIONS;
 }
 
 static void BattleControllerPlayer_TurnEnd(BattleSystem *battleSys, BattleContext *battleCtx)
