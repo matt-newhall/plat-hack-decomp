@@ -1412,25 +1412,27 @@ static void BattleControllerPlayer_CheckFieldConditions(BattleSystem *battleSys,
                 int battler = battleCtx->monSpeedOrder[battleCtx->fieldConditionCheckTemp];
                 battleCtx->fieldConditionCheckTemp++;
 
-                if ((battleCtx->battlersSwitchingMask & FlagIndex(battler)) == FALSE
-                    && battleCtx->fieldConditions.futureSightTurns[battler]
+                if (battleCtx->fieldConditions.futureSightTurns[battler]
                     && --battleCtx->fieldConditions.futureSightTurns[battler] == 0) {
                     int user = battleCtx->fieldConditions.futureSightAttacker[battler];
+                    int partySlot = battleCtx->fieldConditions.futureSightPartySlot[battler];
+                    int target = battleCtx->battleMons[battler].curHP ? battler : BattleSystem_GetPartner(battleSys, battler);
                     side = BattleSystem_GetBattlerSide(battleSys, battler);
                     battleCtx->sideConditionsMask[side] &= ~SIDE_CONDITION_FUTURE_SIGHT;
 
-                    if (battleCtx->battleMons[battler].curHP == 0
+                    if (battleCtx->battleMons[target].curHP == 0
                         || (side == BattleSystem_GetBattlerSide(battleSys, user)
-                            && battleCtx->selectedPartySlot[battler] == battleCtx->fieldConditions.futureSightPartySlot[battler])) {
+                            && battleCtx->selectedPartySlot[target] == partySlot)) {
                         continue;
                     }
 
                     battleCtx->msgBuffer.id = 475;
                     battleCtx->msgBuffer.tags = TAG_NICKNAME_MOVE;
-                    battleCtx->msgBuffer.params[0] = BattleSystem_NicknameTag(battleCtx, battler);
+                    battleCtx->msgBuffer.params[0] = BattleSystem_NicknameTag(battleCtx, target);
                     battleCtx->msgBuffer.params[1] = battleCtx->fieldConditions.futureSightMove[battler];
 
-                    battleCtx->msgBattlerTemp = battler;
+                    battleCtx->scriptTemp = partySlot;
+                    battleCtx->msgBattlerTemp = target;
                     battleCtx->msgAttacker = user;
                     battleCtx->msgMoveTemp = battleCtx->fieldConditions.futureSightMove[battler];
 

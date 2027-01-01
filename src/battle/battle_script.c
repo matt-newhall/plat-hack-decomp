@@ -14269,7 +14269,7 @@ static BOOL BtlCmd_SetHealingWishPending(BattleSystem *battleSys, BattleContext 
  * @return FALSE
  */
 /**
- * @brief Set up a pending Future Sight or Doom Desire to hit its target slot.
+ * @brief Set up a pending Future Sight or Doom Desire to hit its target.
  *
  * @param battleSys
  * @param battleCtx
@@ -14281,7 +14281,7 @@ static BOOL BtlCmd_PrepareFutureSight(BattleSystem *battleSys, BattleContext *ba
 
     int target = battleCtx->msgBattlerTemp;
     int user = battleCtx->msgAttacker;
-    int partySlot = battleCtx->fieldConditions.futureSightPartySlot[target];
+    int partySlot = battleCtx->scriptTemp;
 
     battleCtx->attacker = user;
     battleCtx->defender = target;
