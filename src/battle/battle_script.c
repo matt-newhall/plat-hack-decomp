@@ -13967,6 +13967,7 @@ static BOOL BtlCmd_SetupEjectPack(BattleSystem *battleSys, BattleContext *battle
 
         battleCtx->battleStatusMask2 &= ~SYSCTL_EJECT_PACK_PENDING_MASK;
         battleCtx->sideEffectMon = ejectPackMon;
+        battleCtx->switchInCheckState = 0;
         battleCtx->scriptTemp = 1;
         return FALSE;
     }

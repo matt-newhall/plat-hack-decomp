@@ -12,6 +12,20 @@ _normal_switch:
     Wait
     WaitButtonABTime 30
     RemoveItem BTLSCR_DEFENDER
+    CompareVarToValue OPCODE_FLAG_NOT, BTLVAR_BATTLE_CTX_STATUS_2, SYSCTL_NEUTRALIZING_GAS_ACTIVE, _neutralizing_gas_done
+    CompareMonDataToValue OPCODE_NEQ, BTLSCR_DEFENDER, BATTLEMON_ABILITY, ABILITY_NEUTRALIZING_GAS, _neutralizing_gas_done
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, SYSCTL_NEUTRALIZING_GAS_ACTIVE
+    // Neutralizing Gas wore off!
+    PrintMessage BattleStrings_Text_AnnounceNeutralizingGasDisabled, TAG_NONE
+    Wait
+    WaitButtonABTime 30
+
+_neutralizing_gas_wearoff_loop:
+    TriggerNeutralizingGasWearOffStep _neutralizing_gas_done
+    CallFromVar BTLVAR_SCRIPT_TEMP
+    GoTo _neutralizing_gas_wearoff_loop
+
+_neutralizing_gas_done:
     TryRestoreStatusOnSwitch BTLSCR_DEFENDER, _natural_cure_done
     UpdateMonData OPCODE_SET, BTLSCR_DEFENDER, BATTLEMON_STATUS, MON_CONDITION_NONE
 

@@ -5589,15 +5589,20 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
             iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
             break;
 
-        case SWITCH_IN_CHECK_STATE_EJECT_PACK:
+        case SWITCH_IN_CHECK_STATE_EJECT_PACK: {
+            BOOL neutralizingGasUserLeaving = battleCtx->command == BATTLE_CONTROL_EXEC_SCRIPT
+                || battleCtx->command == BATTLE_CONTROL_NEUTRALIZING_GAS_PRE_SWITCH;
+
             if ((battleCtx->battleStatusMask2 & SYSCTL_EJECT_PACK_PENDING_MASK)
-                && battleCtx->command != BATTLE_CONTROL_AFTER_MOVE_EFFECT) {
+                && battleCtx->command != BATTLE_CONTROL_AFTER_MOVE_EFFECT
+                && neutralizingGasUserLeaving == FALSE) {
                 subscript = subscript_eject_pack_check;
                 result = SWITCH_IN_CHECK_RESULT_BREAK;
             } else {
                 battleCtx->switchInCheckState++;
             }
             break;
+        }
 
         case SWITCH_IN_CHECK_STATE_DONE:
             battleCtx->switchInCheckState = 0;

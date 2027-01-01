@@ -28,6 +28,20 @@ _do_stat_drops:
     // Wild mons and trainers with no remaining mons skip the switch-out entirely.
     TryReplaceFaintedMon BTLSCR_ATTACKER, TRUE, _172
     UpdateVarFromVar OPCODE_SET, BTLVAR_SWITCHED_MON, BTLVAR_ATTACKER
+    CompareVarToValue OPCODE_FLAG_NOT, BTLVAR_BATTLE_CTX_STATUS_2, SYSCTL_NEUTRALIZING_GAS_ACTIVE, _neutralizing_gas_done
+    CompareMonDataToValue OPCODE_NEQ, BTLSCR_ATTACKER, BATTLEMON_ABILITY, ABILITY_NEUTRALIZING_GAS, _neutralizing_gas_done
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_BATTLE_CTX_STATUS_2, SYSCTL_NEUTRALIZING_GAS_ACTIVE
+    // Neutralizing Gas wore off!
+    PrintMessage BattleStrings_Text_AnnounceNeutralizingGasDisabled, TAG_NONE
+    Wait
+    WaitButtonABTime 30
+
+_neutralizing_gas_wearoff_loop:
+    TriggerNeutralizingGasWearOffStep _neutralizing_gas_done
+    CallFromVar BTLVAR_SCRIPT_TEMP
+    GoTo _neutralizing_gas_wearoff_loop
+
+_neutralizing_gas_done:
     // {0} went back to {1}!
     PrintMessage BattleStrings_Text_PokemonWentBackToTrainer_Ally, TAG_NICKNAME_TRNAME, BTLSCR_SWITCHED_MON, BTLSCR_SWITCHED_MON
     Wait
