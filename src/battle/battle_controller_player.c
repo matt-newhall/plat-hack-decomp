@@ -3812,7 +3812,7 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
 
         if ((DEFENDING_MON.statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)
             && battleCtx->damage < 0
-            && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE || battleCtx->moveCur == MOVE_TEARFUL_LOOK)
+            && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE)
             && !(Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_INFILTRATOR)) {
             if (DEFENDING_MON.moveEffectsData.substituteHP + battleCtx->damage <= 0) {
                 ATTACKER_SELF_TURN_FLAGS.shellBellDamageDealt += DEFENDING_MON.moveEffectsData.substituteHP * -1;

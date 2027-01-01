@@ -3150,7 +3150,7 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                     && battleCtx->sideEffectType == SIDE_EFFECT_TYPE_INDIRECT) {
                     result = 1;
                 } else if (battleCtx->battleMons[battleCtx->sideEffectMon].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE
-                    && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE || battleCtx->moveCur == MOVE_TEARFUL_LOOK)
+                    && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE)
                     && (battleCtx->sideEffectType == SIDE_EFFECT_TYPE_STICKY_WEB || Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_INFILTRATOR)) {
                     result = 2;
                 }
@@ -4679,7 +4679,6 @@ static BOOL BtlCmd_DivideVarByVar(BattleSystem *battleSys, BattleContext *battle
  * This command will fail if any of the following are true:
  * - The move attempting to be Mimicked is not permitted (see Move_CanBeMimicked)
  * - The attacker has Transformed
- * - The defender is behind a Substitute
  * - The defender has yet to use a move
  * - The attacker knows the move that the defender last used
  *
@@ -4697,7 +4696,6 @@ static BOOL BtlCmd_TryMimic(BattleSystem *battleSys, BattleContext *battleCtx)
 
     if (Move_CanBeMimicked(DEFENDER_LAST_MOVE) == FALSE
         || (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_TRANSFORM)
-        || (DEFENDING_MON.statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)
         || DEFENDER_LAST_MOVE == MOVE_NONE) {
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else {
@@ -10367,7 +10365,7 @@ static BOOL BtlCmd_CheckSubstitute(BattleSystem *battleSys, BattleContext *battl
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
     if (((battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)
         || (battleCtx->selfTurnFlags[battler].statusFlags & SELF_TURN_FLAG_SUBSTITUTE_HIT))
-        && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE || battleCtx->moveCur == MOVE_TEARFUL_LOOK)
+        && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE)
         && !(Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_INFILTRATOR && battleCtx->moveCur != MOVE_TRANSFORM)) {
         BattleScript_Iter(battleCtx, jumpSubActive);
     }
