@@ -2603,6 +2603,7 @@ static BOOL BtlCmd_SwitchAndUpdateMon(BattleSystem *battleSys, BattleContext *ba
 
     battleCtx->battlerStatusFlags[battler] &= ~BATTLER_STATUS_SWITCHING;
     battleCtx->battlersSwitchingMask &= FLAG_NEGATE(FlagIndex(battler));
+    battleCtx->battleStatusMask2 &= ~(SYSCTL_EJECT_PACK_PENDING_0 << battler);
     battleCtx->selectedPartySlot[battler] = battleCtx->switchedPartySlot[battler];
     battleCtx->switchedPartySlot[battler] = MAX_PARTY_SIZE;
 
@@ -13852,7 +13853,8 @@ static BOOL BtlCmd_TryIncinerate(BattleSystem *battleSys, BattleContext *battleC
  * Iterates through battlers with pending Eject Pack bits (set by
  * BtlCmd_ChangeStatStage on any stat drop) in speed order, finding the first
  * battler that has a valid Eject Pack and an eligible party member to switch
- * to. Clears the pending bit for any battler it considers. Sets
+ * to. Clears every pending bit once one is found, since only the fastest Eject
+ * Pack activates. Sets
  * battleCtx->scriptTemp to 1 if a switch was set up, 0 if no more activations
  * are possible.
  *
@@ -13928,6 +13930,7 @@ static BOOL BtlCmd_SetupEjectPack(BattleSystem *battleSys, BattleContext *battle
             battleCtx->battlerStatusFlags[ejectPackMon] |= BATTLER_STATUS_SWITCHING;
         }
 
+        battleCtx->battleStatusMask2 &= ~SYSCTL_EJECT_PACK_PENDING_MASK;
         battleCtx->sideEffectMon = ejectPackMon;
         battleCtx->scriptTemp = 1;
         return FALSE;

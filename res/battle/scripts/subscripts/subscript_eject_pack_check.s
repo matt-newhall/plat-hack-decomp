@@ -2,11 +2,10 @@
 
     .data
 
-_loop:
+_000:
     SetupEjectPack
     CompareVarToValue OPCODE_EQU, BTLVAR_SCRIPT_TEMP, 0, _done
-    Call BATTLE_SUBSCRIPT_EJECT_PACK_SWITCH
-    GoTo _loop
+    GoToSubscript BATTLE_SUBSCRIPT_EJECT_PACK_SWITCH
 
 _done:
     End
