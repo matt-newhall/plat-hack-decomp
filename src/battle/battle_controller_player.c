@@ -993,7 +993,6 @@ enum FieldCondCheckState {
     FIELD_COND_CHECK_STATE_WATER_SPORT,
     FIELD_COND_CHECK_STATE_MUD_SPORT,
     FIELD_COND_CHECK_STATE_GRAVITY,
-    FIELD_COND_CHECK_STATE_TERRAIN,
 
     FIELD_COND_CHECK_END
 };
@@ -1439,17 +1438,6 @@ static void BattleControllerPlayer_CheckFieldConditions(BattleSystem *battleSys,
             StepFieldConditionCheck(battleCtx, state);
             break;
 
-        case FIELD_COND_CHECK_STATE_TERRAIN:
-            if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN)
-                && (battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN_PERM) == FALSE
-                && --battleCtx->fieldConditions.terrainTurns == 0) {
-                PrepareSubroutineSequence(battleCtx, subscript_terrain_end);
-                state = STATE_BREAK_OUT;
-            }
-
-            battleCtx->fieldConditionCheckState++;
-            break;
-
         case FIELD_COND_CHECK_END:
             state = STATE_DONE;
             break;
@@ -1493,6 +1481,7 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_EMBARGO,
     MON_COND_CHECK_STATE_YAWN,
     MON_COND_CHECK_STATE_ITEM_CONDITION,
+    MON_COND_CHECK_STATE_TERRAIN,
     MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT,
 
     MON_COND_CHECK_END
@@ -1915,6 +1904,18 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             }
 
             battleCtx->monConditionCheckTemp++;
+            break;
+
+        case MON_COND_CHECK_STATE_TERRAIN:
+            if ((battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN)
+                && (battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN_PERM) == FALSE
+                && --battleCtx->fieldConditions.terrainTurns == 0) {
+                PrepareSubroutineSequence(battleCtx, subscript_terrain_end);
+                state = STATE_BREAK_OUT;
+            }
+
+            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp = 0;
             break;
 
         case MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT:
