@@ -62,7 +62,6 @@ _regenerator_done:
     Wait
     WaitButtonABTime 30
     UpdateVarFromVar OPCODE_SET, BTLVAR_SWITCHED_MON, BTLVAR_ATTACKER
-    UpdateVar OPCODE_SET, BTLVAR_MSG_TEMP, MOVE_ROAR
     Call BATTLE_SUBSCRIPT_HAZARDS_CHECK
     End
 

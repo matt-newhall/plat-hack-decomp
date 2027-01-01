@@ -48,6 +48,5 @@ _ai_switch:
     WaitTime 72
     HealthbarSlideIn BTLSCR_SWITCHED_MON
     Wait
-    UpdateVar OPCODE_SET, BTLVAR_MSG_TEMP, MOVE_ROAR
     Call BATTLE_SUBSCRIPT_HAZARDS_CHECK
     End
