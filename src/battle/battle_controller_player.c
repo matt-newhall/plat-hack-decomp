@@ -975,23 +975,24 @@ static void BattleControllerPlayer_BranchActions(BattleSystem *battleSys, Battle
 enum FieldCondCheckState {
     FIELD_COND_CHECK_START = 0,
 
-    FIELD_COND_CHECK_STATE_REFLECT = FIELD_COND_CHECK_START,
+    FIELD_COND_CHECK_STATE_WISH = FIELD_COND_CHECK_START,
+    FIELD_COND_CHECK_STATE_RAINING,
+    FIELD_COND_CHECK_STATE_SANDSTORM,
+    FIELD_COND_CHECK_STATE_SUNNY,
+    FIELD_COND_CHECK_STATE_HAILING,
+    FIELD_COND_CHECK_STATE_DEEP_FOG,
+    FIELD_COND_CHECK_STATE_MAGMA_STORM,
+    FIELD_COND_CHECK_STATE_FUTURE_SIGHT,
+    FIELD_COND_CHECK_STATE_REFLECT,
     FIELD_COND_CHECK_STATE_LIGHT_SCREEN,
     FIELD_COND_CHECK_STATE_MIST,
     FIELD_COND_CHECK_STATE_SAFEGUARD,
     FIELD_COND_CHECK_STATE_TAILWIND,
     FIELD_COND_CHECK_STATE_LUCKY_CHANT,
     FIELD_COND_CHECK_STATE_AURORA_VEIL,
-    FIELD_COND_CHECK_STATE_WISH,
-    FIELD_COND_CHECK_STATE_RAINING,
-    FIELD_COND_CHECK_STATE_SANDSTORM,
-    FIELD_COND_CHECK_STATE_SUNNY,
-    FIELD_COND_CHECK_STATE_HAILING,
-    FIELD_COND_CHECK_STATE_DEEP_FOG,
     FIELD_COND_CHECK_STATE_WATER_SPORT,
     FIELD_COND_CHECK_STATE_MUD_SPORT,
     FIELD_COND_CHECK_STATE_GRAVITY,
-    FIELD_COND_CHECK_STATE_MAGMA_STORM,
     FIELD_COND_CHECK_STATE_TERRAIN,
 
     FIELD_COND_CHECK_END
@@ -1400,6 +1401,42 @@ static void BattleControllerPlayer_CheckFieldConditions(BattleSystem *battleSys,
             }
 
             battleCtx->fieldConditionCheckState++;
+            break;
+
+        case FIELD_COND_CHECK_STATE_FUTURE_SIGHT:
+            while (battleCtx->fieldConditionCheckTemp < maxBattlers) {
+                int battler = battleCtx->monSpeedOrder[battleCtx->fieldConditionCheckTemp];
+                battleCtx->fieldConditionCheckTemp++;
+
+                if ((battleCtx->battlersSwitchingMask & FlagIndex(battler)) == FALSE
+                    && battleCtx->fieldConditions.futureSightTurns[battler]
+                    && --battleCtx->fieldConditions.futureSightTurns[battler] == 0) {
+                    int user = battleCtx->fieldConditions.futureSightAttacker[battler];
+                    side = BattleSystem_GetBattlerSide(battleSys, battler);
+                    battleCtx->sideConditionsMask[side] &= ~SIDE_CONDITION_FUTURE_SIGHT;
+
+                    if (battleCtx->battleMons[battler].curHP == 0
+                        || (side == BattleSystem_GetBattlerSide(battleSys, user)
+                            && battleCtx->selectedPartySlot[battler] == battleCtx->fieldConditions.futureSightPartySlot[battler])) {
+                        continue;
+                    }
+
+                    battleCtx->msgBuffer.id = 475;
+                    battleCtx->msgBuffer.tags = TAG_NICKNAME_MOVE;
+                    battleCtx->msgBuffer.params[0] = BattleSystem_NicknameTag(battleCtx, battler);
+                    battleCtx->msgBuffer.params[1] = battleCtx->fieldConditions.futureSightMove[battler];
+
+                    battleCtx->msgBattlerTemp = battler;
+                    battleCtx->msgAttacker = user;
+                    battleCtx->msgMoveTemp = battleCtx->fieldConditions.futureSightMove[battler];
+
+                    PrepareSubroutineSequence(battleCtx, subscript_future_sight_damage);
+                    state = STATE_BREAK_OUT;
+                    break;
+                }
+            }
+
+            StepFieldConditionCheck(battleCtx, state);
             break;
 
         case FIELD_COND_CHECK_STATE_TERRAIN:
@@ -1910,8 +1947,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
 enum SideCondCheckState {
     SIDE_COND_CHECK_START = 0,
 
-    SIDE_COND_CHECK_STATE_FUTURE_SIGHT = SIDE_COND_CHECK_START,
-    SIDE_COND_CHECK_STATE_PERISH_SONG,
+    SIDE_COND_CHECK_STATE_PERISH_SONG = SIDE_COND_CHECK_START,
     SIDE_COND_CHECK_STATE_TRICK_ROOM,
 
     SIDE_COND_CHECK_END
@@ -1929,44 +1965,6 @@ static void BattleControllerPlayer_CheckSideConditions(BattleSystem *battleSys, 
 
     int battler;
     switch (battleCtx->sideConditionCheckState) {
-    case SIDE_COND_CHECK_STATE_FUTURE_SIGHT:
-        while (battleCtx->sideConditionCheckTemp < maxBattlers) {
-            battler = battleCtx->monSpeedOrder[battleCtx->sideConditionCheckTemp];
-            if (battleCtx->battlersSwitchingMask & FlagIndex(battler)) {
-                battleCtx->sideConditionCheckTemp++;
-                continue;
-            }
-
-            battleCtx->sideConditionCheckTemp++;
-            if (battleCtx->fieldConditions.futureSightTurns[battler]
-                && --battleCtx->fieldConditions.futureSightTurns[battler] == FALSE) {
-                int user = battleCtx->fieldConditions.futureSightAttacker[battler];
-                battleCtx->sideConditionsMask[BattleSystem_GetBattlerSide(battleSys, battler)] &= ~SIDE_CONDITION_FUTURE_SIGHT;
-
-                if (battleCtx->battleMons[battler].curHP == 0
-                    || (BattleSystem_GetBattlerSide(battleSys, battler) == BattleSystem_GetBattlerSide(battleSys, user)
-                        && battleCtx->selectedPartySlot[battler] == battleCtx->fieldConditions.futureSightPartySlot[battler])) {
-                    continue;
-                }
-
-                battleCtx->msgBuffer.id = 475;
-                battleCtx->msgBuffer.tags = TAG_NICKNAME_MOVE;
-                battleCtx->msgBuffer.params[0] = BattleSystem_NicknameTag(battleCtx, battler);
-                battleCtx->msgBuffer.params[1] = battleCtx->fieldConditions.futureSightMove[battler];
-
-                battleCtx->msgBattlerTemp = battler;
-                battleCtx->msgAttacker = battleCtx->fieldConditions.futureSightAttacker[battler];
-                battleCtx->msgMoveTemp = battleCtx->fieldConditions.futureSightMove[battler];
-
-                PrepareSubroutineSequence(battleCtx, subscript_future_sight_damage);
-                return;
-            }
-        }
-
-        battleCtx->sideConditionCheckState++;
-        battleCtx->sideConditionCheckTemp = 0;
-        // fall-through
-
     case SIDE_COND_CHECK_STATE_PERISH_SONG:
         while (battleCtx->sideConditionCheckTemp < maxBattlers) {
             battler = battleCtx->monSpeedOrder[battleCtx->sideConditionCheckTemp];
