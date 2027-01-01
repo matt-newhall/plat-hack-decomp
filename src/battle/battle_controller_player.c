@@ -1460,7 +1460,7 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_GRASSY_TERRAIN = MON_COND_CHECK_START,
     MON_COND_CHECK_STATE_INGRAIN,
     MON_COND_CHECK_STATE_AQUA_RING,
-    MON_COND_CHECK_STATE_ABILITY,
+    MON_COND_CHECK_STATE_CURE_ABILITY,
     MON_COND_CHECK_STATE_USE_ITEM,
     MON_COND_CHECK_STATE_LEFTOVERS,
     MON_COND_CHECK_STATE_LEECH_SEED,
@@ -1482,6 +1482,8 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_YAWN,
     MON_COND_CHECK_STATE_ITEM_CONDITION,
     MON_COND_CHECK_STATE_TERRAIN,
+    MON_COND_CHECK_STATE_ABILITY,
+    MON_COND_CHECK_STATE_ITEM_AFTER_ABILITY,
     MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT,
 
     MON_COND_CHECK_END
@@ -1573,8 +1575,14 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
 
             battleCtx->monConditionCheckTemp++;
             break;
+
+        case MON_COND_CHECK_STATE_CURE_ABILITY:
         case MON_COND_CHECK_STATE_ABILITY:
-            if (BattleSystem_TriggerTurnEndAbility(battleSys, battleCtx, battler) == TRUE) {
+            int ability = Battler_Ability(battleCtx, battler);
+            BOOL isCureAbility = ability == ABILITY_SHED_SKIN || ability == ABILITY_HEALER;
+            BOOL isCureStep = battleCtx->monConditionCheckState == MON_COND_CHECK_STATE_CURE_ABILITY;
+
+            if (isCureAbility == isCureStep && BattleSystem_TriggerTurnEndAbility(battleSys, battleCtx, battler) == TRUE) {
                 state = STATE_BREAK_OUT;
             }
 
@@ -1895,6 +1903,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             break;
 
         case MON_COND_CHECK_STATE_ITEM_CONDITION:
+        case MON_COND_CHECK_STATE_ITEM_AFTER_ABILITY:
             int nextSeq;
             if (BattleSystem_TriggerHeldItemOnStatus(battleSys, battleCtx, battler, &nextSeq) == TRUE) {
                 battleCtx->msgBattlerTemp = battler;
