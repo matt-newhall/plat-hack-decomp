@@ -124,7 +124,7 @@ void BattleSystem_InitBattleMon(BattleSystem *battleSys, BattleContext *battleCt
     battleCtx->battleMons[battler].slowStartAnnounced = FALSE;
     battleCtx->battleMons[battler].slowStartFinished = FALSE;
     battleCtx->battleMons[battler].frisksAnnounced = FALSE;
-    battleCtx->battleMons[battler].imposterAnnounced = FALSE;
+    battleCtx->battleMons[battler].imposterChecked = FALSE;
     battleCtx->battleMons[battler].moldBreakerAnnounced = FALSE;
     battleCtx->battleMons[battler].pressureAnnounced = FALSE;
     battleCtx->battleMons[battler].newlySwitched = FALSE;
@@ -5421,12 +5421,12 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
                 }
 
                 // can only try when initially switching in
-                if (battleCtx->battleMons[battler].imposterAnnounced == FALSE
-                    && battleCtx->battleMons[battler].curHP
-                    && Battler_Ability(battleCtx, battler) == ABILITY_IMPOSTER) {
-                    battleCtx->battleMons[battler].imposterAnnounced = TRUE;
+                if (battleCtx->battleMons[battler].imposterChecked == FALSE
+                    && battleCtx->battleMons[battler].curHP) {
+                    battleCtx->battleMons[battler].imposterChecked = TRUE;
 
-                    if (battleCtx->battleMons[battler ^ 1].curHP) {
+                    if (Battler_Ability(battleCtx, battler) == ABILITY_IMPOSTER
+                        && battleCtx->battleMons[battler ^ 1].curHP) {
                         battleCtx->attacker = battler;
                         battleCtx->defender = battler ^ 1;
                         battleCtx->msgBattlerTemp = battler;
