@@ -1440,7 +1440,6 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_LEFTOVERS,
     MON_COND_CHECK_STATE_LEECH_SEED,
     MON_COND_CHECK_STATE_POISON,
-    MON_COND_CHECK_STATE_TOXIC,
     MON_COND_CHECK_STATE_BURN,
     MON_COND_CHECK_STATE_NIGHTMARE,
     MON_COND_CHECK_STATE_CURSE,
@@ -1475,7 +1474,13 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
     }
 
     int i, battler;
-    while (battleCtx->monConditionCheckTemp < maxBattlers) {
+    while (battleCtx->monConditionCheckState < MON_COND_CHECK_END) {
+        if (battleCtx->monConditionCheckTemp >= maxBattlers) {
+            battleCtx->monConditionCheckTemp = 0;
+            battleCtx->monConditionCheckState++;
+            continue;
+        }
+
         battler = battleCtx->monSpeedOrder[battleCtx->monConditionCheckTemp];
 
         if (battleCtx->battlersSwitchingMask & FlagIndex(battler)) {
@@ -1496,7 +1501,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_INGRAIN:
@@ -1517,7 +1522,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_AQUA_RING:
@@ -1540,14 +1545,14 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
         case MON_COND_CHECK_STATE_ABILITY:
             if (BattleSystem_TriggerTurnEndAbility(battleSys, battleCtx, battler) == TRUE) {
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_USE_ITEM:
@@ -1555,7 +1560,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_LEFTOVERS:
@@ -1563,7 +1568,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_LEECH_SEED:
@@ -1578,7 +1583,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_POISON:
@@ -1588,13 +1593,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
 
                 PrepareSubroutineSequence(battleCtx, subscript_poison_damage);
                 state = STATE_BREAK_OUT;
-            }
-
-            battleCtx->monConditionCheckState++;
-            break;
-
-        case MON_COND_CHECK_STATE_TOXIC:
-            if ((battleCtx->battleMons[battler].status & MON_CONDITION_TOXIC) && battleCtx->battleMons[battler].curHP) {
+            } else if ((battleCtx->battleMons[battler].status & MON_CONDITION_TOXIC) && battleCtx->battleMons[battler].curHP) {
                 battleCtx->msgBattlerTemp = battler;
                 battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battler].maxHP, 16);
 
@@ -1610,7 +1609,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_BURN:
@@ -1621,7 +1620,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_NIGHTMARE:
@@ -1636,7 +1635,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 }
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_CURSE:
@@ -1647,7 +1646,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_BIND:
@@ -1669,7 +1668,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_BAD_DREAMS:
@@ -1690,7 +1689,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_UPROAR:
@@ -1717,7 +1716,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             }
 
             if (state != STATE_DONE) {
-                battleCtx->monConditionCheckState++;
+                battleCtx->monConditionCheckTemp++;
             }
             break;
 
@@ -1741,7 +1740,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 }
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_DISABLE:
@@ -1767,7 +1766,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 }
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_ENCORE:
@@ -1794,7 +1793,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 }
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_LOCK_ON:
@@ -1802,7 +1801,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 battleCtx->battleMons[battler].moveEffectsMask -= (1 << MOVE_EFFECT_LOCK_ON_SHIFT);
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_TAUNT:
@@ -1814,7 +1813,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_MAGNET_RISE:
@@ -1826,7 +1825,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_HEAL_BLOCK:
@@ -1838,7 +1837,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_EMBARGO:
@@ -1850,7 +1849,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_YAWN:
@@ -1866,7 +1865,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 }
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_ITEM_CONDITION:
@@ -1878,7 +1877,7 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
+            battleCtx->monConditionCheckTemp++;
             break;
 
         case MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT:
@@ -1886,11 +1885,6 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                 state = STATE_BREAK_OUT;
             }
 
-            battleCtx->monConditionCheckState++;
-            break;
-
-        case MON_COND_CHECK_END:
-            battleCtx->monConditionCheckState = MON_COND_CHECK_START;
             battleCtx->monConditionCheckTemp++;
             break;
         }
