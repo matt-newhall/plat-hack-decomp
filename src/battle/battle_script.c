@@ -14296,6 +14296,7 @@ static BOOL BtlCmd_PrepareFutureSight(BattleSystem *battleSys, BattleContext *ba
     if (battleCtx->selectedPartySlot[user] != partySlot || battleCtx->battleMons[user].curHP == 0) {
         Pokemon *mon = BattleSystem_GetPartyPokemon(battleSys, user, partySlot);
         BattleMon *standIn = &battleCtx->battleMons[user];
+        BOOL hasUnnerve = Battler_Ability(battleCtx, user) == ABILITY_UNNERVE;
 
         battleCtx->futureSightSavedMon = *standIn;
         battleCtx->futureSightStandIn = TRUE;
@@ -14310,7 +14311,7 @@ static BOOL BtlCmd_PrepareFutureSight(BattleSystem *battleSys, BattleContext *ba
         standIn->spDefense = Pokemon_GetValue(mon, MON_DATA_SP_DEF, NULL);
         standIn->type1 = Pokemon_GetValue(mon, MON_DATA_TYPE_1, NULL);
         standIn->type2 = Pokemon_GetValue(mon, MON_DATA_TYPE_2, NULL);
-        standIn->ability = ABILITY_NONE;
+        standIn->ability = hasUnnerve ? ABILITY_UNNERVE : ABILITY_NONE;
         standIn->heldItem = ITEM_NONE;
         standIn->status = MON_CONDITION_NONE;
         standIn->statusVolatile = 0;
