@@ -119,6 +119,7 @@ static BOOL BattleControllerPlayer_MustSelectTarget(BattleSystem *battleSys, Bat
 static void BattleControllerPlayer_ClearFlags(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BattleControllerPlayer_AnyFainted(BattleContext *battleCtx, int nextCmd, int nextCmdNoFainted, BOOL onlyFaint);
 static BOOL BattleControllerPlayer_AnyExpPayout(BattleContext *battleCtx, int nextCmd, int nextCmdNoExp);
+static BOOL BattleControllerPlayer_TriggerEndTurnItems(BattleSystem *battleSys, BattleContext *battleCtx);
 static void BattleControllerPlayer_UpdateFlagsWhenHit(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BattleControllerPlayer_CriticalMessage(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -1038,7 +1039,8 @@ static void BattleControllerPlayer_CheckFieldConditions(BattleSystem *battleSys,
         // Explicit `== TRUE` is needed to match on these
         if (BattleControllerPlayer_AnyFainted(battleCtx, battleCtx->command, battleCtx->command, 1) == TRUE
             || BattleControllerPlayer_AnyExpPayout(battleCtx, battleCtx->command, battleCtx->command) == TRUE
-            || BattleControllerPlayer_CheckBattleOver(battleSys, battleCtx) == TRUE) {
+            || BattleControllerPlayer_CheckBattleOver(battleSys, battleCtx) == TRUE
+            || BattleControllerPlayer_TriggerEndTurnItems(battleSys, battleCtx) == TRUE) {
             return;
         }
 
@@ -1461,7 +1463,6 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_INGRAIN,
     MON_COND_CHECK_STATE_AQUA_RING,
     MON_COND_CHECK_STATE_CURE_ABILITY,
-    MON_COND_CHECK_STATE_USE_ITEM,
     MON_COND_CHECK_STATE_LEFTOVERS,
     MON_COND_CHECK_STATE_LEECH_SEED,
     MON_COND_CHECK_STATE_POISON,
@@ -1480,10 +1481,8 @@ enum MonCondCheckState {
     MON_COND_CHECK_STATE_HEAL_BLOCK,
     MON_COND_CHECK_STATE_EMBARGO,
     MON_COND_CHECK_STATE_YAWN,
-    MON_COND_CHECK_STATE_ITEM_CONDITION,
     MON_COND_CHECK_STATE_TERRAIN,
     MON_COND_CHECK_STATE_ABILITY,
-    MON_COND_CHECK_STATE_ITEM_AFTER_ABILITY,
     MON_COND_CHECK_STATE_ITEM_DETRIMENTAL_EFFECT,
 
     MON_COND_CHECK_END
@@ -1497,7 +1496,8 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
     // Explicit `== TRUE` is needed to match on these.
     if (BattleControllerPlayer_AnyFainted(battleCtx, battleCtx->command, battleCtx->command, 1) == TRUE
         || BattleControllerPlayer_AnyExpPayout(battleCtx, battleCtx->command, battleCtx->command) == TRUE
-        || BattleControllerPlayer_CheckBattleOver(battleSys, battleCtx) == TRUE) {
+        || BattleControllerPlayer_CheckBattleOver(battleSys, battleCtx) == TRUE
+        || BattleControllerPlayer_TriggerEndTurnItems(battleSys, battleCtx) == TRUE) {
         return;
     }
 
@@ -1583,14 +1583,6 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
             BOOL isCureStep = battleCtx->monConditionCheckState == MON_COND_CHECK_STATE_CURE_ABILITY;
 
             if (isCureAbility == isCureStep && BattleSystem_TriggerTurnEndAbility(battleSys, battleCtx, battler) == TRUE) {
-                state = STATE_BREAK_OUT;
-            }
-
-            battleCtx->monConditionCheckTemp++;
-            break;
-
-        case MON_COND_CHECK_STATE_USE_ITEM:
-            if (BattleSystem_TriggerHeldItem(battleSys, battleCtx, battler) == TRUE) {
                 state = STATE_BREAK_OUT;
             }
 
@@ -1897,19 +1889,6 @@ static void BattleControllerPlayer_CheckMonConditions(BattleSystem *battleSys, B
                     PrepareSubroutineSequence(battleCtx, subscript_fall_asleep);
                     state = STATE_BREAK_OUT;
                 }
-            }
-
-            battleCtx->monConditionCheckTemp++;
-            break;
-
-        case MON_COND_CHECK_STATE_ITEM_CONDITION:
-        case MON_COND_CHECK_STATE_ITEM_AFTER_ABILITY:
-            int nextSeq;
-            if (BattleSystem_TriggerHeldItemOnStatus(battleSys, battleCtx, battler, &nextSeq) == TRUE) {
-                battleCtx->msgBattlerTemp = battler;
-
-                PrepareSubroutineSequence(battleCtx, nextSeq);
-                state = STATE_BREAK_OUT;
             }
 
             battleCtx->monConditionCheckTemp++;
@@ -5391,6 +5370,28 @@ static BOOL BattleControllerPlayer_AnyExpPayout(BattleContext *battleCtx, int ne
     }
 
     battleCtx->command = nextCmdNoExp;
+    return FALSE;
+}
+
+/**
+ * @brief Use any berries, White Herbs and similar items which should activate between end of turn
+ * effects, so that they are used right after the damage or stat change that set them off.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return TRUE if an item subroutine should be invoked; FALSE otherwise.
+ */
+static BOOL BattleControllerPlayer_TriggerEndTurnItems(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
+
+    for (int i = 0; i < maxBattlers; i++) {
+        if (BattleSystem_TriggerHeldItem(battleSys, battleCtx, battleCtx->monSpeedOrder[i]) == TRUE) {
+            BattleController_EmitClearMessageBox(battleSys);
+            return TRUE;
+        }
+    }
+
     return FALSE;
 }
 
