@@ -350,6 +350,7 @@ static BOOL BtlCmd_PlayEntryAnimation(BattleSystem *battleSys, BattleContext *ba
 static BOOL BtlCmd_SetTerrainBackground(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CheckTerrainProtection(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CheckGrounded(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_GetNextHazard(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TrySetTerrain(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_RecordPayDayUse(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TrySetSport(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -14152,6 +14153,50 @@ static BOOL BtlCmd_SetTerrainBackground(BattleSystem *battleSys, BattleContext *
     BattleScript_Iter(battleCtx, 1);
 
     BattleController_EmitSetTerrainBackground(battleSys, BATTLER_US, battleCtx->fieldConditionsMask & FIELD_CONDITION_TERRAIN);
+
+    return FALSE;
+}
+
+/**
+ * @brief Get the next entry hazard to affect a battler that is switching in, in
+ * the order they were set.
+ *
+ * Inputs:
+ * 1. The battler who is switching in.
+ * 2. How far ahead to jump if no hazards are left or the battler has fainted.
+ *
+ * Side effects:
+ * - battleCtx->scriptTemp will be set to the hazard's SIDE_CONDITION flag.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_GetNextHazard(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int inBattler = BattleScript_Read(battleCtx);
+    int jumpIfNoneLeft = BattleScript_Read(battleCtx);
+
+    int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
+    int side = BattleSystem_GetBattlerSide(battleSys, battler);
+    u32 hazard = SIDE_CONDITION_NONE;
+
+    if (battleCtx->hazardIndex == 0) {
+        BattleSystem_UpdateHazardOrder(battleCtx);
+    }
+
+    if (battleCtx->battleMons[battler].curHP && battleCtx->hazardIndex < NUM_ENTRY_HAZARDS) {
+        hazard = battleCtx->hazardOrder[side][battleCtx->hazardIndex];
+    }
+
+    if (hazard == SIDE_CONDITION_NONE) {
+        battleCtx->hazardIndex = 0;
+        BattleScript_Iter(battleCtx, jumpIfNoneLeft);
+    } else {
+        battleCtx->hazardIndex++;
+        battleCtx->scriptTemp = hazard;
+    }
 
     return FALSE;
 }

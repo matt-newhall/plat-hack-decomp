@@ -1104,6 +1104,16 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
 void BattleSystem_StartNeutralizingGasWearOffEffects(BattleContext *battleCtx);
 
 /**
+ * @brief Update each side's list of entry hazards, which is kept in the order
+ * they were set.
+ *
+ * Hazards that are gone are taken out, and new ones are added to the end.
+ *
+ * @param battleCtx
+ */
+void BattleSystem_UpdateHazardOrder(BattleContext *battleCtx);
+
+/**
  * @brief Pick a random opponent for the given attacker.
  *
  * In a single-battle, this will always return the lone opponent.

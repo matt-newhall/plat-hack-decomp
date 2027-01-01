@@ -4913,6 +4913,7 @@ static void BattleControllerPlayer_MoveEnd(BattleSystem *battleSys, BattleContex
     BattleSystem_SortMonSpeedOrder(battleSys, battleCtx);
     battleCtx->turnOrderCounter = 0;
 
+    BattleSystem_UpdateHazardOrder(battleCtx);
     BattleContext_Init(battleCtx);
     battleCtx->command = BATTLE_CONTROL_BRANCH_ACTIONS;
 }

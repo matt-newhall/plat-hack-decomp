@@ -1439,6 +1439,12 @@
     .long (\jump_if_airborne-.) / 4 - 1
     .endm
 
+    .macro GetNextHazard battler:req, jump_if_none_left:req
+    .long BTLCMD_GETNEXTHAZARD
+    .long \battler
+    .long (\jump_if_none_left-.) / 4 - 1
+    .endm
+
     .macro CheckTerrainProtection battler:req, terrain:req, jump_if_protected:req
     .long BTLCMD_CHECKTERRAINPROTECTION
     .long \battler

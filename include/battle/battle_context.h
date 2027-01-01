@@ -350,6 +350,9 @@ struct BattleContext {
 
     u32 battleProgressFlag : 1;
     u32 padding3154_01 : 31;
+
+    u32 hazardOrder[NUM_BATTLE_SIDES][NUM_ENTRY_HAZARDS];
+    u8 hazardIndex;
 };
 
 #endif // POKEPLATINUM_BATTLE_CONTEXT_H

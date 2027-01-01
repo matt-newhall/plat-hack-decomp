@@ -5622,6 +5622,38 @@ void BattleSystem_StartNeutralizingGasWearOffEffects(BattleContext *battleCtx)
     battleCtx->switchInCheckState = SWITCH_IN_CHECK_STATE_FIELD_WEATHER;
 }
 
+void BattleSystem_UpdateHazardOrder(BattleContext *battleCtx)
+{
+    static const u32 sEntryHazards[NUM_ENTRY_HAZARDS] = {
+        SIDE_CONDITION_STICKY_WEB,
+        SIDE_CONDITION_TOXIC_SPIKES,
+        SIDE_CONDITION_SPIKES,
+        SIDE_CONDITION_STEALTH_ROCK,
+    };
+
+    for (int side = 0; side < NUM_BATTLE_SIDES; side++) {
+        u32 *order = battleCtx->hazardOrder[side];
+        u32 newHazards = battleCtx->sideConditionsMask[side] & SIDE_CONDITION_HAZARDS;
+        int count = 0;
+
+        for (int i = 0; i < NUM_ENTRY_HAZARDS; i++) {
+            u32 hazard = order[i] & newHazards;
+            order[i] = SIDE_CONDITION_NONE;
+
+            if (hazard) {
+                order[count++] = hazard;
+                newHazards &= ~hazard;
+            }
+        }
+
+        for (int i = 0; i < NUM_ENTRY_HAZARDS; i++) {
+            if (newHazards & sEntryHazards[i]) {
+                order[count++] = sEntryHazards[i];
+            }
+        }
+    }
+}
+
 int BattleSystem_RandomOpponent(BattleSystem *battleSys, BattleContext *battleCtx, int attacker)
 {
     int opponents[2];
