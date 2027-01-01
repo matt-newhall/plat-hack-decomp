@@ -2569,6 +2569,8 @@ static int BattleControllerPlayer_CheckTypeChart(BattleSystem *battleSys, Battle
             && (battleCtx->battleStatusMask & SYSCTL_IGNORE_IMMUNITIES) == FALSE
             && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE)
         || battleCtx->moveCur == MOVE_THUNDER_WAVE) {
+        BattleSystem_SwapSpreadMoveMons(battleCtx);
+
         battleCtx->damage = BattleSystem_ApplyTypeChart(battleSys,
             battleCtx,
             battleCtx->moveCur,
@@ -2587,6 +2589,8 @@ static int BattleControllerPlayer_CheckTypeChart(BattleSystem *battleSys, Battle
             battleCtx->damage,
             battleCtx->moveStatusFlags,
             battleCtx->criticalMul);
+
+        BattleSystem_SwapSpreadMoveMons(battleCtx);
 
         if (battleCtx->moveStatusFlags & MOVE_STATUS_INEFFECTIVE) {
             battleCtx->moveFailFlags[battleCtx->attacker].noEffect = TRUE;

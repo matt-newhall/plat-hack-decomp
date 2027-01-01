@@ -289,6 +289,7 @@ struct BattleContext {
     int battleScript[BATTLE_SCRIPT_SIZE_MAX];
 
     BattleMon battleMons[MAX_BATTLERS];
+    BattleMon spreadMoveMons[MAX_BATTLERS];
 
     u32 moveTemp;
     u32 moveCur;

@@ -289,6 +289,17 @@ BOOL BattleSystem_ParentalBondStrikesAgain(BattleContext *battleCtx);
 int BattleSystem_MoveTargetCount(BattleSystem *battleSys, BattleContext *battleCtx, int attacker, u16 move);
 
 /**
+ * @brief Swap the live battlers with the copy saved before a spread move struck its first target.
+ *
+ * Spread moves use the same battler state to work out the damage to every target, so nothing that
+ * the first hit changes affects the later ones. We call this once before a calc, and again
+ * afterwards to bring the live battlers back. Does nothing until the first target has been struck.
+ *
+ * @param battleCtx
+ */
+void BattleSystem_SwapSpreadMoveMons(BattleContext *battleCtx);
+
+/**
  * @brief Check whether a move is certain to land a critical hit.
  *
  * @param battleSys

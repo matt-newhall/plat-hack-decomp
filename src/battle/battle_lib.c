@@ -1914,6 +1914,19 @@ int BattleSystem_MoveTargetCount(BattleSystem *battleSys, BattleContext *battleC
     return count;
 }
 
+void BattleSystem_SwapSpreadMoveMons(BattleContext *battleCtx)
+{
+    if (battleCtx->spreadHitMask == 0) {
+        return;
+    }
+
+    for (int battler = 0; battler < MAX_BATTLERS; battler++) {
+        BattleMon liveMon = battleCtx->battleMons[battler];
+        battleCtx->battleMons[battler] = battleCtx->spreadMoveMons[battler];
+        battleCtx->spreadMoveMons[battler] = liveMon;
+    }
+}
+
 void BattleSystem_TryParentalBond(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     battleCtx->battleStatusMask2 &= ~SYSCTL_PARENTAL_BOND_ACTIVE;

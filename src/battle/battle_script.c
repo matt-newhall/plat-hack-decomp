@@ -1401,6 +1401,7 @@ static void BattleScript_CalcMoveDamage(BattleSystem *battleSys, BattleContext *
         moveType = Battler_MoveType(battleCtx, battleCtx->attacker, battleCtx->moveCur);
     }
 
+    BattleSystem_SwapSpreadMoveMons(battleCtx);
     battleCtx->damage = BattleSystem_CalcMoveDamage(battleSys,
         battleCtx,
         battleCtx->moveCur,
@@ -1410,6 +1411,7 @@ static void BattleScript_CalcMoveDamage(BattleSystem *battleSys, BattleContext *
         battleCtx->attacker,
         battleCtx->defender,
         battleCtx->criticalMul);
+    BattleSystem_SwapSpreadMoveMons(battleCtx);
 
     if (ATTACKING_MON.moveEffectsData.meFirst) {
         if (battleCtx->meFirstTurnOrder == ATTACKING_MON.moveEffectsData.meFirstTurnNumber) {
@@ -2217,6 +2219,8 @@ static BOOL BtlCmd_GoToMoveScript(BattleSystem *battleSys, BattleContext *battle
  * Side effects:
  * - battleCtx->criticalMul is set to the multiplier to be applied to the total
  * move damage for a critical hit.
+ * - battleCtx->spreadMoveMons is set to a copy of the battlers, unless a spread
+ * move has already struck a target.
  *
  * @param battleSys
  * @param battleCtx
@@ -2226,16 +2230,24 @@ static BOOL BtlCmd_CalcCrit(BattleSystem *battleSys, BattleContext *battleCtx)
 {
     BattleScript_Iter(battleCtx, 1);
 
+    if (battleCtx->spreadHitMask == 0) {
+        for (int battler = 0; battler < MAX_BATTLERS; battler++) {
+            battleCtx->spreadMoveMons[battler] = battleCtx->battleMons[battler];
+        }
+    }
+
     if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_CATCH_TUTORIAL)
         || (BattleSystem_GetBattleStatusMask(battleSys) & BATTLE_STATUS_FIRST_BATTLE)) {
         battleCtx->criticalMul = 1;
     } else {
+        BattleSystem_SwapSpreadMoveMons(battleCtx);
         battleCtx->criticalMul = BattleSystem_CalcCriticalMulti(battleSys,
             battleCtx,
             battleCtx->attacker,
             battleCtx->defender,
             battleCtx->criticalBoosts,
             BattleContext_Get(battleSys, battleCtx, BATTLECTX_SIDE_CONDITIONS_MASK, battleCtx->defender));
+        BattleSystem_SwapSpreadMoveMons(battleCtx);
     }
 
     return FALSE;
