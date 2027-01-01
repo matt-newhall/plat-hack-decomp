@@ -8548,6 +8548,7 @@ BOOL BattleSystem_TriggerMegaEvolution(BattleSystem *battleSys, BattleContext *b
     battleCtx->battleMons[battler].type1 = Pokemon_GetValue(mon, MON_DATA_TYPE_1, NULL);
     battleCtx->battleMons[battler].type2 = Pokemon_GetValue(mon, MON_DATA_TYPE_2, NULL);
     battleCtx->battleMons[battler].formNum = form;
+    battleCtx->battleMons[battler].weatherAbilityAnnounced = FALSE;
 
     // weight needs to be re-initialised for megas
     int megaWeight = Pokemon_MegaFormWeight(battleCtx->battleMons[battler].species, form);
