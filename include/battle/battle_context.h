@@ -92,7 +92,8 @@ typedef struct SelfTurnFlags {
     u32 focusItemActivated : 1;
     u32 repeatedMoveCount : 3;
     u32 angerShellActivated : 1;
-    u32 padding00_09 : 22;
+    u32 throatSprayPending : 1;
+    u32 padding00_0A : 21;
 
     int physicalDamageTaken;
     int physicalDamageLastAttacker;

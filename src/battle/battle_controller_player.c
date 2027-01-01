@@ -4406,10 +4406,13 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
         }
 
     case AFTER_MOVE_EFFECT_THROAT_SPRAY:
+        BOOL isHowlAlly = battleCtx->moveCur == MOVE_HOWL && battleCtx->battlerCounter != 0;
         battleCtx->afterMoveEffectState++;
 
-        if (BattleSystem_TriggerThroatSpray(battleSys, battleCtx) == TRUE) {
-            return;
+        if (isHowlAlly == FALSE
+            && BattleSystem_IsSoundMove(battleCtx->moveCur)
+            && (battleCtx->moveStatusFlags & MOVE_STATUS_DID_NOT_HIT) == FALSE) {
+            ATTACKER_SELF_TURN_FLAGS.throatSprayPending = TRUE;
         }
 
     case AFTER_MOVE_EFFECT_TRIGGER_ITEMS_ON_HIT: {
@@ -5621,6 +5624,7 @@ enum AfterMoveHitState {
     AFTER_MOVE_HIT_STATE_SHELL_BELL,
     AFTER_MOVE_HIT_STATE_LIFE_ORB,
     AFTER_MOVE_HIT_STATE_PICKPOCKET,
+    AFTER_MOVE_HIT_STATE_THROAT_SPRAY,
     AFTER_MOVE_HIT_STATE_ICE_SPINNER,
     AFTER_MOVE_HIT_STATE_SCALE_SHOT,
     AFTER_MOVE_HIT_STATE_UPROAR,
@@ -5640,6 +5644,7 @@ enum AfterMoveHitState {
  * - deducting HP due to Life Orb
  * - Pickpocket stealing the attacker's item; the thief's damage taken flags are
  *   cleared so that a stolen Eject Button does not activate off the same hit
+ * - Throat Spray, once the sound move has struck all of its targets
  * - Ice Spinner removing terrain, once the user has survived Life Orb and was
  *   not forced out by Red Card
  * - Eject Button, then U-turn style moves, then Eject Pack once everything else
@@ -5842,6 +5847,19 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             battleCtx->afterMoveHitCheckState++;
             break;
         }
+
+        case AFTER_MOVE_HIT_STATE_THROAT_SPRAY:
+            for (int i = 0; i < maxBattlers; i++) {
+                if (BattleSystem_TriggerThroatSpray(battleCtx, battleCtx->monSpeedOrder[i]) == TRUE) {
+                    machineState = STATE_BREAK_OUT;
+                    break;
+                }
+            }
+
+            if (machineState != STATE_BREAK_OUT) {
+                battleCtx->afterMoveHitCheckState++;
+            }
+            break;
 
         case AFTER_MOVE_HIT_STATE_ICE_SPINNER:
             if (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_REMOVE_TERRAIN_HIT

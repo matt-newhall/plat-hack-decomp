@@ -6659,17 +6659,15 @@ BOOL BattleSystem_TriggerHeldItem(BattleSystem *battleSys, BattleContext *battle
     return result;
 }
 
-BOOL BattleSystem_TriggerThroatSpray(BattleSystem *battleSys, BattleContext *battleCtx)
+BOOL BattleSystem_TriggerThroatSpray(BattleContext *battleCtx, int battler)
 {
-    int battler = battleCtx->attacker;
-    BOOL isHowlAlly = battleCtx->moveCur == MOVE_HOWL && battleCtx->battlerCounter != 0;
-
-    if (Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_RAISE_SP_ATK_SOUND_MOVE
-        && isHowlAlly == FALSE
-        && BattleSystem_IsSoundMove(battleCtx->moveCur)
+    if (battleCtx->selfTurnFlags[battler].throatSprayPending
+        && Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_RAISE_SP_ATK_SOUND_MOVE
+        && battleCtx->battleMons[battler].curHP
+        && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
         && BattleSystem_SheerForceBoostsMove(battleCtx, battler, battleCtx->moveCur) == FALSE
-        && !(battleCtx->moveStatusFlags & MOVE_STATUS_DID_NOT_HIT)
         && Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_SP_ATTACK)) {
+        battleCtx->selfTurnFlags[battler].throatSprayPending = FALSE;
         battleCtx->msgBattlerTemp = battler;
         battleCtx->msgItemTemp = Battler_HeldItem(battleCtx, battler);
         battleCtx->msgTemp = BATTLE_STAT_SP_ATTACK;

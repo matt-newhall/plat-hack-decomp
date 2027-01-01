@@ -1190,7 +1190,16 @@ BOOL BattleSystem_SynchronizeStatus(BattleSystem *battleSys, BattleContext *batt
  * otherwise.
  */
 BOOL BattleSystem_TriggerHeldItem(BattleSystem *battleSys, BattleContext *battleCtx, int battler);
-BOOL BattleSystem_TriggerThroatSpray(BattleSystem *battleSys, BattleContext *battleCtx);
+
+/**
+ * @brief Activate a battler's Throat Spray if it landed a sound move, once the move has struck
+ * all of its targets.
+ *
+ * @param battleCtx
+ * @param battler
+ * @return TRUE if a subscript has been loaded for the item, FALSE otherwise.
+ */
+BOOL BattleSystem_TriggerThroatSpray(BattleContext *battleCtx, int battler);
 
 /**
  * @brief Check if a Leftovers-type item should trigger at the end of the turn.
