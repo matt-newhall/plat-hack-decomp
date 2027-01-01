@@ -2426,6 +2426,14 @@ void BattleSystem_UpdateAfterSwitch(BattleSystem *battleSys, BattleContext *batt
 
     // Forcefully end the battler's turn after the replacement
     battleCtx->battlerActions[battler][BATTLE_ACTION_PICK_COMMAND] = BATTLE_CONTROL_MOVE_END;
+    battleCtx->turnFlags[battler].protecting = FALSE;
+    battleCtx->turnFlags[battler].enduring = FALSE;
+    battleCtx->turnFlags[battler].spikyShielding = FALSE;
+    battleCtx->turnFlags[battler].silkTrapping = FALSE;
+    battleCtx->turnFlags[battler].magicCoat = FALSE;
+    battleCtx->turnFlags[battler].snatching = FALSE;
+    battleCtx->turnFlags[battler].helpingHand = FALSE;
+    battleCtx->turnFlags[battler].powdered = FALSE;
     battleCtx->turnFlags[battler].roosting = FALSE;
 
     if ((battleCtx->battleStatusMask & SYSCTL_BATON_PASS) == FALSE) {
