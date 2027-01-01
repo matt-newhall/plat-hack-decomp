@@ -5850,7 +5850,7 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
 
         case AFTER_MOVE_HIT_STATE_THROAT_SPRAY:
             for (int i = 0; i < maxBattlers; i++) {
-                if (BattleSystem_TriggerThroatSpray(battleCtx, battleCtx->monSpeedOrder[i]) == TRUE) {
+                if (BattleSystem_TriggerThroatSpray(battleSys, battleCtx, battleCtx->monSpeedOrder[i]) == TRUE) {
                     machineState = STATE_BREAK_OUT;
                     break;
                 }

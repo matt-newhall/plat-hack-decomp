@@ -6659,14 +6659,45 @@ BOOL BattleSystem_TriggerHeldItem(BattleSystem *battleSys, BattleContext *battle
     return result;
 }
 
-BOOL BattleSystem_TriggerThroatSpray(BattleContext *battleCtx, int battler)
+/**
+ * @brief Check if the side opposing a battler has any Pokemon left which can battle, including
+ * those which are not on the field.
+ *
+ * @param battleSys
+ * @param battler
+ * @return TRUE if the opposing side can still battle, FALSE otherwise.
+ */
+static BOOL AnyOpposingMonsLeft(BattleSystem *battleSys, int battler)
+{
+    for (int i = 0; i < BattleSystem_GetMaxBattlers(battleSys); i++) {
+        if (BattleSystem_GetBattlerSide(battleSys, i) == BattleSystem_GetBattlerSide(battleSys, battler)) {
+            continue;
+        }
+
+        Party *party = BattleSystem_GetParty(battleSys, i);
+
+        for (int slot = 0; slot < Party_GetCurrentCount(party); slot++) {
+            Pokemon *mon = Party_GetPokemonBySlotIndex(party, slot);
+
+            if (Pokemon_GetValue(mon, MON_DATA_HP, NULL)
+                && Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL) == FALSE) {
+                return TRUE;
+            }
+        }
+    }
+
+    return FALSE;
+}
+
+BOOL BattleSystem_TriggerThroatSpray(BattleSystem *battleSys, BattleContext *battleCtx, int battler)
 {
     if (battleCtx->selfTurnFlags[battler].throatSprayPending
         && Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_RAISE_SP_ATK_SOUND_MOVE
         && battleCtx->battleMons[battler].curHP
         && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
         && BattleSystem_SheerForceBoostsMove(battleCtx, battler, battleCtx->moveCur) == FALSE
-        && Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_SP_ATTACK)) {
+        && Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_SP_ATTACK)
+        && AnyOpposingMonsLeft(battleSys, battler)) {
         battleCtx->selfTurnFlags[battler].throatSprayPending = FALSE;
         battleCtx->msgBattlerTemp = battler;
         battleCtx->msgItemTemp = Battler_HeldItem(battleCtx, battler);
