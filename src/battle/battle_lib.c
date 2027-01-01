@@ -1635,22 +1635,25 @@ BOOL BattleSystem_ParentalBondStrikesAgain(BattleContext *battleCtx)
 }
 
 /**
- * @brief Check if a side effect only applies on the first strike of a Parental
- * Bond move.
+ * @brief Check if a side effect does not apply on the current strike of a
+ * Parental Bond move.
  *
- * Pay Day only scatters coins on the first strike.
+ * Pay Day only scatters coins on the first strike, and Spit Up's stockpile only
+ * wears off after the last one.
  *
  * @param battleCtx
  * @return TRUE if the pending side effect must be dropped; FALSE otherwise.
  */
 static BOOL ParentalBondSkipsSideEffect(BattleContext *battleCtx)
 {
-    if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE) == FALSE
-        || battleCtx->multiHitCounter > 1) {
+    if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE) == FALSE) {
         return FALSE;
     }
 
-    return (battleCtx->sideEffectIndirectFlags & MOVE_SIDE_EFFECT_SUBSCRIPT_POINTER) == MOVE_SUBSCRIPT_PTR_PAY_DAY;
+    int subscript = battleCtx->sideEffectIndirectFlags & MOVE_SIDE_EFFECT_SUBSCRIPT_POINTER;
+
+    return (subscript == MOVE_SUBSCRIPT_PTR_PAY_DAY && battleCtx->multiHitCounter <= 1)
+        || (subscript == MOVE_SUBSCRIPT_PTR_STOCKPILE_RELEASE && BattleSystem_ParentalBondStrikesAgain(battleCtx));
 }
 
 BOOL BattleSystem_TriggerSecondaryEffect(BattleSystem *battleSys, BattleContext *battleCtx, int *effect)
@@ -1765,7 +1768,6 @@ BOOL BattleSystem_ParentalBondAppliesToMove(BattleContext *battleCtx, u16 move)
     case BATTLE_EFFECT_ONE_HIT_KO:
     case BATTLE_EFFECT_FLING:
     case BATTLE_EFFECT_SELF_DESTRUCT:
-    case BATTLE_EFFECT_MISTY_EXPLOSION:
     case BATTLE_EFFECT_UPROAR:
     case BATTLE_EFFECT_DOUBLE_POWER_EACH_TURN_LOCK_INTO:
     case BATTLE_EFFECT_SET_HP_EQUAL_TO_USER:
@@ -1782,8 +1784,6 @@ BOOL BattleSystem_ParentalBondAppliesToMove(BattleContext *battleCtx, u16 move)
     case BATTLE_EFFECT_BOUNCE:
     case BATTLE_EFFECT_SHADOW_FORCE:
 
-    case BATTLE_EFFECT_SPIT_UP:
-    case BATTLE_EFFECT_NATURAL_GIFT:
     case BATTLE_EFFECT_BIDE:
         return FALSE;
     }
