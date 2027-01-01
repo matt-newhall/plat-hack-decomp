@@ -5427,9 +5427,8 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
 
                     if (Battler_Ability(battleCtx, battler) == ABILITY_IMPOSTER
                         && battleCtx->battleMons[battler ^ 1].curHP) {
-                        battleCtx->attacker = battler;
-                        battleCtx->defender = battler ^ 1;
                         battleCtx->msgBattlerTemp = battler;
+                        battleCtx->msgDefender = battler ^ 1;
                         subscript = subscript_imposter;
                         result = SWITCH_IN_CHECK_RESULT_BREAK;
                         break;
