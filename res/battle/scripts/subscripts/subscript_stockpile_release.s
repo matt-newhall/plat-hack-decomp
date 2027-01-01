@@ -9,6 +9,7 @@ _000:
     Call BATTLE_SUBSCRIPT_RECOVER_HP
 
 _wore_off:
+    UpdateMonData OPCODE_SET, BTLSCR_ATTACKER, BATTLEMON_STOCKPILE_COUNT, 0
     // {0}’s stockpiled effect wore off!
     PrintMessage BattleStrings_Text_PokemonsStockpiledEffectWoreOff_Ally, TAG_NICKNAME, BTLSCR_ATTACKER
     Wait

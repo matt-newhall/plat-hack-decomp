@@ -5653,6 +5653,7 @@ enum AfterMoveHitState {
     AFTER_MOVE_HIT_START = 0,
 
     AFTER_MOVE_HIT_STATE_RAGE = AFTER_MOVE_HIT_START,
+    AFTER_MOVE_HIT_STATE_SPIT_UP,
     AFTER_MOVE_HIT_STATE_MULTI_HIT_COLOR_CHANGE,
     AFTER_MOVE_HIT_STATE_RED_CARD,
     AFTER_MOVE_HIT_STATE_SHELL_BELL,
@@ -5674,6 +5675,7 @@ enum AfterMoveHitState {
  * @brief Trigger effects which apply after a move hits its target.
  *
  * This handles:
+ * - wearing off the stockpile after Spit Up, even if it did not hit
  * - granting Shell Bell HP restoration
  * - deducting HP due to Life Orb
  * - Pickpocket stealing the attacker's item; the thief's damage taken flags are
@@ -5706,6 +5708,20 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
         case AFTER_MOVE_HIT_STATE_RAGE:
             if ((ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_RAGE) && battleCtx->moveCur != MOVE_RAGE) {
                 ATTACKING_MON.statusVolatile &= ~VOLATILE_CONDITION_RAGE;
+            }
+
+            battleCtx->afterMoveHitCheckState++;
+            break;
+
+        case AFTER_MOVE_HIT_STATE_SPIT_UP:
+            if (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_SPIT_UP
+                && battleCtx->movePower
+                && ATTACKING_MON.curHP) {
+                LOAD_SUBSEQ(subscript_stockpile_release);
+                battleCtx->commandNext = battleCtx->command;
+                battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
+
+                machineState = STATE_BREAK_OUT;
             }
 
             battleCtx->afterMoveHitCheckState++;

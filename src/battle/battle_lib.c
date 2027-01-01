@@ -1635,25 +1635,22 @@ BOOL BattleSystem_ParentalBondStrikesAgain(BattleContext *battleCtx)
 }
 
 /**
- * @brief Check if a side effect does not apply on the current strike of a
- * Parental Bond move.
+ * @brief Check if a side effect only applies on the first strike of a Parental
+ * Bond move.
  *
- * Pay Day only scatters coins on the first strike, and Spit Up's stockpile only
- * wears off after the last one.
+ * Pay Day only scatters coins on the first strike.
  *
  * @param battleCtx
  * @return TRUE if the pending side effect must be dropped; FALSE otherwise.
  */
 static BOOL ParentalBondSkipsSideEffect(BattleContext *battleCtx)
 {
-    if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE) == FALSE) {
+    if ((battleCtx->battleStatusMask2 & SYSCTL_PARENTAL_BOND_ACTIVE) == FALSE
+        || battleCtx->multiHitCounter > 1) {
         return FALSE;
     }
 
-    int subscript = battleCtx->sideEffectIndirectFlags & MOVE_SIDE_EFFECT_SUBSCRIPT_POINTER;
-
-    return (subscript == MOVE_SUBSCRIPT_PTR_PAY_DAY && battleCtx->multiHitCounter <= 1)
-        || (subscript == MOVE_SUBSCRIPT_PTR_STOCKPILE_RELEASE && BattleSystem_ParentalBondStrikesAgain(battleCtx));
+    return (battleCtx->sideEffectIndirectFlags & MOVE_SIDE_EFFECT_SUBSCRIPT_POINTER) == MOVE_SUBSCRIPT_PTR_PAY_DAY;
 }
 
 BOOL BattleSystem_TriggerSecondaryEffect(BattleSystem *battleSys, BattleContext *battleCtx, int *effect)
