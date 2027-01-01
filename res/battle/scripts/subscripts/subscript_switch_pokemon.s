@@ -5,7 +5,7 @@ _000:
     PrintRecallMessage BTLSCR_SWITCHED_MON
     Wait
     Call BATTLE_SUBSCRIPT_PURSUIT
-    CompareMonDataToValue OPCODE_EQU, BTLSCR_SWITCHED_MON, BATTLEMON_CUR_HP, 0, _026
+    CompareMonDataToValue OPCODE_EQU, BTLSCR_SWITCHED_MON, BATTLEMON_CUR_HP, 0, _079
 
     TryRestoreStatusOnSwitch BTLSCR_SWITCHED_MON, _015
     UpdateMonData OPCODE_SET, BTLSCR_SWITCHED_MON, BATTLEMON_STATUS, MON_CONDITION_NONE
@@ -22,8 +22,6 @@ _020:
     Wait 
     HealthbarSlideOut BTLSCR_SWITCHED_MON
     Wait 
-
-_026:
     SwitchAndUpdateMon BTLSCR_SWITCHED_MON
     LoadPartyGaugeGraphics 
     ShowPartyGauge BTLSCR_SWITCHED_MON

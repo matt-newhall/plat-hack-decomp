@@ -2597,6 +2597,7 @@ void BattleSystem_CleanupFaintedMon(BattleSystem *battleSys, BattleContext *batt
     }
 
     battleCtx->battlerStatusFlags[battler] &= ~BATTLER_STATUS_SWITCHING;
+    battleCtx->switchedPartySlot[battler] = MAX_PARTY_SIZE;
     BattleAI_ClearKnownMoves(battleCtx, battler);
     BattleAI_ClearKnownAbility(battleCtx, battler);
     BattleAI_ClearKnownItem(battleCtx, battler);

@@ -33,6 +33,7 @@ _do_stat_drops:
     Wait
     WaitButtonABTime 30
     Call BATTLE_SUBSCRIPT_PURSUIT
+    CompareMonDataToValue OPCODE_EQU, BTLSCR_ATTACKER, BATTLEMON_CUR_HP, 0, _172
     TryRestoreStatusOnSwitch BTLSCR_ATTACKER, _138
     UpdateMonData OPCODE_SET, BTLSCR_ATTACKER, BATTLEMON_STATUS, MON_CONDITION_NONE
     GoTo _141
