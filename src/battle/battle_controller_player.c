@@ -6063,9 +6063,12 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             }
             break;
 
-        case AFTER_MOVE_HIT_STATE_SWITCH_HIT:
+        case AFTER_MOVE_HIT_STATE_SWITCH_HIT: {
+            BOOL onlyTargetEjected = (battleCtx->battleStatusMask2 & SYSCTL_EJECT_PACK_WON)
+                && ATTACKING_MON.newlySwitched == FALSE;
+
             if (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_SWITCH_HIT
-                && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
+                && ((battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE || onlyTargetEjected)
                 && (battleCtx->moveStatusFlags & (MOVE_STATUS_DID_NOT_HIT | MOVE_STATUS_NO_EFFECTS)) == FALSE
                 && battleCtx->attacker != BATTLER_NONE
                 && ATTACKING_MON.curHP) {
@@ -6078,6 +6081,7 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
 
             battleCtx->afterMoveHitCheckState++;
             break;
+        }
 
         case AFTER_MOVE_HIT_STATE_END:
             battleCtx->afterMoveHitCheckState = 0;
