@@ -5125,6 +5125,9 @@ static BOOL BtlCmd_TrySketch(BattleSystem *battleSys, BattleContext *battleCtx)
  * - Focus Punch
  * - Uproar
  * - Chatter
+ * - Mimic
+ * - Nature Power
+ * - Sketch
  * - Multi-turn moves
  *
  * It will permit invocation of any other move, including those which have had
@@ -5151,6 +5154,9 @@ static BOOL BtlCmd_TrySleepTalk(BattleSystem *battleSys, BattleContext *battleCt
             || ATTACKING_MON.moves[i] == MOVE_FOCUS_PUNCH
             || ATTACKING_MON.moves[i] == MOVE_UPROAR
             || ATTACKING_MON.moves[i] == MOVE_CHATTER
+            || ATTACKING_MON.moves[i] == MOVE_MIMIC
+            || ATTACKING_MON.moves[i] == MOVE_NATURE_POWER
+            || ATTACKING_MON.moves[i] == MOVE_SKETCH
             || Move_IsMultiTurn(battleCtx, ATTACKING_MON.moves[i])) {
             invalidMovesMask |= FlagIndex(i);
         }
@@ -6729,7 +6735,7 @@ static BOOL BtlCmd_TryAssist(BattleSystem *battleSys, BattleContext *battleCtx)
                 move = (activeBattler >= 0)
                     ? battleCtx->battleMons[activeBattler].moves[j]
                     : Pokemon_GetValue(mon, MON_DATA_MOVE1 + j, NULL);
-                if (Move_IsInvoker(move) == FALSE && Move_CanBeAssisted(battleSys, battleCtx, battleCtx->attacker, move) == TRUE) {
+                if (Move_IsInvoker(move) == FALSE && Move_CanBeAssisted(move) == TRUE) {
                     moves[numMoves] = move;
                     numMoves++;
                 }
@@ -7857,8 +7863,8 @@ static BOOL BtlCmd_TryMeFirst(BattleSystem *battleSys, BattleContext *battleCtx)
  *
  * Inputs:
  * 1. The distace to jump if the move to be copied is invoker-class, if a move
- * has yet to be used this turn, or if the move to be copied cannot be invoked
- * by Metronome.
+ * has yet to be used this turn, or if the move is not permitted (see
+ * Move_CanBeCopycatted)
  *
  * Side effects:
  * - battleCtx->msgMoveTemp will be set to the most-recently used move.
@@ -7874,7 +7880,7 @@ static BOOL BtlCmd_TryCopycat(BattleSystem *battleSys, BattleContext *battleCtx)
 
     if (Move_IsInvoker(battleCtx->movePrev) == FALSE
         && battleCtx->movePrev
-        && Move_CanBeMetronomed(battleSys, battleCtx, battleCtx->attacker, battleCtx->movePrev) == TRUE) {
+        && Move_CanBeCopycatted(battleCtx->movePrev) == TRUE) {
         battleCtx->msgMoveTemp = battleCtx->movePrev;
     } else {
         BattleScript_Iter(battleCtx, jumpOnFail);

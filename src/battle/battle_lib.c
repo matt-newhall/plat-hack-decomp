@@ -10016,10 +10016,14 @@ static const u16 sCannotMetronomeMoves[] = {
     MOVE_SKETCH,
     MOVE_MIMIC,
     MOVE_CHATTER,
-    FORBIDDEN_BY_MIMIC_DELIM,
     MOVE_SLEEP_TALK,
     MOVE_ASSIST,
     MOVE_MIRROR_MOVE,
+    MOVE_COPYCAT,
+    MOVE_ME_FIRST,
+    MOVE_TRANSFORM,
+    MOVE_NATURE_POWER,
+    FORBIDDEN_BY_MIMIC_DELIM,
     MOVE_COUNTER,
     MOVE_MIRROR_COAT,
     MOVE_PROTECT,
@@ -10036,29 +10040,77 @@ static const u16 sCannotMetronomeMoves[] = {
     MOVE_SWITCHEROO,
     MOVE_FOCUS_PUNCH,
     MOVE_FEINT,
-    MOVE_COPYCAT,
-    MOVE_ME_FIRST,
-    MOVE_TRANSFORM,
     MOVE_SNORE,
-    MOVE_NATURE_POWER,
+    MOVE_BODY_PRESS,
+    MOVE_BREAKING_SWIPE,
+    MOVE_COMEUPPANCE,
+    MOVE_HYPER_DRILL,
+    MOVE_LIFE_DEW,
+    MOVE_RAGING_BULL,
+    MOVE_RAGING_FURY,
+    MOVE_SNARL,
+    MOVE_STEEL_BEAM,
+    MOVE_TRAILBLAZE,
+    MOVE_TWIN_BEAM,
     FORBIDDEN_BY_METRONOME_DELIM,
 };
 
+static const u16 sCannotCopycatMoves[] = {
+    MOVE_METRONOME,
+    MOVE_STRUGGLE,
+    MOVE_SKETCH,
+    MOVE_MIMIC,
+    MOVE_CHATTER,
+    MOVE_SLEEP_TALK,
+    MOVE_ASSIST,
+    MOVE_MIRROR_MOVE,
+    MOVE_COPYCAT,
+    MOVE_ME_FIRST,
+    MOVE_TRANSFORM,
+    MOVE_NATURE_POWER,
+    MOVE_COUNTER,
+    MOVE_PROTECT,
+    MOVE_DETECT,
+    MOVE_SPIKY_SHIELD,
+    MOVE_ENDURE,
+    MOVE_DESTINY_BOND,
+    MOVE_FOLLOW_ME,
+    MOVE_RAGE_POWDER,
+    MOVE_SNATCH,
+    MOVE_HELPING_HAND,
+    MOVE_TRICK,
+    MOVE_SWITCHEROO,
+    MOVE_FOCUS_PUNCH,
+    MOVE_FEINT,
+    MOVE_WHIRLWIND,
+    MOVE_ROAR,
+    MOVE_DRAGON_TAIL,
+};
+
 static const u16 sCannotAssistMoves[] = {
+    MOVE_MIRROR_COAT,
     MOVE_FLY,
     MOVE_DIG,
     MOVE_DIVE,
     MOVE_BOUNCE,
     MOVE_SHADOW_FORCE,
     MOVE_PHANTOM_FORCE,
-    MOVE_WHIRLWIND,
-    MOVE_ROAR,
-    MOVE_DRAGON_TAIL,
 };
 
-BOOL Move_CanBeAssisted(BattleSystem *battleSys, BattleContext *battleCtx, int battler, u16 move)
+BOOL Move_CanBeCopycatted(u16 move)
 {
-    if (Move_CanBeMetronomed(battleSys, battleCtx, battler, move) == FALSE) {
+    for (int i = 0; i < NELEMS(sCannotCopycatMoves); i++) {
+        if (sCannotCopycatMoves[i] == move) {
+            return FALSE;
+        }
+    }
+
+    return TRUE;
+}
+
+BOOL Move_CanBeAssisted(u16 move)
+{
+    if (Move_CanBeCopycatted(move) == FALSE) {
         return FALSE;
     }
 
@@ -10087,6 +10139,10 @@ BOOL Move_CanBeMetronomed(BattleSystem *battleSys, BattleContext *battleCtx, int
 {
     int i = 0;
 
+    if (move >= MOVE_HP_FIGHTING && move <= MOVE_HP_DARK) {
+        return FALSE;
+    }
+
     for (; sCannotMetronomeMoves[i] != FORBIDDEN_BY_METRONOME_DELIM; i++) {
         if (sCannotMetronomeMoves[i] == move) {
             break;
@@ -10109,7 +10165,6 @@ static const u16 sCannotEncoreMoves[] = {
     MOVE_METRONOME,
     MOVE_NATURE_POWER,
     MOVE_SLEEP_TALK,
-    MOVE_SNATCH,
 };
 
 BOOL Move_CanBeEncored(BattleContext *battleCtx, u16 move)
@@ -10128,7 +10183,8 @@ static const u16 sCannotMeFirstMoves[] = {
     MOVE_COUNTER,
     MOVE_MIRROR_COAT,
     MOVE_FOCUS_PUNCH,
-    MOVE_CHATTER,
+    MOVE_METAL_BURST,
+    MOVE_COMEUPPANCE,
 };
 
 BOOL Move_MeFirstCanCopy(BattleContext *battleCtx, u16 move)
