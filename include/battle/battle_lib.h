@@ -1406,7 +1406,7 @@ int Battler_MoveRange(BattleContext *battleCtx, int battler, int move);
 
 /**
  * @brief Check if one of the given terrains is active and the battler is
- * grounded, so the terrain applies to it.
+ * grounded and not semi-invulnerable, so the terrain applies to it.
  *
  * @param battleCtx
  * @param battler

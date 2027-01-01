@@ -7492,7 +7492,9 @@ int Battler_MoveRange(BattleContext *battleCtx, int battler, int move)
 
 BOOL Battler_IsAffectedByTerrain(BattleContext *battleCtx, int battler, u32 terrain)
 {
-    return (battleCtx->fieldConditionsMask & terrain) && Battler_IsGrounded(battleCtx, battler);
+    return (battleCtx->fieldConditionsMask & terrain)
+        && (battleCtx->battleMons[battler].moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
+        && Battler_IsGrounded(battleCtx, battler);
 }
 
 BOOL BattleContext_SetTerrain(BattleContext *battleCtx, u32 terrain, BOOL permanent, int setter)
@@ -9393,10 +9395,9 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         powerMod = ChainModifier(powerMod, MODIFIER_1_3);
     }
 
-    if ((battleCtx->battleMons[defender].moveEffectsMask & MOVE_EFFECT_SEMI_INVULNERABLE) == FALSE
-        && ((moveType == TYPE_DRAGON && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_MISTY_TERRAIN))
-            || ((move == MOVE_EARTHQUAKE || move == MOVE_MAGNITUDE || move == MOVE_BULLDOZE)
-                && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_GRASSY_TERRAIN)))) {
+    if ((moveType == TYPE_DRAGON && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_MISTY_TERRAIN))
+        || ((move == MOVE_EARTHQUAKE || move == MOVE_MAGNITUDE || move == MOVE_BULLDOZE)
+            && Battler_IsAffectedByTerrain(battleCtx, defender, FIELD_CONDITION_GRASSY_TERRAIN))) {
         powerMod = ChainModifier(powerMod, MODIFIER_0_5);
     }
 
