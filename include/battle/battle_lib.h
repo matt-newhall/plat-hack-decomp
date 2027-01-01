@@ -1192,6 +1192,16 @@ BOOL BattleSystem_SynchronizeStatus(BattleSystem *battleSys, BattleContext *batt
 BOOL BattleSystem_TriggerHeldItem(BattleSystem *battleSys, BattleContext *battleCtx, int battler);
 
 /**
+ * @brief Check if the side opposing a battler has any Pokemon left which can battle, including
+ * those which are not on the field.
+ *
+ * @param battleSys
+ * @param battler
+ * @return TRUE if the opposing side can still battle, FALSE otherwise.
+ */
+BOOL BattleSystem_AnyOpposingMonsLeft(BattleSystem *battleSys, int battler);
+
+/**
  * @brief Activate a battler's Throat Spray if it landed a sound move, once the move has struck
  * all of its targets. Does not activate if the battle is already won, as the item would be wasted.
  *

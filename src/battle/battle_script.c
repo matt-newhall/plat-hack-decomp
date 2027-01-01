@@ -5757,6 +5757,8 @@ static BOOL BtlCmd_GoToIfValidMon(BattleSystem *battleSys, BattleContext *battle
  * @brief Determines the appropriate end-of-turn weather effect to apply and
  * sets up state variables with the relevant data for that effect.
  *
+ * Nothing is applied once the battler's opponents have no Pokemon left.
+ *
  * Inputs:
  * 1. The battler for whom to apply any end-of-turn weather effects.
  *
@@ -5784,7 +5786,7 @@ static BOOL BtlCmd_EndOfTurnWeatherEffect(BattleSystem *battleSys, BattleContext
     int type1 = BattleMon_Get(battleCtx, battler, BATTLEMON_TYPE_1, NULL);
     int type2 = BattleMon_Get(battleCtx, battler, BATTLEMON_TYPE_2, NULL);
 
-    if (NO_CLOUD_NINE) {
+    if (NO_CLOUD_NINE && BattleSystem_AnyOpposingMonsLeft(battleSys, battler)) {
         if (WEATHER_IS_MAGMA_STORM
             && battleCtx->battleMons[battler].curHP
             && BattleSystem_GetBattlerSide(battleSys, battler) == BATTLER_US
