@@ -353,6 +353,7 @@ struct BattleContext {
 
     u32 hazardOrder[NUM_BATTLE_SIDES][NUM_ENTRY_HAZARDS];
     u8 hazardIndex;
+    u8 switchInBattlerIndex;
 };
 
 #endif // POKEPLATINUM_BATTLE_CONTEXT_H

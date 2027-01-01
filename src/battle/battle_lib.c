@@ -4662,11 +4662,11 @@ enum SwitchInCheckState {
 
     SWITCH_IN_CHECK_STATE_NEUTRALIZING_GAS = SWITCH_IN_CHECK_STATE_START,
     SWITCH_IN_CHECK_STATE_FIELD_WEATHER,
+    SWITCH_IN_CHECK_STATE_UNNERVE,
     SWITCH_IN_CHECK_STATE_TRACE,
     SWITCH_IN_CHECK_STATE_WEATHER_ABILITIES,
     SWITCH_IN_CHECK_STATE_CLOUD_NINE,
     SWITCH_IN_CHECK_STATE_INTIMIDATE,
-    SWITCH_IN_CHECK_STATE_COSTAR,
     SWITCH_IN_CHECK_STATE_DOWNLOAD,
     SWITCH_IN_CHECK_STATE_ANTICIPATION,
     SWITCH_IN_CHECK_STATE_FOREWARN,
@@ -4674,13 +4674,14 @@ enum SwitchInCheckState {
     SWITCH_IN_CHECK_STATE_SLOW_START,
     SWITCH_IN_CHECK_STATE_MOLD_BREAKER,
     SWITCH_IN_CHECK_STATE_PRESSURE,
-    SWITCH_IN_CHECK_STATE_UNNERVE,
     SWITCH_IN_CHECK_STATE_IMPOSTER,
     SWITCH_IN_CHECK_STATE_WIND_RIDER,
+    SWITCH_IN_CHECK_STATE_NEXT_BATTLER,
     SWITCH_IN_CHECK_STATE_ROOM_SERVICE,
     SWITCH_IN_CHECK_STATE_TERRAIN_SEED,
     SWITCH_IN_CHECK_STATE_AIR_BALLOON,
     SWITCH_IN_CHECK_STATE_FORM_CHANGE,
+    SWITCH_IN_CHECK_STATE_COSTAR,
     SWITCH_IN_CHECK_STATE_AMULET_COIN,
     SWITCH_IN_CHECK_STATE_HELD_ITEM_STATUS,
     SWITCH_IN_CHECK_STATE_FORBIDDEN_STATUS,
@@ -4703,13 +4704,17 @@ static int GetNextBattlerInOrder(BattleContext *battleCtx, int maxBattlers, int 
         return skillSwapAttacker;
     }
 
+    BOOL isOneBattlerAtATime = battleCtx->switchInCheckState >= SWITCH_IN_CHECK_STATE_TRACE
+        && battleCtx->switchInCheckState < SWITCH_IN_CHECK_STATE_NEXT_BATTLER;
+
     // Subsequent iterations: go through normal speed order, skipping skill swapper
     while (*currentIndex < maxBattlers) {
+        BOOL isOtherBattlersTurn = isOneBattlerAtATime && *currentIndex != battleCtx->switchInBattlerIndex;
         int battler = battleCtx->monSpeedOrder[*currentIndex];
         (*currentIndex)++;
 
         // Skip the skill swapper since we already checked it first
-        if (battler == skillSwapAttacker) {
+        if (battler == skillSwapAttacker || isOtherBattlersTurn) {
             continue;
         }
 
@@ -4896,6 +4901,29 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
             battleCtx->switchInCheckState++;
             break;
 
+        case SWITCH_IN_CHECK_STATE_UNNERVE:
+            while ((battler = GetNextBattlerInOrder(battleCtx, maxBattlers, &iterIndex, battlerSkillSwapper)) != BATTLER_NONE) {
+                if (battleCtx->skillSwapPending &&
+                    battler != battlerSkillSwapper) {
+                    continue;
+                }
+                if (battleCtx->battleMons[battler].unnerveAnnounced == FALSE
+                    && battleCtx->battleMons[battler].curHP
+                    && Battler_Ability(battleCtx, battler) == ABILITY_UNNERVE) {
+                    battleCtx->battleMons[battler].unnerveAnnounced = TRUE;
+                    battleCtx->msgBattlerTemp = battler;
+                    subscript = subscript_unnerve;
+                    result = TRUE;
+                    break;
+                }
+            }
+
+            if (battler == BATTLER_NONE) {
+                battleCtx->switchInCheckState++;
+            }
+            iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
+            break;
+
         case SWITCH_IN_CHECK_STATE_TRACE:
             while ((battler = GetNextBattlerInOrder(battleCtx, maxBattlers, &iterIndex, battlerSkillSwapper)) != BATTLER_NONE) {
                 if (battleCtx->skillSwapPending &&
@@ -4914,6 +4942,7 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
                     && battleCtx->battleMons[battleCtx->msgDefender].curHP
                     && Battler_Ability(battleCtx, battler) == ABILITY_TRACE) {
                     battleCtx->msgBattlerTemp = battler;
+                    battleCtx->switchInCheckState = SWITCH_IN_CHECK_STATE_UNNERVE;
                     subscript = subscript_trace;
                     result = SWITCH_IN_CHECK_RESULT_BREAK;
                     break;
@@ -5037,29 +5066,6 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
                     battleCtx->battleMons[battler].intimidateAnnounced = TRUE;
                     battleCtx->msgBattlerTemp = battler;
                     subscript = subscript_intimidate;
-                    result = TRUE;
-                    break;
-                }
-            }
-
-            if (battler == BATTLER_NONE) {
-                battleCtx->switchInCheckState++;
-            }
-            iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
-            break;
-
-        case SWITCH_IN_CHECK_STATE_COSTAR:
-            while ((battler = GetNextBattlerInOrder(battleCtx, maxBattlers, &iterIndex, battlerSkillSwapper)) != BATTLER_NONE) {
-                if (battleCtx->skillSwapPending &&
-                    battler != battlerSkillSwapper) {
-                    continue;
-                }
-                if (battleCtx->battleMons[battler].costarAnnounced == FALSE
-                    && battleCtx->battleMons[battler].curHP
-                    && Battler_Ability(battleCtx, battler) == ABILITY_COSTAR) {
-                    battleCtx->battleMons[battler].costarAnnounced = TRUE;
-                    battleCtx->msgBattlerTemp = battler;
-                    subscript = subscript_costar;
                     result = TRUE;
                     break;
                 }
@@ -5390,29 +5396,6 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
             iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
             break;
 
-        case SWITCH_IN_CHECK_STATE_UNNERVE:
-            while ((battler = GetNextBattlerInOrder(battleCtx, maxBattlers, &iterIndex, battlerSkillSwapper)) != BATTLER_NONE) {
-                if (battleCtx->skillSwapPending &&
-                    battler != battlerSkillSwapper) {
-                    continue;
-                }
-                if (battleCtx->battleMons[battler].unnerveAnnounced == FALSE
-                    && battleCtx->battleMons[battler].curHP
-                    && Battler_Ability(battleCtx, battler) == ABILITY_UNNERVE) {
-                    battleCtx->battleMons[battler].unnerveAnnounced = TRUE;
-                    battleCtx->msgBattlerTemp = battler;
-                    subscript = subscript_unnerve;
-                    result = TRUE;
-                    break;
-                }
-            }
-
-            if (battler == BATTLER_NONE) {
-                battleCtx->switchInCheckState++;
-            }
-            iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
-            break;
-
         case SWITCH_IN_CHECK_STATE_IMPOSTER:
             while ((battler = GetNextBattlerInOrder(battleCtx, maxBattlers, &iterIndex, battlerSkillSwapper)) != BATTLER_NONE) {
                 if (battleCtx->skillSwapPending &&
@@ -5470,6 +5453,17 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
                 battleCtx->switchInCheckState++;
             }
             iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
+            break;
+
+        case SWITCH_IN_CHECK_STATE_NEXT_BATTLER:
+            battleCtx->switchInBattlerIndex++;
+
+            if (battleCtx->switchInBattlerIndex < maxBattlers) {
+                battleCtx->switchInCheckState = SWITCH_IN_CHECK_STATE_TRACE;
+            } else {
+                battleCtx->switchInBattlerIndex = 0;
+                battleCtx->switchInCheckState++;
+            }
             break;
 
         case SWITCH_IN_CHECK_STATE_ROOM_SERVICE:
@@ -5542,6 +5536,29 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
             } else {
                 battleCtx->switchInCheckState++;
             }
+            break;
+
+        case SWITCH_IN_CHECK_STATE_COSTAR:
+            while ((battler = GetNextBattlerInOrder(battleCtx, maxBattlers, &iterIndex, battlerSkillSwapper)) != BATTLER_NONE) {
+                if (battleCtx->skillSwapPending &&
+                    battler != battlerSkillSwapper) {
+                    continue;
+                }
+                if (battleCtx->battleMons[battler].costarAnnounced == FALSE
+                    && battleCtx->battleMons[battler].curHP
+                    && Battler_Ability(battleCtx, battler) == ABILITY_COSTAR) {
+                    battleCtx->battleMons[battler].costarAnnounced = TRUE;
+                    battleCtx->msgBattlerTemp = battler;
+                    subscript = subscript_costar;
+                    result = TRUE;
+                    break;
+                }
+            }
+
+            if (battler == BATTLER_NONE) {
+                battleCtx->switchInCheckState++;
+            }
+            iterIndex = (battlerSkillSwapper != BATTLER_NONE) ? -1 : 0;
             break;
 
         case SWITCH_IN_CHECK_STATE_AMULET_COIN:
