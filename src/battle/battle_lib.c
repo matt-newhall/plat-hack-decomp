@@ -6695,7 +6695,6 @@ BOOL BattleSystem_TriggerThroatSpray(BattleSystem *battleSys, BattleContext *bat
         && Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_RAISE_SP_ATK_SOUND_MOVE
         && battleCtx->battleMons[battler].curHP
         && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
-        && BattleSystem_SheerForceBoostsMove(battleCtx, battler, battleCtx->moveCur) == FALSE
         && Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_SP_ATTACK)
         && AnyOpposingMonsLeft(battleSys, battler)) {
         battleCtx->selfTurnFlags[battler].throatSprayPending = FALSE;
