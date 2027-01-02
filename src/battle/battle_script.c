@@ -14477,6 +14477,9 @@ static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext 
     BOOL droppedToHalf = DEFENDING_MON.curHP <= halfHP
         && DEFENDING_MON.curHP - battleCtx->hpCalcTemp > halfHP;
     int targetAbility = Battler_Ability(battleCtx, battleCtx->defender);
+    int moveType = battleCtx->futureSightStandIn
+        ? CURRENT_MOVE_DATA.type
+        : Battler_MoveType(battleCtx, battleCtx->attacker, battleCtx->moveCur);
 
     battleCtx->sideEffectType = SIDE_EFFECT_TYPE_ABILITY;
     battleCtx->sideEffectMon = battleCtx->defender;
@@ -14499,6 +14502,10 @@ static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext 
         return FALSE;
     } else if (targetAbility == ABILITY_ANGER_SHELL && droppedToHalf) {
         battleCtx->scriptTemp = subscript_anger_shell;
+        return FALSE;
+    } else if (targetAbility == ABILITY_COLOR_CHANGE && !MON_HAS_TYPE(battleCtx->defender, moveType)) {
+        battleCtx->msgTemp = moveType;
+        battleCtx->scriptTemp = subscript_color_change;
         return FALSE;
     }
 
