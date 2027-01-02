@@ -3802,10 +3802,12 @@ BOOL BattleSystem_TriggerPickpocket(BattleSystem *battleSys, BattleContext *batt
             && Battler_Ability(battleCtx, battler) == ABILITY_PICKPOCKET
             && Battler_SubstituteWasHit(battleCtx, battler) == FALSE
             && ((flags->physicalDamageTaken && flags->physicalDamageLastAttacker == attacker)
-                || (flags->specialDamageTaken && flags->specialDamageLastAttacker == attacker))
+                || (flags->specialDamageTaken && flags->specialDamageLastAttacker == attacker)
+                || flags->enduredHit)
             && Battler_CanTakeItem(battleSys, battleCtx, battler, attacker) == TAKE_ITEM_ALLOWED) {
             flags->physicalDamageTaken = 0;
             flags->specialDamageTaken = 0;
+            flags->enduredHit = FALSE;
             battleCtx->msgBattlerTemp = battler;
             return TRUE;
         }

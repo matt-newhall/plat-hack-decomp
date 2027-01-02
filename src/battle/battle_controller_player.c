@@ -3861,6 +3861,7 @@ static void BattleControllerPlayer_UpdateHP(BattleSystem *battleSys, BattleConte
         if ((DEFENDER_TURN_FLAGS.enduring || sturdy || DEFENDER_SELF_TURN_FLAGS.focusItemActivated)
             && DEFENDING_MON.curHP + battleCtx->damage <= 0) {
             battleCtx->damage = (DEFENDING_MON.curHP - 1) * -1;
+            DEFENDER_SELF_TURN_FLAGS.enduredHit = TRUE;
 
             if (DEFENDER_TURN_FLAGS.enduring || sturdy) {
                 battleCtx->moveStatusFlags |= MOVE_STATUS_ENDURED;
@@ -5738,7 +5739,8 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                 int defenderPartner = BattleSystem_GetPartner(battleSys, battleCtx->defender);
                 if (battleCtx->battleMons[defenderPartner].curHP
                     && Battler_HeldItemEffect(battleCtx, defenderPartner) == HOLD_EFFECT_RED_CARD
-                    && (battleCtx->selfTurnFlags[defenderPartner].physicalDamageTaken || battleCtx->selfTurnFlags[defenderPartner].specialDamageTaken)
+                    && (battleCtx->selfTurnFlags[defenderPartner].physicalDamageTaken || battleCtx->selfTurnFlags[defenderPartner].specialDamageTaken
+                        || battleCtx->selfTurnFlags[defenderPartner].enduredHit)
                     && BattleSystem_CompareBattlerSpeed(battleSys, battleCtx, battleCtx->defender, defenderPartner, TRUE) == COMPARE_SPEED_SLOWER) {
                     battleCtx->defender = defenderPartner;
                 }
@@ -5753,7 +5755,7 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                 && DEFENDING_MON.curHP
                 && ATTACKING_MON.curHP
                 && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken
-                    || battleCtx->moveStatusFlags & (MOVE_STATUS_ENDURED | MOVE_STATUS_ENDURED_ITEM))
+                    || DEFENDER_SELF_TURN_FLAGS.enduredHit)
                 && (battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN) == FALSE
                 && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
 
@@ -5976,7 +5978,8 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
                     if (battleCtx->battleMons[i].curHP
                         && Battler_HeldItemEffect(battleCtx, i) == HOLD_EFFECT_EJECT_BUTTON
                         && Battler_SubstituteWasHit(battleCtx, i) == FALSE
-                        && (battleCtx->selfTurnFlags[i].physicalDamageTaken || battleCtx->selfTurnFlags[i].specialDamageTaken)) {
+                        && (battleCtx->selfTurnFlags[i].physicalDamageTaken || battleCtx->selfTurnFlags[i].specialDamageTaken
+                            || battleCtx->selfTurnFlags[i].enduredHit)) {
                         if (fastestButtonMon == BATTLER_NONE
                             || BattleSystem_CompareBattlerSpeed(battleSys, battleCtx, fastestButtonMon, i, TRUE) == COMPARE_SPEED_SLOWER) {
                             fastestButtonMon = i;
