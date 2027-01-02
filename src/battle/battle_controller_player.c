@@ -2552,7 +2552,9 @@ static BOOL BattleControllerPlayer_HasNoTarget(BattleSystem *battleSys, BattleCo
  */
 static int BattleControllerPlayer_CheckTypeChart(BattleSystem *battleSys, BattleContext *battleCtx)
 {
-    if ((CURRENT_MOVE_DATA.range != RANGE_USER
+    BOOL isReleasingBide = battleCtx->moveCur == MOVE_BIDE && (battleCtx->battleStatusMask & SYSCTL_LAST_OF_MULTI_TURN);
+
+    if (((CURRENT_MOVE_DATA.range != RANGE_USER || isReleasingBide)
             && CURRENT_MOVE_DATA.range != RANGE_USER_SIDE
             && CURRENT_MOVE_DATA.power
             && (battleCtx->battleStatusMask & SYSCTL_IGNORE_IMMUNITIES) == FALSE
