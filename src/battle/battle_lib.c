@@ -698,6 +698,7 @@ void BattleMon_Set(BattleContext *battleCtx, int battler, enum BattleMonParam pa
 
     case BATTLEMON_ABILITY:
         mon->ability = *(u8 *)buf;
+        mon->moveEffectsData.flashFire = FALSE;
         break;
 
     case BATTLEMON_TYPE_1:
@@ -9608,7 +9609,9 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         }
     }
 
-    if (BattleMon_Get(battleCtx, attacker, BATTLEMON_FLASH_FIRE, NULL) && moveType == TYPE_FIRE) {
+    if (Battler_Ability(battleCtx, attacker) == ABILITY_FLASH_FIRE
+        && BattleMon_Get(battleCtx, attacker, BATTLEMON_FLASH_FIRE, NULL)
+        && moveType == TYPE_FIRE) {
         offenseMod = ChainModifier(offenseMod, MODIFIER_1_5);
     }
 

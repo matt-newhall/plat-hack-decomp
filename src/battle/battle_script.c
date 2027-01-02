@@ -5581,6 +5581,7 @@ static BOOL BtlCmd_Transform(BattleSystem *battleSys, BattleContext *battleCtx)
     ATTACKING_MON.moveEffectsData.transformedGender = DEFENDING_MON.gender;
     ATTACKING_MON.moveEffectsData.mimickedMoveSlot = 0;
     ATTACKING_MON.moveEffectsData.lastResortCount = 0;
+    ATTACKING_MON.moveEffectsData.flashFire = FALSE;
 
     u8 *attackerData = (u8 *)&ATTACKING_MON;
     u8 *defenderData = (u8 *)&DEFENDING_MON;

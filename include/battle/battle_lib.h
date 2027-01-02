@@ -151,7 +151,8 @@ void BattleIO_ClearBuffer(BattleContext *battleCtx, int battler);
 int BattleMon_Get(BattleContext *battleCtx, int battler, enum BattleMonParam paramID, void *buf);
 
 /**
- * @brief Set a data field value for a given battler.
+ * @brief Set a data field value for a given battler. Setting the ability also
+ * clears an activated Flash Fire.
  *
  * @param battleCtx
  * @param battler       The requested battler
