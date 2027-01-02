@@ -7396,7 +7396,9 @@ BOOL BattleSystem_TriggerHeldItemOnHit(BattleSystem *battleSys, BattleContext *b
         break;
 
     case HOLD_EFFECT_HP_RESTORE_SE:
-        if (DEFENDING_MON.curHP && (battleCtx->moveStatusFlags & MOVE_STATUS_SUPER_EFFECTIVE)) {
+        if (DEFENDING_MON.curHP
+            && DEFENDING_MON.moveEffectsData.healBlockTurns == 0
+            && (battleCtx->moveStatusFlags & MOVE_STATUS_SUPER_EFFECTIVE)) {
             battleCtx->hpCalcTemp = BattleSystem_Divide(DEFENDING_MON.maxHP, itemPower);
             *subscript = subscript_held_item_hp_restore;
             battleCtx->msgBattlerTemp = battleCtx->defender;
