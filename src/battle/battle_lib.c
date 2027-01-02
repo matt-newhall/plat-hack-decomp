@@ -7328,11 +7328,13 @@ BOOL BattleSystem_TriggerHeldItemOnHit(BattleSystem *battleSys, BattleContext *b
         return result;
     }
 
-    if (Battler_SubstituteWasHit(battleCtx, battleCtx->defender) == TRUE) {
+    int itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->defender);
+    BOOL substituteHit = Battler_SubstituteWasHit(battleCtx, battleCtx->defender);
+
+    if (substituteHit && itemEffect != HOLD_EFFECT_LEVITATE_POP_ON_HIT) {
         return result;
     }
 
-    int itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->defender);
     int itemPower = Battler_HeldItemPower(battleCtx, battleCtx->defender, 0);
     int side = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
 
@@ -7442,7 +7444,7 @@ BOOL BattleSystem_TriggerHeldItemOnHit(BattleSystem *battleSys, BattleContext *b
         break;
 
     case HOLD_EFFECT_LEVITATE_POP_ON_HIT:
-        if (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken
+        if (substituteHit || DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken
                 || battleCtx->moveStatusFlags & (MOVE_STATUS_ENDURED | MOVE_STATUS_ENDURED_ITEM)) {
             battleCtx->msgBattlerTemp = battleCtx->defender;
             battleCtx->msgItemTemp = battleCtx->battleMons[battleCtx->defender].heldItem;
