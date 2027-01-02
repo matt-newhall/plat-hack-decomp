@@ -5612,46 +5612,6 @@ static BOOL BattleControllerPlayer_ToggleSemiInvulnMons(BattleSystem *battleSys,
     return result;
 }
 
-/**
- * @brief Find the battler whose Pickpocket steals the attacker's item after the
- * current move.
- *
- * @param battleSys
- * @param battleCtx
- * @param sheerForce Whether the attacker's Sheer Force boosted the move
- * @return The stealing battler, or BATTLER_NONE if Pickpocket does not activate.
- */
-static int BattleControllerPlayer_PickpocketThief(BattleSystem *battleSys, BattleContext *battleCtx, BOOL sheerForce)
-{
-    int attacker = battleCtx->attacker;
-
-    if (attacker == BATTLER_NONE
-        || sheerForce
-        || (battleCtx->battleStatusMask2 & (SYSCTL_RED_CARD_SWITCHED | SYSCTL_UTURN_ACTIVE))
-        || Move_MakesContact(battleCtx, attacker, battleCtx->moveCur) == FALSE) {
-        return BATTLER_NONE;
-    }
-
-    int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
-
-    for (int i = 0; i < maxBattlers; i++) {
-        int battler = battleCtx->monSpeedOrder[i];
-        SelfTurnFlags *flags = &battleCtx->selfTurnFlags[battler];
-
-        if (battler != attacker
-            && battleCtx->battleMons[battler].curHP
-            && Battler_Ability(battleCtx, battler) == ABILITY_PICKPOCKET
-            && Battler_SubstituteWasHit(battleCtx, battler) == FALSE
-            && ((flags->physicalDamageTaken && flags->physicalDamageLastAttacker == attacker)
-                || (flags->specialDamageTaken && flags->specialDamageLastAttacker == attacker))
-            && Battler_CanTakeItem(battleSys, battleCtx, battler, attacker) == TAKE_ITEM_ALLOWED) {
-            return battler;
-        }
-    }
-
-    return BATTLER_NONE;
-}
-
 enum AfterMoveHitState {
     AFTER_MOVE_HIT_START = 0,
 
@@ -5681,8 +5641,8 @@ enum AfterMoveHitState {
  * - wearing off the stockpile after Spit Up, even if it did not hit
  * - granting Shell Bell HP restoration
  * - deducting HP due to Life Orb
- * - Pickpocket stealing the attacker's item; the thief's damage taken flags are
- *   cleared so that a stolen Eject Button does not activate off the same hit
+ * - Pickpocket stealing the attacker's item, unless Red Card forced the attacker
+ *   out, in which case the Red Card script has already handled it
  * - Throat Spray, once the sound move has struck all of its targets
  * - Ice Spinner removing terrain, once the user has survived Life Orb and was
  *   not forced out by Red Card
@@ -5882,14 +5842,8 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
             battleCtx->afterMoveHitCheckState++;
             break;
 
-        case AFTER_MOVE_HIT_STATE_PICKPOCKET: {
-            int thief = BattleControllerPlayer_PickpocketThief(battleSys, battleCtx, sheerForce);
-
-            if (thief != BATTLER_NONE) {
-                battleCtx->selfTurnFlags[thief].physicalDamageTaken = 0;
-                battleCtx->selfTurnFlags[thief].specialDamageTaken = 0;
-                battleCtx->msgBattlerTemp = thief;
-
+        case AFTER_MOVE_HIT_STATE_PICKPOCKET:
+            if (BattleSystem_TriggerPickpocket(battleSys, battleCtx) == TRUE) {
                 LOAD_SUBSEQ(subscript_pickpocket);
                 battleCtx->commandNext = battleCtx->command;
                 battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
@@ -5899,7 +5853,6 @@ static BOOL BattleControllerPlayer_TriggerAfterMoveHitEffects(BattleSystem *batt
 
             battleCtx->afterMoveHitCheckState++;
             break;
-        }
 
         case AFTER_MOVE_HIT_STATE_THROAT_SPRAY:
             for (int i = 0; i < maxBattlers; i++) {

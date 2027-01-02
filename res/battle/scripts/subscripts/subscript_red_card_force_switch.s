@@ -35,6 +35,10 @@ _neutralizing_gas_wearoff_loop:
     GoTo _neutralizing_gas_wearoff_loop
 
 _do_switch:
+    TryPickpocket _pickpocket_done
+    CallFromVar BTLVAR_SCRIPT_TEMP
+
+_pickpocket_done:
     TryRestoreStatusOnSwitch BTLSCR_ATTACKER, _natural_cure_done
     UpdateMonData OPCODE_SET, BTLSCR_ATTACKER, BATTLEMON_STATUS, MON_CONDITION_NONE
 

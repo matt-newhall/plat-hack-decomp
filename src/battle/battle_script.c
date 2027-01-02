@@ -359,6 +359,7 @@ static BOOL BtlCmd_TryPendingHealingWish(BattleSystem *battleSys, BattleContext 
 static BOOL BtlCmd_PrepareFutureSight(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_FinishFutureSight(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_TryPickpocket(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_ShowAbilityPopupPair(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CalcStrengthSapHeal(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryIncinerate(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -14504,6 +14505,34 @@ static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext 
     }
 
     BattleScript_Iter(battleCtx, jumpIfNone);
+
+    return FALSE;
+}
+
+/**
+ * @brief Check for a Pokemon stealing the attacker's item with Pickpocket.
+ *
+ * Inputs:
+ * 1. The jump-distance if nothing is stolen.
+ *
+ * Side effects:
+ * - battleCtx->scriptTemp is set to the subroutine sequence to execute for the
+ * theft.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_TryPickpocket(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int jumpIfNone = BattleScript_Read(battleCtx);
+
+    if (BattleSystem_TriggerPickpocket(battleSys, battleCtx) == TRUE) {
+        battleCtx->scriptTemp = subscript_pickpocket;
+    } else {
+        BattleScript_Iter(battleCtx, jumpIfNone);
+    }
 
     return FALSE;
 }

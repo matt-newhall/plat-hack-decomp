@@ -3786,6 +3786,40 @@ enum TakeItemResult Battler_CanTakeItem(BattleSystem *battleSys, BattleContext *
     return TAKE_ITEM_ALLOWED;
 }
 
+BOOL BattleSystem_TriggerPickpocket(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    int attacker = battleCtx->attacker;
+
+    if (attacker == BATTLER_NONE
+        || BattleSystem_SheerForceBoostsMove(battleCtx, attacker, battleCtx->moveCur)
+        || (battleCtx->battleStatusMask2 & (SYSCTL_RED_CARD_SWITCHED | SYSCTL_UTURN_ACTIVE))
+        || Move_MakesContact(battleCtx, attacker, battleCtx->moveCur) == FALSE) {
+        return FALSE;
+    }
+
+    int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
+
+    for (int i = 0; i < maxBattlers; i++) {
+        int battler = battleCtx->monSpeedOrder[i];
+        SelfTurnFlags *flags = &battleCtx->selfTurnFlags[battler];
+
+        if (battler != attacker
+            && battleCtx->battleMons[battler].curHP
+            && Battler_Ability(battleCtx, battler) == ABILITY_PICKPOCKET
+            && Battler_SubstituteWasHit(battleCtx, battler) == FALSE
+            && ((flags->physicalDamageTaken && flags->physicalDamageLastAttacker == attacker)
+                || (flags->specialDamageTaken && flags->specialDamageLastAttacker == attacker))
+            && Battler_CanTakeItem(battleSys, battleCtx, battler, attacker) == TAKE_ITEM_ALLOWED) {
+            flags->physicalDamageTaken = 0;
+            flags->specialDamageTaken = 0;
+            battleCtx->msgBattlerTemp = battler;
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
 BOOL BattleSystem_NotHoldingMail(BattleContext *battleCtx, int battler)
 {
     return Item_IsMail(battleCtx->battleMons[battler].heldItem) == FALSE;

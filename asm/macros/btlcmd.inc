@@ -1489,6 +1489,11 @@
     .long (\jump_if_none-.) / 4 - 1
     .endm
 
+    .macro TryPickpocket jump_if_none:req
+    .long BTLCMD_TRYPICKPOCKET
+    .long (\jump_if_none-.) / 4 - 1
+    .endm
+
     .text
     .globl _start
 _start:

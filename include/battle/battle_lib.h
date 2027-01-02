@@ -775,6 +775,19 @@ enum TakeItemResult {
 enum TakeItemResult Battler_CanTakeItem(BattleSystem *battleSys, BattleContext *battleCtx, int thief, int victim);
 
 /**
+ * @brief Check if Pickpocket steals the attacker's item after the current move.
+ *
+ * The thief's damage taken flags are cleared so that a stolen Eject Button does
+ * not activate off the same hit.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return TRUE if Pickpocket activates, with msgBattlerTemp set to the thief;
+ * FALSE otherwise.
+ */
+BOOL BattleSystem_TriggerPickpocket(BattleSystem *battleSys, BattleContext *battleCtx);
+
+/**
  * @brief Check if a battler is *not* holding Mail.
  *
  * @param battleCtx
