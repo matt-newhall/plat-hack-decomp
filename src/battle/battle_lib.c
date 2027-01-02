@@ -4973,7 +4973,6 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
 
                 if (battleCtx->msgDefender != BATTLER_NONE
                     && battleCtx->battleMons[battler].curHP
-                    && battleCtx->battleMons[battler].heldItem != ITEM_GRISEOUS_ORB
                     && battleCtx->battleMons[battleCtx->msgDefender].curHP
                     && Battler_Ability(battleCtx, battler) == ABILITY_TRACE) {
                     battleCtx->msgBattlerTemp = battler;
