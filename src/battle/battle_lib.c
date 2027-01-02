@@ -6983,7 +6983,7 @@ BOOL BattleSystem_TriggerHeldItemOnStatus(BattleSystem *battleSys, BattleContext
                 || battleCtx->battleMons[battler].moveEffectsData.healBlockTurns
                 || battleCtx->battleMons[battler].moveEffectsData.encoredTurns
                 || battleCtx->battleMons[battler].moveEffectsData.disabledMove) {
-                subscript = subscript_held_item_heal_infatuation;
+                *subscript = subscript_held_item_heal_infatuation;
                 result = TRUE;
             }
             break;
