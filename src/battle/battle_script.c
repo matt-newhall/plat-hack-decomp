@@ -9824,13 +9824,9 @@ static BOOL BtlCmd_RemoveItem(BattleSystem *battleSys, BattleContext *battleCtx)
     int inBattler = BattleScript_Read(battleCtx);
 
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
-    int moveEffect = battleCtx->aiContext.moveTable[battleCtx->moveCur].effect;
+    int partySlot = battleCtx->selectedPartySlot[battler];
 
-    // Don't recycle items lost to Pluck/Bug Bite
-    if (moveEffect != BATTLE_EFFECT_EAT_BERRY) {
-        int partySlot = battleCtx->selectedPartySlot[battler];
-        battleCtx->recycleItem[battler][partySlot] = battleCtx->battleMons[battler].heldItem;
-    }
+    battleCtx->recycleItem[battler][partySlot] = battleCtx->battleMons[battler].heldItem;
     battleCtx->battleMons[battler].heldItem = ITEM_NONE;
 
     BattleMon_CopyToParty(battleSys, battleCtx, battler);
