@@ -10113,7 +10113,7 @@ static BOOL BtlCmd_CheckSleepAbilityImmunity(BattleSystem *battleSys, BattleCont
 
     if (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_DOUBLES) {
         int partner = BattleSystem_GetPartner(battleSys, battler);
-        if (Battler_Ability(battleCtx, partner) == ABILITY_SWEET_VEIL) {
+        if (Battler_Ability(battleCtx, partner) == ABILITY_SWEET_VEIL && battleCtx->battleMons[partner].curHP) {
             BattleScript_Iter(battleCtx, jumpImmune);
             return FALSE;
         }

@@ -2423,7 +2423,7 @@ static int BattleControllerPlayer_CheckObedience(BattleSystem *battleSys, Battle
         && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_SWEET_VEIL
         && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_INSOMNIA
         && !(partner != BATTLER_NONE
-            && (battleCtx->battlersSwitchingMask & FlagIndex(partner)) == FALSE
+            && battleCtx->battleMons[partner].curHP
             && Battler_IgnorableAbility(battleCtx, battleCtx->attacker, partner, ABILITY_SWEET_VEIL) == TRUE)
         && (battleCtx->fieldConditionsMask & FIELD_CONDITION_UPROAR) == FALSE) {
         *nextSeq = subscript_disobey_sleep;

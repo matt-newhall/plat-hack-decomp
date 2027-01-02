@@ -10414,7 +10414,7 @@ BOOL BattleSystem_CanSnatchRestSwallow(BattleSystem *battleSys, BattleContext *b
         if (battleType & BATTLE_TYPE_DOUBLES) {
             int partner = BattleSystem_GetPartner(battleSys, battler);
 
-            if ((battleCtx->battlersSwitchingMask & FlagIndex(partner)) == FALSE) {
+            if (battleCtx->battleMons[partner].curHP) {
                 if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, partner, ABILITY_SWEET_VEIL) == TRUE) {
                     return FALSE;
                 }
