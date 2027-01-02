@@ -3093,7 +3093,6 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                         Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_INFILTRATOR
                         && (
                             battleCtx->sideEffectType == SIDE_EFFECT_TYPE_DIRECT
-                            || battleCtx->sideEffectType == SIDE_EFFECT_TYPE_MOVE_EFFECT
                             || battleCtx->sideEffectType == SIDE_EFFECT_TYPE_INDIRECT
                         )
                     ))) {
@@ -3150,6 +3149,8 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
                     && battleCtx->sideEffectType == SIDE_EFFECT_TYPE_INDIRECT) {
                     result = 1;
                 } else if (battleCtx->battleMons[battleCtx->sideEffectMon].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE
+                    && battleCtx->sideEffectType != SIDE_EFFECT_TYPE_ABILITY
+                    && battleCtx->sideEffectType != SIDE_EFFECT_TYPE_MOVE_EFFECT
                     && !(BattleSystem_IsSoundMove(battleCtx->moveCur) || battleCtx->moveCur == MOVE_PLAY_NICE)
                     && (battleCtx->sideEffectType == SIDE_EFFECT_TYPE_STICKY_WEB || Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_INFILTRATOR)) {
                     result = 2;
