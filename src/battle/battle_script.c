@@ -3068,7 +3068,9 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
             }
 
             if (battleCtx->sideEffectType == SIDE_EFFECT_TYPE_HELD_ITEM) {
-                battleCtx->msgBuffer.id = BattleStrings_Text_TheItemRaisedPokemonsStat_Ally; // "The {0} raised {1}'s {2}!"
+                battleCtx->msgBuffer.id = stageChange == 1
+                    ? BattleStrings_Text_TheItemRaisedPokemonsStat_Ally
+                    : BattleStrings_Text_TheItemSharplyRaisedPokemonsStat_Ally;
                 battleCtx->msgBuffer.tags = TAG_NICKNAME_ITEM_STAT;
                 battleCtx->msgBuffer.params[0] = BattleSystem_NicknameTag(battleCtx, battleCtx->sideEffectMon);
                 battleCtx->msgBuffer.params[1] = battleCtx->msgItemTemp;
@@ -3090,7 +3092,7 @@ static BOOL BtlCmd_ChangeStatStage(BattleSystem *battleSys, BattleContext *battl
         }
     } else {
         if ((battleCtx->sideEffectFlags & MOVE_SIDE_EFFECT_CANNOT_PREVENT) == FALSE) {
-            if (battleCtx->attacker != battleCtx->sideEffectMon) {
+            if (battleCtx->attacker != battleCtx->sideEffectMon && battleCtx->sideEffectType != SIDE_EFFECT_TYPE_HELD_ITEM) {
                 if (battleCtx->sideConditions[BattleSystem_GetBattlerSide(battleSys, battleCtx->sideEffectMon)].mistTurns
                     && (!(
                         Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_INFILTRATOR

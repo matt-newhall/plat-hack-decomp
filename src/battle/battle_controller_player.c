@@ -4350,8 +4350,12 @@ static void BattleControllerPlayer_AfterMoveEffects(BattleSystem *battleSys, Bat
 
                 battleCtx->afterMoveEffectTemp++;
 
-                if (Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_LOWER_SPEED_IN_TRICK_ROOM
-                    && battleCtx->battleMons[battler].statBoosts[BATTLE_STAT_SPEED] > MIN_STAT_STAGE) {
+                int speedStage = battleCtx->battleMons[battler].statBoosts[BATTLE_STAT_SPEED];
+                BOOL canChangeSpeed = Battler_Ability(battleCtx, battler) == ABILITY_CONTRARY
+                    ? speedStage < MAX_STAT_STAGE
+                    : speedStage > MIN_STAT_STAGE;
+
+                if (Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_LOWER_SPEED_IN_TRICK_ROOM && canChangeSpeed) {
                     battleCtx->sideEffectMon = battler;
                     battleCtx->msgBattlerTemp = battler;
                     battleCtx->msgItemTemp = Battler_HeldItem(battleCtx, battler);
