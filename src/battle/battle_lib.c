@@ -9597,15 +9597,23 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         }
 
         if ((fieldConditions & FIELD_CONDITION_SUNNY)
-            && Battler_Ability(battleCtx, attacker) != ABILITY_MOLD_BREAKER
-            && BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, attacker, ABILITY_FLOWER_GIFT)) {
-            attackMod = ChainModifier(attackMod, MODIFIER_1_5);
-        }
+            && Battler_Ability(battleCtx, attacker) != ABILITY_MOLD_BREAKER) {
+            for (int i = 0; i < BattleSystem_GetMaxBattlers(battleSys); i++) {
+                if (battleCtx->battleMons[i].curHP == 0
+                    || battleCtx->battleMons[i].species != SPECIES_CHERRIM
+                    || battleCtx->battleMons[i].formNum != CHERRIM_FORM_SUNSHINE
+                    || Battler_Ability(battleCtx, i) != ABILITY_FLOWER_GIFT) {
+                    continue;
+                }
 
-        if ((fieldConditions & FIELD_CONDITION_SUNNY)
-            && Battler_Ability(battleCtx, attacker) != ABILITY_MOLD_BREAKER
-            && BattleSystem_CountAbility(battleSys, battleCtx, COUNT_ALIVE_BATTLERS_OUR_SIDE, defender, ABILITY_FLOWER_GIFT)) {
-            spDefenseMod = ChainModifier(spDefenseMod, MODIFIER_1_5);
+                if (BattleSystem_GetBattlerSide(battleSys, i) == BattleSystem_GetBattlerSide(battleSys, attacker)) {
+                    attackMod = ChainModifier(attackMod, MODIFIER_1_5);
+                }
+
+                if (BattleSystem_GetBattlerSide(battleSys, i) == BattleSystem_GetBattlerSide(battleSys, defender)) {
+                    spDefenseMod = ChainModifier(spDefenseMod, MODIFIER_1_5);
+                }
+            }
         }
     }
 
