@@ -1484,6 +1484,11 @@
     .long BTLCMD_FINISHFUTURESIGHT
     .endm
 
+    .macro TryFutureSightAbility jump_if_none
+    .long BTLCMD_TRYFUTURESIGHTABILITY
+    .long (\jump_if_none-.) / 4 - 1
+    .endm
+
     .text
     .globl _start
 _start:

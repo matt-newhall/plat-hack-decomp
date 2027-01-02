@@ -32,7 +32,9 @@ _substitute_broken:
 
 _substitute_hit:
     Call BATTLE_SUBSCRIPT_HIT_SUBSTITUTE
-    GoTo _messages
+    Call BATTLE_SUBSCRIPT_CRITICAL_HIT
+    Call BATTLE_SUBSCRIPT_MOVE_FOLLOWUP_MESSAGE
+    End
 
 _hit:
     CheckHoldOnWith1HP BTLSCR_MSG_TEMP
@@ -49,6 +51,14 @@ _hit:
 _messages:
     Call BATTLE_SUBSCRIPT_CRITICAL_HIT
     Call BATTLE_SUBSCRIPT_MOVE_FOLLOWUP_MESSAGE
+    CompareMonDataToValue OPCODE_NEQ, BTLSCR_DEFENDER, BATTLEMON_CUR_HP, 0, _ability
+    Call BATTLE_SUBSCRIPT_FAINT_MON
+
+_ability:
+    TryFutureSightAbility _end
+    CallFromVar BTLVAR_SCRIPT_TEMP
+
+_end:
     End
 
 _no_effect:

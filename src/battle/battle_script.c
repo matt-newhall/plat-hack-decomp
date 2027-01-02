@@ -358,6 +358,7 @@ static BOOL BtlCmd_SetHealingWishPending(BattleSystem *battleSys, BattleContext 
 static BOOL BtlCmd_TryPendingHealingWish(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_PrepareFutureSight(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_FinishFutureSight(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_ShowAbilityPopupPair(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CalcStrengthSapHeal(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryIncinerate(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -14449,8 +14450,60 @@ static BOOL BtlCmd_FinishFutureSight(BattleSystem *battleSys, BattleContext *bat
 
     if (battleCtx->futureSightStandIn) {
         battleCtx->battleMons[battleCtx->attacker] = battleCtx->futureSightSavedMon;
-        battleCtx->futureSightStandIn = FALSE;
     }
+
+    return FALSE;
+}
+
+/**
+ * @brief Check for an ability triggered by a Future Sight or Doom Desire hit.
+ *
+ * Inputs:
+ * 1. The jump-distance if no ability is triggered.
+ *
+ * Side effects:
+ * - battleCtx->scriptTemp is set to the subroutine sequence to execute for the
+ * triggered ability.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int jumpIfNone = BattleScript_Read(battleCtx);
+
+    int halfHP = DEFENDING_MON.maxHP / 2;
+    BOOL droppedToHalf = DEFENDING_MON.curHP <= halfHP
+        && DEFENDING_MON.curHP - battleCtx->hpCalcTemp > halfHP;
+    int targetAbility = Battler_Ability(battleCtx, battleCtx->defender);
+
+    battleCtx->sideEffectType = SIDE_EFFECT_TYPE_ABILITY;
+    battleCtx->sideEffectMon = battleCtx->defender;
+    battleCtx->msgBattlerTemp = battleCtx->defender;
+
+    if (DEFENDING_MON.curHP == 0) {
+        if (battleCtx->futureSightStandIn == FALSE
+            && Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_MOXIE) {
+            battleCtx->sideEffectMon = battleCtx->attacker;
+            battleCtx->sideEffectParam = MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE;
+            battleCtx->scriptTemp = subscript_ability_stat_boost;
+            return FALSE;
+        }
+    } else if (targetAbility == ABILITY_STAMINA) {
+        battleCtx->sideEffectParam = MOVE_SUBSCRIPT_PTR_DEFENSE_UP_1_STAGE;
+        battleCtx->scriptTemp = subscript_ability_stat_boost;
+        return FALSE;
+    } else if (targetAbility == ABILITY_ELECTROMORPHOSIS) {
+        battleCtx->scriptTemp = subscript_electromorphosis;
+        return FALSE;
+    } else if (targetAbility == ABILITY_ANGER_SHELL && droppedToHalf) {
+        battleCtx->scriptTemp = subscript_anger_shell;
+        return FALSE;
+    }
+
+    BattleScript_Iter(battleCtx, jumpIfNone);
 
     return FALSE;
 }

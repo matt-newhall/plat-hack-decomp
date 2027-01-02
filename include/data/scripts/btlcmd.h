@@ -278,6 +278,7 @@ ScriptCommand(BTLCMD_CALCSTRENGTHSAPHEAL,                 BtlCmd_CalcStrengthSap
 ScriptCommand(BTLCMD_TRYINCINERATE,                       BtlCmd_TryIncinerate)
 ScriptCommand(BTLCMD_CHECKGROUNDED,                       BtlCmd_CheckGrounded)
 ScriptCommand(BTLCMD_GETNEXTHAZARD,                       BtlCmd_GetNextHazard)
+ScriptCommand(BTLCMD_TRYFUTURESIGHTABILITY,               BtlCmd_TryFutureSightAbility)
 
 // clang-format on
 
