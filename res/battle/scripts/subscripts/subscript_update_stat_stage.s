@@ -2,16 +2,14 @@
 
 
 _000:
-    ChangeStatStage _041, _059, _060
     CompareVarToValue OPCODE_NEQ, BTLVAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_DIRECT, _010
-    PrintAttackMessage
-    Wait
-
-_010:
-    CompareVarToValue OPCODE_NEQ, BTLVAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_DIRECT, _018
     CheckPowderImmunity BTLSCR_DEFENDER, _061, _overcoat_popup
 
-_016:
+_010:
+    ChangeStatStage _041, _059, _060
+    CompareVarToValue OPCODE_NEQ, BTLVAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_DIRECT, _018
+    PrintAttackMessage
+    Wait
     PlayMoveAnimation BTLSCR_ATTACKER
     Wait
 
@@ -56,10 +54,14 @@ _060:
     End
 
 _overcoat_popup:
+    PrintAttackMessage
+    Wait
     ShowAbilityPopupAuto BTLSCR_DEFENDER
     GoTo _061
 
 _061:
+    PrintAttackMessage
+    Wait
     WaitButtonABTime 30
     PrintMessage BattleStrings_Text_ItDoesntAffectPokemon_Ally, TAG_NICKNAME, BTLSCR_SIDE_EFFECT_MON
     Wait
