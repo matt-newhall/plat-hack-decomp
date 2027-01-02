@@ -9752,10 +9752,12 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
     u32 screenMask = MOVE_DATA(move).class == CLASS_PHYSICAL ? SIDE_CONDITION_PHYSICAL_WALL : SIDE_CONDITION_SPECIAL_WALL;
     BOOL behindScreen = (battleCtx->sideConditionsMask[defendingSide] & screenMask)
         || ((battleCtx->fieldConditionsMask & FIELD_CONDITION_AURORA_VEIL_PERM) && defendingSide == BATTLER_THEM);
+    BOOL infiltrates = Battler_Ability(battleCtx, attacker) == ABILITY_INFILTRATOR
+        && BattleSystem_GetBattlerSide(battleSys, attacker) != defendingSide;
 
     if (behindScreen
         && criticalMul == 1
-        && Battler_Ability(battleCtx, attacker) != ABILITY_INFILTRATOR
+        && infiltrates == FALSE
         && MOVE_DATA(move).effect != BATTLE_EFFECT_REMOVE_SCREENS) {
         damageMod = ChainModifier(damageMod, (battleType & BATTLE_TYPE_DOUBLES) ? MODIFIER_0_67 : MODIFIER_0_5);
     }
