@@ -2136,7 +2136,7 @@ void BattleSystem_CheckRedirectionAbilities(BattleSystem *battleSys, BattleConte
             }
         }
 
-        if (battler != battleCtx->defender) {
+        if (Battler_Ability(battleCtx, battleCtx->defender) != ABILITY_LIGHTNING_ROD) {
             battleCtx->selfTurnFlags[battler].lightningRodActivated = TRUE;
             battleCtx->defender = battler;
         }
@@ -2154,7 +2154,7 @@ void BattleSystem_CheckRedirectionAbilities(BattleSystem *battleSys, BattleConte
             }
         }
 
-        if (battler != battleCtx->defender) {
+        if (Battler_Ability(battleCtx, battleCtx->defender) != ABILITY_STORM_DRAIN) {
             battleCtx->selfTurnFlags[battler].stormDrainActivated = TRUE;
             battleCtx->defender = battler;
         }
