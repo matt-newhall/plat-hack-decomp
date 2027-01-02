@@ -2357,6 +2357,7 @@ void BattleContext_Init(BattleContext *battleCtx)
     battleCtx->multiHitNumHits = 0;
     battleCtx->battlerCounter = 0;
     battleCtx->spreadHitMask = 0;
+    battleCtx->micleBerryUser = BATTLER_NONE;
     battleCtx->multiHitLoop = 0;
     battleCtx->afterMoveMessageType = 0;
     battleCtx->multiHitCheckFlags = 0;

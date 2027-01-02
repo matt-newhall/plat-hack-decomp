@@ -263,6 +263,7 @@ struct BattleContext {
     u8 moveTargetsResolved;
     u8 moveTargetsAffected;
     u8 beatUpCounter;
+    u8 micleBerryUser;
 
     BOOL moveIsStolen;
     BOOL multiHitLoop;

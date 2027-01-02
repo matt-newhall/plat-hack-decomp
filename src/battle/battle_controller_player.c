@@ -2039,6 +2039,11 @@ static void BattleControllerPlayer_FightCommand(BattleSystem *battleSys, BattleC
     BOOL randomizeTarget = FALSE;
     battleCtx->attacker = battleCtx->battlerActionOrder[battleCtx->turnOrderCounter];
 
+    if (ATTACKING_MON.moveEffectsData.micleBerry) {
+        battleCtx->micleBerryUser = battleCtx->attacker;
+        ATTACKING_MON.moveEffectsData.micleBerry = FALSE;
+    }
+
     if (ATTACKER_TURN_FLAGS.struggling) {
         battleCtx->moveTemp = MOVE_STRUGGLE;
         randomizeTarget = TRUE;
@@ -3262,8 +3267,7 @@ static int BattleControllerPlayer_CheckMoveHitAccuracy(BattleSystem *battleSys, 
         hitRate = hitRate * (100 + itemPower) / 100;
     }
 
-    if (battleCtx->battleMons[attacker].moveEffectsData.micleBerry) {
-        battleCtx->battleMons[attacker].moveEffectsData.micleBerry = FALSE;
+    if (battleCtx->micleBerryUser == attacker) {
         hitRate = hitRate * 120 / 100;
     }
 
