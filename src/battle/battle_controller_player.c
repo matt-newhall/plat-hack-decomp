@@ -5507,6 +5507,10 @@ static BOOL BattleControllerPlayer_CriticalMessage(BattleSystem *battleSys, Batt
  * nothing happened!" message for Splash, "It's a one-hit KO!" for OHKO moves,
  * and the effectiveness-messages that display after a move hits.
  *
+ * A multi-hit move shows these after its last hit, except that a Focus Sash or
+ * Focus Band is announced (and the sash used up) on the hit it blocks. The
+ * effectiveness flags are cleared for that hit so their message isn't repeated.
+ *
  * @param battleSys
  * @param battleCtx
  * @return TRUE if the follow-up subroutine should be executed; FALSE otherwise.
@@ -5519,6 +5523,9 @@ static BOOL BattleControllerPlayer_FollowupMessage(BattleSystem *battleSys, Batt
             if (battleCtx->faintedMon != BATTLER_NONE
                 || battleCtx->multiHitCounter == 1
                 || (battleCtx->moveStatusFlags & MOVE_STATUS_MULTI_HIT_DISRUPTED)) {
+                result = TRUE;
+            } else if (battleCtx->moveStatusFlags & MOVE_STATUS_ENDURED_ITEM) {
+                battleCtx->moveStatusFlags &= ~(MOVE_STATUS_SUPER_EFFECTIVE | MOVE_STATUS_NOT_VERY_EFFECTIVE);
                 result = TRUE;
             }
         } else {
