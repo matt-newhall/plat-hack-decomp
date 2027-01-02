@@ -5850,9 +5850,7 @@ static BOOL BtlCmd_EndOfTurnWeatherEffect(BattleSystem *battleSys, BattleContext
             battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battler].maxHP * -1, 16);
         }
 
-        if (WEATHER_IS_SUN
-            && battleCtx->battleMons[battler].curHP
-            && (battleCtx->battleMons[battler].moveEffectsMask & MOVE_EFFECT_NO_WEATHER_DAMAGE) == FALSE) {
+        if (WEATHER_IS_SUN && battleCtx->battleMons[battler].curHP) {
             if (Battler_Ability(battleCtx, battler) == ABILITY_DRY_SKIN
                 || Battler_Ability(battleCtx, battler) == ABILITY_SOLAR_POWER) {
                 battleCtx->hpCalcTemp = BattleSystem_Divide(battleCtx->battleMons[battler].maxHP * -1, 8);
