@@ -76,7 +76,6 @@ static void BattleAI_ClearKnownMoves(BattleContext *battleCtx, u8 battler);
 static void BattleAI_ClearKnownAbility(BattleContext *battleCtx, u8 battler);
 static void BattleAI_ClearKnownItem(BattleContext *battleCtx, u8 battler);
 static int ChooseTraceTarget(BattleSystem *battleSys, BattleContext *battleCtx, int defender1, int defender2);
-static BOOL MoveCannotTriggerAnticipation(BattleContext *battleCtx, int move);
 static int CalcMoveType(BattleSystem *battleSys, BattleContext *battleCtx, int item, int move);
 
 static const Fraction sStatStageBoosts[];
@@ -5187,11 +5186,10 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
                                     effectiveness = 0;
                                     BattleSystem_GetTypeEffectivenessForAnticipation(battleSys, battleCtx, move, j, battler, &effectiveness);
 
-                                    if ((effectiveness & MOVE_STATUS_INEFFECTIVE) == FALSE
-                                        && MoveCannotTriggerAnticipation(battleCtx, move) == FALSE
-                                        && ((effectiveness & MOVE_STATUS_SUPER_EFFECTIVE)
-                                            || (MOVE_DATA(move).effect == BATTLE_EFFECT_ONE_HIT_KO
-                                                && battleCtx->battleMons[battler].level <= battleCtx->battleMons[j].level))) {
+                                    if (MOVE_DATA(move).effect == BATTLE_EFFECT_ONE_HIT_KO
+                                        || (MOVE_DATA(move).class != CLASS_STATUS
+                                            && (effectiveness & MOVE_STATUS_INEFFECTIVE) == FALSE
+                                            && (effectiveness & MOVE_STATUS_SUPER_EFFECTIVE))) {
                                         result = SWITCH_IN_CHECK_RESULT_BREAK;
                                         break;
                                     }
@@ -10932,25 +10930,6 @@ static int ChooseTraceTarget(BattleSystem *battleSys, BattleContext *battleCtx, 
     }
 
     return trace;
-}
-
-static const u16 sMovesCannotTriggerAnticipation[] = {
-    BATTLE_EFFECT_40_DAMAGE_FLAT,
-    BATTLE_EFFECT_LEVEL_DAMAGE_FLAT,
-    BATTLE_EFFECT_RANDOM_DAMAGE_1_TO_150_LEVEL,
-    BATTLE_EFFECT_SELF_DESTRUCT,
-    BATTLE_EFFECT_MISTY_EXPLOSION,
-};
-
-static BOOL MoveCannotTriggerAnticipation(BattleContext *battleCtx, int move)
-{
-    for (int i = 0; i < NELEMS(sMovesCannotTriggerAnticipation); i++) {
-        if (sMovesCannotTriggerAnticipation[i] == MOVE_DATA(move).effect) {
-            return TRUE;
-        }
-    }
-
-    return FALSE;
 }
 
 /**
