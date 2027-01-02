@@ -9,6 +9,13 @@ _000:
     GoTo _013
 
 _010:
+    CompareVarToValue OPCODE_FLAG_NOT, BTLVAR_CALC_TEMP, 0x00000010, _012
+    UpdateVarFromVar OPCODE_SET, BTLVAR_LAST_BATTLER_ID, BTLVAR_DEFENDER
+    UpdateVarFromVar OPCODE_SET, BTLVAR_DEFENDER, BTLVAR_MSG_BATTLER_TEMP
+    Call BATTLE_SUBSCRIPT_ABSORB_AND_ATTACK_UP_1_STAGE
+    UpdateVarFromVar OPCODE_SET, BTLVAR_DEFENDER, BTLVAR_LAST_BATTLER_ID
+
+_012:
     // A soothing aroma wafted through the area!
     PrintMessage BattleStrings_Text_ASoothingAromaWaftedThroughTheArea, TAG_NONE
 

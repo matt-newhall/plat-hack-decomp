@@ -5256,7 +5256,8 @@ static BOOL BtlCmd_TrySpite(BattleSystem *battleSys, BattleContext *battleCtx)
  * This command does not fail in the traditional sense; failure always occurs
  * silently, and will only occur for individual party Pokemon. CompareVarToValue the move using
  * this effect is Heal Bell, then it will fail for any party Pokemon with the
- * ability Soundproof.
+ * ability Soundproof. Aromatherapy still cures a partner with the ability Sap
+ * Sipper, but flags it to have its Attack raised.
  *
  * @param battleSys
  * @param battleCtx
@@ -5299,6 +5300,11 @@ static BOOL BtlCmd_TryPartyStatusRefresh(BattleSystem *battleSys, BattleContext 
             if ((battleCtx->battlersSwitchingMask & FlagIndex(partner)) == FALSE && !(battleCtx->battleMons[partner].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)) {
                 battleCtx->battleMons[partner].status = MON_CONDITION_NONE;
                 battleCtx->battleMons[partner].statusVolatile &= ~VOLATILE_CONDITION_NIGHTMARE;
+            }
+
+            if (battleCtx->battleMons[partner].curHP && BattleSystem_TriggerImmunityAbility(battleCtx, battleCtx->attacker, partner)) {
+                battleCtx->msgBattlerTemp = partner;
+                battleCtx->calcTemp |= SAP_SIPPER_SLOT_2;
             }
         } else {
             battleCtx->calcTemp |= NO_PARTNER_SLOT_2;

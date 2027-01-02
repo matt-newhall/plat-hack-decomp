@@ -161,6 +161,7 @@
 #define SOUNDPROOF_SLOT_2 (1 << 1)
 #define NO_PARTNER_SLOT_1 (1 << 2)
 #define NO_PARTNER_SLOT_2 (1 << 3)
+#define SAP_SIPPER_SLOT_2 (1 << 4)
 
 #define AFTER_MOVE_MESSAGE_ONE_HIT   0
 #define AFTER_MOVE_MESSAGE_MULTI_HIT 1
