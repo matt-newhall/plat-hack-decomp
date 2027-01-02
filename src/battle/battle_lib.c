@@ -3747,7 +3747,7 @@ BOOL BattleSystem_CanStealItem(BattleSystem *battleSys, BattleContext *battleCtx
  */
 static BOOL Item_IsPlate(u16 item)
 {
-    return item >= ITEM_FLAME_PLATE && item <= ITEM_IRON_PLATE;
+    return (item >= ITEM_FLAME_PLATE && item <= ITEM_IRON_PLATE) || item == ITEM_PIXIE_PLATE;
 }
 
 enum TakeItemResult Battler_CanTakeItem(BattleSystem *battleSys, BattleContext *battleCtx, int thief, int victim)
@@ -8494,27 +8494,11 @@ BOOL Battler_CanRemoveItem(BattleContext *battleCtx, int battler)
         return FALSE;
     }
 
-    if (((item == ITEM_FLAME_PLATE)
-        || (item == ITEM_SPLASH_PLATE)
-        || (item == ITEM_ZAP_PLATE)
-        || (item == ITEM_MEADOW_PLATE)
-        || (item == ITEM_ICICLE_PLATE)
-        || (item == ITEM_FIST_PLATE)
-        || (item == ITEM_TOXIC_PLATE)
-        || (item == ITEM_EARTH_PLATE)
-        || (item == ITEM_SKY_PLATE)
-        || (item == ITEM_MIND_PLATE)
-        || (item == ITEM_INSECT_PLATE)
-        || (item == ITEM_STONE_PLATE)
-        || (item == ITEM_SPOOKY_PLATE)
-        || (item == ITEM_DRACO_PLATE)
-        || (item == ITEM_DREAD_PLATE)
-        || (item == ITEM_IRON_PLATE))
-        && (DEFENDING_MON.species == SPECIES_ARCEUS)) {
+    if (Item_IsPlate(item) && battleCtx->battleMons[battler].species == SPECIES_ARCEUS) {
         return FALSE;
     }
 
-    if (item == ITEM_GRISEOUS_ORB && DEFENDING_MON.species == SPECIES_GIRATINA) {
+    if (item == ITEM_GRISEOUS_ORB && battleCtx->battleMons[battler].species == SPECIES_GIRATINA) {
         return FALSE;
     }
 
