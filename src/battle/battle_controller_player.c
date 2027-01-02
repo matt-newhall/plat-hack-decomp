@@ -2843,7 +2843,9 @@ static BOOL BattleControllerPlayer_CheckStatusDisruption(BattleSystem *battleSys
             battleCtx->statusCheckState++;
 
             if (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_CONFUSION) {
-                ATTACKING_MON.statusVolatile -= (1 << VOLATILE_CONDITION_CONFUSION_SHIFT);
+                if ((ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_CONFUSION) != VOLATILE_CONDITION_CONFUSION_PERM) {
+                    ATTACKING_MON.statusVolatile -= (1 << VOLATILE_CONDITION_CONFUSION_SHIFT);
+                }
 
                 if (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_CONFUSION) {
                     if (BattleSystem_RandNext(battleSys) <= 0xAAAA) {

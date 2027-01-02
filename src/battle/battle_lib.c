@@ -6711,8 +6711,7 @@ BOOL BattleSystem_TriggerHeldItem(BattleSystem *battleSys, BattleContext *battle
             break;
 
         case HOLD_EFFECT_SWAGGER_SELF:
-            if (Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_ATTACK)
-                || !(battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_CONFUSION)) {
+            if (Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_ATTACK)) {
                 battleCtx->msgTemp = BATTLE_STAT_ATTACK;
                 subscript = subscript_held_item_swagger_self;
                 result = TRUE;
@@ -7174,8 +7173,7 @@ BOOL BattleSystem_TriggerHeldItemOnStatus(BattleSystem *battleSys, BattleContext
             break;
 
         case HOLD_EFFECT_SWAGGER_SELF:
-            if (Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_ATTACK)
-                || !(battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_CONFUSION)) {
+            if (Battler_CanRaiseStatStage(battleCtx, battler, BATTLE_STAT_ATTACK)) {
                 battleCtx->msgTemp = BATTLE_STAT_ATTACK;
                 *subscript = subscript_held_item_swagger_self;
                 result = TRUE;
