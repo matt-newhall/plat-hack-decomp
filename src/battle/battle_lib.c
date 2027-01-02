@@ -6089,6 +6089,7 @@ BOOL BattleSystem_TriggerAttackerAbilityOnHit(BattleSystem *battleSys, BattleCon
             && !(effect == BATTLE_EFFECT_FLINCH_BURN_HIT)
             && !(effect == BATTLE_EFFECT_FLINCH_FREEZE_HIT)
             && !(effect == BATTLE_EFFECT_FLINCH_PARALYZE_HIT)
+            && !(effect == BATTLE_EFFECT_DAMAGE_WHILE_ASLEEP)
             && !(Battler_HeldItemEffect(battleCtx, battleCtx->attacker) == HOLD_EFFECT_SOMETIMES_FLINCH)
             && Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_INNER_FOCUS) == FALSE
             && Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_SHIELD_DUST) == FALSE

@@ -5557,6 +5557,7 @@ static BOOL BattleControllerPlayer_CheckExtraFlinch(BattleSystem *battleSys, Bat
         && !(effect == BATTLE_EFFECT_FLINCH_BURN_HIT)
         && !(effect == BATTLE_EFFECT_FLINCH_FREEZE_HIT)
         && !(effect == BATTLE_EFFECT_FLINCH_PARALYZE_HIT)
+        && !(effect == BATTLE_EFFECT_DAMAGE_WHILE_ASLEEP)
         && (battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS) == FALSE
         && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken
             || battleCtx->moveStatusFlags & (MOVE_STATUS_ENDURED | MOVE_STATUS_ENDURED_ITEM))
