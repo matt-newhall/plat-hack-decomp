@@ -7838,26 +7838,30 @@ BOOL BattleSystem_PluckBerry(BattleSystem *battleSys, BattleContext *battleCtx, 
         break;
 
     case PLUCK_EFFECT_PP_RESTORE: {
-        int diff, i, maxDiff, slot; // must declare in this order to match.
+        int slot = LEARNED_MOVES_MAX;
 
-        // Find the move that has the highest difference between its current
-        // and maximum PP.
-        maxDiff = 0;
-        for (i = 0; i < LEARNED_MOVES_MAX; i++) {
-            if (ATTACKING_MON.moves[i]) {
-                diff = MoveTable_CalcMaxPP(ATTACKING_MON.moves[i], ATTACKING_MON.ppUps[i]) - ATTACKING_MON.ppCur[i];
+        for (int i = 0; i < LEARNED_MOVES_MAX; i++) {
+            if (ATTACKING_MON.moves[i] == MOVE_NONE) {
+                continue;
+            }
 
-                if (diff > maxDiff) {
-                    maxDiff = diff;
-                    slot = i;
-                }
+            if (ATTACKING_MON.ppCur[i] == 0) {
+                slot = i;
+                break;
+            }
+
+            if (slot == LEARNED_MOVES_MAX
+                && ATTACKING_MON.ppCur[i] < MoveTable_CalcMaxPP(ATTACKING_MON.moves[i], ATTACKING_MON.ppUps[i])) {
+                slot = i;
             }
         }
 
-        BattleMon_AddVal(&ATTACKING_MON, BATTLEMON_CUR_PP_1 + slot, power);
-        BattleMon_CopyToParty(battleSys, battleCtx, battleCtx->attacker);
-        battleCtx->msgMoveTemp = ATTACKING_MON.moves[slot];
-        nextSeq = subscript_held_item_pp_restore;
+        if (slot != LEARNED_MOVES_MAX) {
+            BattleMon_AddVal(&ATTACKING_MON, BATTLEMON_CUR_PP_1 + slot, power);
+            BattleMon_CopyToParty(battleSys, battleCtx, battleCtx->attacker);
+            battleCtx->msgMoveTemp = ATTACKING_MON.moves[slot];
+            nextSeq = subscript_held_item_pp_restore;
+        }
 
         result = TRUE;
         break;
@@ -8137,23 +8141,25 @@ BOOL BattleSystem_FlingItem(BattleSystem *battleSys, BattleContext *battleCtx, i
         break;
 
     case FLING_EFFECT_PP_RESTORE: {
-        int diff, i, maxDiff, slot; // must declare in this order to match.
+        int slot = LEARNED_MOVES_MAX;
 
-        // Find the move that has the highest difference between its current
-        // and maximum PP.
-        maxDiff = 0;
-        for (i = 0; i < LEARNED_MOVES_MAX; i++) {
-            if (DEFENDING_MON.moves[i]) {
-                diff = MoveTable_CalcMaxPP(DEFENDING_MON.moves[i], DEFENDING_MON.ppUps[i]) - DEFENDING_MON.ppCur[i];
+        for (int i = 0; i < LEARNED_MOVES_MAX; i++) {
+            if (DEFENDING_MON.moves[i] == MOVE_NONE) {
+                continue;
+            }
 
-                if (diff > maxDiff) {
-                    maxDiff = diff;
-                    slot = i;
-                }
+            if (DEFENDING_MON.ppCur[i] == 0) {
+                slot = i;
+                break;
+            }
+
+            if (slot == LEARNED_MOVES_MAX
+                && DEFENDING_MON.ppCur[i] < MoveTable_CalcMaxPP(DEFENDING_MON.moves[i], DEFENDING_MON.ppUps[i])) {
+                slot = i;
             }
         }
 
-        if (maxDiff) {
+        if (slot != LEARNED_MOVES_MAX) {
             BattleMon_AddVal(&DEFENDING_MON, BATTLEMON_CUR_PP_1 + slot, effectPower);
             BattleMon_CopyToParty(battleSys, battleCtx, battleCtx->defender);
             battleCtx->msgMoveTemp = DEFENDING_MON.moves[slot];
