@@ -10080,6 +10080,9 @@ static BOOL BtlCmd_CheckPowderImmunity(BattleSystem *battleSys, BattleContext *b
  * Leaf Guard in Sun, Vital Spirit, Insomnia or Sweet Veil.
  * Jumps if immune.
  *
+ * Mold Breaker ignores all of these except when Yawn takes effect at the end
+ * of the turn.
+ *
  * Inputs:
  * 1. Battler to check
  * 2. GoTo distance if immune
@@ -10096,6 +10099,11 @@ static BOOL BtlCmd_CheckSleepAbilityImmunity(BattleSystem *battleSys, BattleCont
 
     int battler = BattleScript_Battler(battleSys, battleCtx, inBattler);
 
+    if (battleCtx->sideEffectType != SIDE_EFFECT_TYPE_MOVE_EFFECT
+        && Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_MOLD_BREAKER) {
+        return FALSE;
+    }
+
     if (Battler_Ability(battleCtx, battler) == ABILITY_INSOMNIA
         || Battler_Ability(battleCtx, battler) == ABILITY_VITAL_SPIRIT
         || Battler_Ability(battleCtx, battler) == ABILITY_SWEET_VEIL) {
@@ -10105,7 +10113,7 @@ static BOOL BtlCmd_CheckSleepAbilityImmunity(BattleSystem *battleSys, BattleCont
 
     if (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_DOUBLES) {
         int partner = BattleSystem_GetPartner(battleSys, battler);
-        if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, partner, ABILITY_SWEET_VEIL) == TRUE) {
+        if (Battler_Ability(battleCtx, partner) == ABILITY_SWEET_VEIL) {
             BattleScript_Iter(battleCtx, jumpImmune);
             return FALSE;
         }
