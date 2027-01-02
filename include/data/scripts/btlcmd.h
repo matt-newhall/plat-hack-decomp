@@ -280,6 +280,7 @@ ScriptCommand(BTLCMD_CHECKGROUNDED,                       BtlCmd_CheckGrounded)
 ScriptCommand(BTLCMD_GETNEXTHAZARD,                       BtlCmd_GetNextHazard)
 ScriptCommand(BTLCMD_TRYFUTURESIGHTABILITY,               BtlCmd_TryFutureSightAbility)
 ScriptCommand(BTLCMD_TRYPICKPOCKET,                       BtlCmd_TryPickpocket)
+ScriptCommand(BTLCMD_TRYFUTURESIGHTLIFEORB,               BtlCmd_TryFutureSightLifeOrb)
 
 // clang-format on
 

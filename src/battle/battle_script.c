@@ -359,6 +359,7 @@ static BOOL BtlCmd_TryPendingHealingWish(BattleSystem *battleSys, BattleContext 
 static BOOL BtlCmd_PrepareFutureSight(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_FinishFutureSight(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_TryFutureSightLifeOrb(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryPickpocket(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_ShowAbilityPopupPair(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CalcStrengthSapHeal(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -14506,6 +14507,38 @@ static BOOL BtlCmd_TryFutureSightAbility(BattleSystem *battleSys, BattleContext 
     }
 
     BattleScript_Iter(battleCtx, jumpIfNone);
+
+    return FALSE;
+}
+
+/**
+ * @brief Check if the user of Future Sight or Doom Desire should lose HP from
+ * its Life Orb now that the move has hit.
+ *
+ * Inputs:
+ * 1. The jump if the user is not on the field or should not lose HP.
+ *
+ * Side effects:
+ * - battleCtx->hpCalcTemp is set to the HP that the user should lose.
+ * - battleCtx->msgBattlerTemp is set to the user.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_TryFutureSightLifeOrb(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int jumpIfNone = BattleScript_Read(battleCtx);
+
+    if (battleCtx->futureSightStandIn == FALSE
+        && Battler_HeldItemEffect(battleCtx, battleCtx->attacker) == HOLD_EFFECT_HP_DRAIN_ON_ATK
+        && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_MAGIC_GUARD) {
+        battleCtx->hpCalcTemp = BattleSystem_Divide(ATTACKING_MON.maxHP * -1, 10);
+        battleCtx->msgBattlerTemp = battleCtx->attacker;
+    } else {
+        BattleScript_Iter(battleCtx, jumpIfNone);
+    }
 
     return FALSE;
 }

@@ -46,7 +46,7 @@ _substitute_hit:
 
 _substitute_followup:
     Call BATTLE_SUBSCRIPT_MOVE_FOLLOWUP_MESSAGE
-    End
+    GoTo _life_orb
 
 _hit:
     CheckHoldOnWith1HP BTLSCR_MSG_TEMP
@@ -67,8 +67,14 @@ _messages:
     Call BATTLE_SUBSCRIPT_FAINT_MON
 
 _ability:
-    TryFutureSightAbility _end
+    TryFutureSightAbility _life_orb
     CallFromVar BTLVAR_SCRIPT_TEMP
+
+_life_orb:
+    TryFutureSightLifeOrb _end
+    Call BATTLE_SUBSCRIPT_LOSE_HP_FROM_ITEM
+    CompareMonDataToValue OPCODE_NEQ, BTLSCR_ATTACKER, BATTLEMON_CUR_HP, 0, _end
+    Call BATTLE_SUBSCRIPT_FAINT_MON
 
 _end:
     End
