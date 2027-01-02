@@ -8396,41 +8396,17 @@ BOOL BattleSystem_FlingItem(BattleSystem *battleSys, BattleContext *battleCtx, i
 
 void BattleSystem_UpdateMetronomeCount(BattleSystem *battleSys, BattleContext *battleCtx)
 {
-    if (Battler_HeldItemEffect(battleCtx, battleCtx->attacker) == HOLD_EFFECT_BOOST_REPEATED) {
-        if ((ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_THRASH) == FALSE
-            && (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_UPROAR) == FALSE
-            && (battleCtx->battleStatusMask & SYSCTL_LAST_OF_MULTI_TURN) == FALSE
-            && (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_MOVE_LOCKED) == FALSE) {
-            if (battleCtx->metronomeMove[battleCtx->attacker] == battleCtx->moveTemp) {
-                if (ATTACKING_MON.moveEffectsData.metronomeTurns < 5) {
-                    ATTACKING_MON.moveEffectsData.metronomeTurns++;
-                }
-            } else {
-                ATTACKING_MON.moveEffectsData.metronomeTurns = 0;
-                battleCtx->metronomeMove[battleCtx->attacker] = battleCtx->moveTemp;
-            }
-        }
-    } else {
-        ATTACKING_MON.moveEffectsData.metronomeTurns = 0;
-    }
-}
+    BOOL moveSucceeded = (battleCtx->battleStatusMask2 & SYSCTL_MOVE_SUCCEEDED) && battleCtx->moveTargetsAffected;
 
-void BattleSystem_VerifyMetronomeCount(BattleSystem *battleSys, BattleContext *battleCtx)
-{
-    if (Battler_HeldItemEffect(battleCtx, battleCtx->attacker) == HOLD_EFFECT_BOOST_REPEATED) {
-        if ((battleCtx->moveStatusFlags & MOVE_STATUS_NO_EFFECTS)
-            && battleCtx->metronomeMove[battleCtx->attacker] == battleCtx->moveTemp
-            && ATTACKING_MON.moveEffectsData.metronomeTurns
-            && ATTACKER_SELF_TURN_FLAGS.repeatedMoveCount == 0
-            && (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_THRASH) == FALSE
-            && (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_UPROAR) == FALSE
-            && (battleCtx->battleStatusMask & SYSCTL_LAST_OF_MULTI_TURN) == FALSE
-            && (ATTACKING_MON.statusVolatile & VOLATILE_CONDITION_MOVE_LOCKED) == FALSE) {
-            ATTACKING_MON.moveEffectsData.metronomeTurns--;
-        }
-    } else {
+    if (moveSucceeded == FALSE || battleCtx->metronomeMove[battleCtx->attacker] != battleCtx->moveCur) {
         ATTACKING_MON.moveEffectsData.metronomeTurns = 0;
     }
+
+    if (moveSucceeded && ATTACKING_MON.moveEffectsData.metronomeTurns < 5) {
+        ATTACKING_MON.moveEffectsData.metronomeTurns++;
+    }
+
+    battleCtx->metronomeMove[battleCtx->attacker] = battleCtx->moveCur;
 }
 
 enum PokemonCryMod Battler_CryModulation(BattleContext *battleCtx, int battler, int battlerType, BOOL encounter)
@@ -9885,7 +9861,8 @@ int BattleSystem_ApplyFinalDamageModifiers(BattleSystem *battleSys, BattleContex
         damageMod = ChainModifier(damageMod, MODIFIER_ONE * (100 + heldItemPower) / 100);
     }
 
-    if (heldItemEffect == HOLD_EFFECT_BOOST_REPEATED) {
+    if (heldItemEffect == HOLD_EFFECT_BOOST_REPEATED
+        && (battleCtx->metronomeMove[attacker] == move || MOVE_DATA(move).effect == BATTLE_EFFECT_HIT_IN_3_TURNS)) {
         damageMod = ChainModifier(damageMod, MODIFIER_ONE * (100 + heldItemPower * battleCtx->battleMons[attacker].moveEffectsData.metronomeTurns) / 100);
     }
 

@@ -3623,8 +3623,6 @@ static void BattleControllerPlayer_BeforeMove(BattleSystem *battleSys, BattleCon
             BattleSystem_UpdateLastResort(battleSys, battleCtx);
         }
     }
-
-    BattleSystem_UpdateMetronomeCount(battleSys, battleCtx);
 }
 
 enum TryMoveState {
@@ -4822,7 +4820,6 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
     }
 
     BattleControllerPlayer_UpdateFlagsWhenHit(battleSys, battleCtx);
-    BattleSystem_VerifyMetronomeCount(battleSys, battleCtx);
 
     if (attackerReplaced) {
         battleCtx->moveProtect[battleCtx->attacker] = MOVE_NONE;
@@ -4830,6 +4827,8 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
         battleCtx->moveSketched[battleCtx->attacker] = MOVE_NONE;
         battleCtx->conversion2Move[battleCtx->attacker] = MOVE_NONE;
         battleCtx->moveFailedTurn[battleCtx->attacker] = 0;
+    } else {
+        BattleSystem_UpdateMetronomeCount(battleSys, battleCtx);
     }
 
     battleCtx->command = BATTLE_CONTROL_MOVE_END;

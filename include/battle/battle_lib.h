@@ -1535,20 +1535,15 @@ BOOL BattleSystem_PluckBerry(BattleSystem *battleSys, BattleContext *battleCtx, 
 BOOL BattleSystem_FlingItem(BattleSystem *battleSys, BattleContext *battleCtx, int battler);
 
 /**
- * @brief Update the count for the Metronome held item.
+ * @brief Update the count for the Metronome held item at the end of a move.
+ *
+ * The count is the number of times in a row that the attacker has successfully
+ * used its current move. It resets if the move failed or differs from the last.
  *
  * @param battleSys
  * @param battleCtx
  */
 void BattleSystem_UpdateMetronomeCount(BattleSystem *battleSys, BattleContext *battleCtx);
-
-/**
- * @brief Verify the current count for the Metronome held item.
- *
- * @param battleSys
- * @param battleCtx
- */
-void BattleSystem_VerifyMetronomeCount(BattleSystem *battleSys, BattleContext *battleCtx);
 
 /**
  * @brief Determine what modulating effect to apply to a battler's cry
