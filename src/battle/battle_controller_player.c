@@ -4683,13 +4683,14 @@ static void BattleControllerPlayer_LoopSpreadMoves(BattleSystem *battleSys, Batt
                     || !((battleCtx->battleMons[battler].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)
                     || (battleCtx->selfTurnFlags[battler].statusFlags & SELF_TURN_FLAG_SUBSTITUTE_HIT)))
                 && battler != battleCtx->attacker) {
-                if (battleCtx->moveCur == MOVE_HOWL
-                    && Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battler, ABILITY_SOUNDPROOF) == TRUE) {
-                    // Do the Soundproof check here, otherwise we will consider the Soundproof Pokemon the
-                    // attacker, and in that case, Howl will execute properly.
+                int nextSeq = BattleSystem_TriggerImmunityAbility(battleCtx, battleCtx->attacker, battler);
+
+                if (nextSeq) {
+                    // Do the immunity check here, otherwise we will consider the immune Pokemon the
+                    // attacker, and in that case, the move will execute properly.
                     battleCtx->attacker = battler;
                     battleCtx->defender = battler;
-                    LOAD_SUBSEQ(subscript_blocked_by_soundproof);
+                    LOAD_SUBSEQ(nextSeq);
                     battleCtx->commandNext = battleCtx->command;
                     battleCtx->command = BATTLE_CONTROL_EXEC_SCRIPT;
                     battleCtx->moveStatusFlags |= MOVE_STATUS_NO_MORE_WORK;
