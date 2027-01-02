@@ -32,7 +32,13 @@ _substitute_broken:
 
 _substitute_hit:
     Call BATTLE_SUBSCRIPT_HIT_SUBSTITUTE
-    Call BATTLE_SUBSCRIPT_CRITICAL_HIT
+    CompareVarToValue OPCODE_EQU, BTLVAR_CRITICAL_MUL, 1, _substitute_followup
+    // A critical hit!
+    PrintMessage BattleStrings_Text_ACriticalHit, TAG_NONE
+    Wait
+    WaitButtonABTime 30
+
+_substitute_followup:
     Call BATTLE_SUBSCRIPT_MOVE_FOLLOWUP_MESSAGE
     End
 
