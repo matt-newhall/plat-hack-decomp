@@ -46,7 +46,8 @@ _substitute_hit:
 
 _substitute_followup:
     Call BATTLE_SUBSCRIPT_MOVE_FOLLOWUP_MESSAGE
-    GoTo _life_orb
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_DEFENDER_SELF_TURN_STATUS_FLAGS, SELF_TURN_FLAG_SUBSTITUTE_HIT
+    GoTo _held_item
 
 _hit:
     CheckHoldOnWith1HP BTLSCR_MSG_TEMP
@@ -67,10 +68,23 @@ _messages:
     Call BATTLE_SUBSCRIPT_FAINT_MON
 
 _ability:
-    TryFutureSightAbility _life_orb
+    TryFutureSightAbility _held_item
     CallFromVar BTLVAR_SCRIPT_TEMP
 
+_held_item:
+    CompareMonDataToValue OPCODE_EQU, BTLSCR_DEFENDER, BATTLEMON_CUR_HP, 0, _life_orb
+    CheckItemHoldEffect CHECK_HAVE, BTLSCR_DEFENDER, HOLD_EFFECT_RECOIL_PHYSICAL, _life_orb
+    CheckItemHoldEffect CHECK_HAVE, BTLSCR_DEFENDER, HOLD_EFFECT_RECOIL_SPECIAL, _life_orb
+    UpdateVar OPCODE_SET, BTLVAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_NONE
+    UpdateVarFromVar OPCODE_SET, BTLVAR_DEFENDER_PHYSICAL_DAMAGE_TAKEN, BTLVAR_DAMAGE
+    TriggerHeldItemOnHit _held_item_done
+    CallFromVar BTLVAR_SCRIPT_TEMP
+
+_held_item_done:
+    UpdateVar OPCODE_SET, BTLVAR_DEFENDER_PHYSICAL_DAMAGE_TAKEN, 0
+
 _life_orb:
+    UpdateVar OPCODE_FLAG_OFF, BTLVAR_DEFENDER_SELF_TURN_STATUS_FLAGS, SELF_TURN_FLAG_SUBSTITUTE_HIT
     TryFutureSightLifeOrb _end
     Call BATTLE_SUBSCRIPT_LOSE_HP_FROM_ITEM
     CompareMonDataToValue OPCODE_NEQ, BTLSCR_ATTACKER, BATTLEMON_CUR_HP, 0, _end
